@@ -1,0 +1,106 @@
+import Testing
+import WHATWG_HTML_Shared
+import WHATWG_HTML_Tokenizer
+
+@Suite struct `Tag Tests` {
+
+    typealias Token = WHATWG.HTML.Token
+    typealias Tag = WHATWG.HTML.Token.Tag
+    typealias Attribute = WHATWG.HTML.Token.Attribute
+
+    func tokens(_ html: String) -> [Token] {
+        Array(WHATWG.HTML.Tokenizer(html))
+    }
+
+    @Test func `A start tag and an end tag around text`() {
+        #expect(tokens("<p>Hi</p>") == [.start(Tag(name: "p")), .text("Hi"), .end(Tag(name: "p"))])
+    }
+
+    @Test func `Tag and attribute names are in lower case`() {
+        let tag = Tag(name: "div", attributes: [Attribute(name: "class", value: "x")])
+        #expect(tokens("<DIV Class=x>") == [.start(tag)])
+    }
+
+    @Test func `Double-quoted, single-quoted, unquoted and empty attributes`() {
+        let html = #"<meta name="description" content='A page' charset=utf-8 hidden data-x="">"#
+        let expected = Tag(
+            name: "meta",
+            attributes: [
+                Attribute(name: "name", value: "description"),
+                Attribute(name: "content", value: "A page"),
+                Attribute(name: "charset", value: "utf-8"),
+                Attribute(name: "hidden", value: ""),
+                Attribute(name: "data-x", value: ""),
+            ]
+        )
+        #expect(tokens(html) == [.start(expected)])
+    }
+
+    @Test func `A quoted value keeps white space, quotes of the other kind and angle brackets`() {
+        let tag = Tag(name: "a", attributes: [Attribute(name: "title", value: " 'x' < y > ")])
+        #expect(tokens(#"<a title=" 'x' < y > ">"#) == [.start(tag)])
+    }
+
+    @Test func `White space around the equals sign is allowed`() {
+        let tag = Tag(name: "link", attributes: [Attribute(name: "rel", value: "icon")])
+        #expect(tokens("<link rel = \"icon\">") == [.start(tag)])
+    }
+
+    @Test func `The first of two attributes with the same name is kept`() {
+        let tag = Tag(name: "a", attributes: [Attribute(name: "href", value: "/one")])
+        #expect(tokens(#"<a href="/one" HREF="/two">"#) == [.start(tag)])
+    }
+
+    @Test func `A self-closing tag sets the flag`() {
+        let tag = Tag(name: "link", attributes: [Attribute(name: "href", value: "/a.css")], selfClosing: true)
+        #expect(tokens(#"<link href="/a.css"/>"#) == [.start(tag)])
+        #expect(tokens("<br/>") == [.start(Tag(name: "br", selfClosing: true))])
+    }
+
+    @Test func `A slash at the end of an unquoted value is part of the value`() {
+        let tag = Tag(name: "a", attributes: [Attribute(name: "href", value: "/x/")])
+        #expect(tokens("<a href=/x/>") == [.start(tag)])
+    }
+
+    @Test func `The attribute subscript gives the value of the first attribute with the name`() {
+        guard case .start(let tag) = tokens(#"<a href="/" rel=me>"#).first else {
+            Issue.record("no start tag")
+            return
+        }
+        #expect(tag[attribute: "href"] == "/")
+        #expect(tag[attribute: "rel"] == "me")
+        #expect(tag[attribute: "title"] == nil)
+    }
+
+    @Test func `Page metadata is read in order`() {
+        let html = """
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+            <title>Example &amp; Co</title>
+            <meta property="og:title" content="Example">
+            <link rel="canonical" href="https://example.com/">
+            </head>
+            <body><a href="/about">About</a></body>
+            </html>
+            """
+        let tags = tokens(html).compactMap { token -> Tag? in
+            if case .start(let tag) = token { tag } else { nil }
+        }
+        #expect(tags.map(\.name) == ["html", "head", "title", "meta", "link", "body", "a"])
+        #expect(tags[3][attribute: "content"] == "Example")
+        #expect(tags[4][attribute: "href"] == "https://example.com/")
+        #expect(tags[6][attribute: "href"] == "/about")
+        #expect(tokens(html).contains(.text("Example & Co")))
+    }
+
+    @Test func `Bytes are read as UTF-8`() {
+        let bytes = Array("<p title=\"café\">naïve</p>".utf8)
+        let tag = Tag(name: "p", attributes: [Attribute(name: "title", value: "café")])
+        #expect(Array(WHATWG.HTML.Tokenizer(bytes)) == [.start(tag), .text("naïve"), .end(Tag(name: "p"))])
+    }
+
+    @Test func `CR LF and CR become LF`() {
+        #expect(tokens("a\r\nb\rc") == [.text("a\nb\nc")])
+    }
+}
