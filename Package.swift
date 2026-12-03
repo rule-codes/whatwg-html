@@ -140,7 +140,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
-        .package(url: "https://github.com/rule-codes/emailaddress-standard", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-6531", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/standard-library-extensions",
             branch: "main"
@@ -225,7 +225,7 @@ let package = Package(
             dependencies: [
                 .target(name: "WHATWG HTML Shared"),
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "EmailAddress Standard", package: "emailaddress-standard"),
+                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
                 .product(name: "RFC 2045", package: "ietf-rfc-2045"),
                 .target(name: "WHATWG HTML MediaAttributes"),
             ]
@@ -436,7 +436,7 @@ let package = Package(
             dependencies: [
                 .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "ISO 8601", package: "iso-8601"),
-                .product(name: "EmailAddress Standard", package: "emailaddress-standard"),
+                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
                 .target(name: "WHATWG HTML"),
                 .target(name: "WHATWG HTML Shared"),
                 .target(name: "WHATWG HTML FormData"),

@@ -1,4 +1,4 @@
-import EmailAddress_Standard
+import RFC_6531
 import RFC_3986
 import Testing
 import WHATWG_HTML
@@ -14,7 +14,7 @@ extension `Href Tests` {
         @Test func `Href convenience methods`() throws {
             #expect(WHATWG.HTML.Href.Attribute.tel("123-456-7890").rawValue == "tel:123-456-7890")
             #expect(
-                WHATWG.HTML.Href.Attribute.mailto(try EmailAddress("test@example.com")).rawValue
+                WHATWG.HTML.Href.Attribute.mailto(try IETF.RFC.`6531`.Mailbox("test@example.com")).rawValue
                     == "mailto:test@example.com"
             )
             #expect(WHATWG.HTML.Href.Attribute.sms("123-456-7890").rawValue == "sms:123-456-7890")

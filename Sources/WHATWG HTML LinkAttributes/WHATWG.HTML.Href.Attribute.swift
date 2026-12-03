@@ -1,4 +1,4 @@
-public import EmailAddress_Standard
+public import RFC_6531
 public import RFC_3986
 public import WHATWG_HTML_Shared
 
@@ -23,7 +23,7 @@ extension WHATWG.HTML.Href.Attribute {
         return WHATWG.HTML.Href.Attribute(value: "tel:\(phoneNumber)")
     }
 
-    public static func mailto(_ email: EmailAddress) -> WHATWG.HTML.Href.Attribute {
+    public static func mailto(_ email: IETF.RFC.`6531`.Mailbox) -> WHATWG.HTML.Href.Attribute {
         return WHATWG.HTML.Href.Attribute(value: "mailto:\(email.address)")
     }
 
@@ -66,7 +66,7 @@ extension WHATWG.HTML.Href.Attribute {
     }
 
     public static func email(
-        _ address: EmailAddress,
+        _ address: IETF.RFC.`6531`.Mailbox,
         subject: String? = nil,
         body: String? = nil
     ) -> WHATWG.HTML.Href.Attribute {
