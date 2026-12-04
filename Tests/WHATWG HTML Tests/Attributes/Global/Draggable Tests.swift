@@ -15,10 +15,9 @@ extension `Draggable Tests` {
         }
 
         @Test(
-            "Draggable cases description should match the spec",
             arguments: WHATWG.HTML.Draggable.Attribute.allCases
         )
-        func cases(draggable: WHATWG.HTML.Draggable.Attribute) {
+        func `Draggable cases description should match the spec`(draggable: WHATWG.HTML.Draggable.Attribute) {
             switch draggable {
             case .true: #expect(draggable.description == "true")
             case .false: #expect(draggable.description == "false")

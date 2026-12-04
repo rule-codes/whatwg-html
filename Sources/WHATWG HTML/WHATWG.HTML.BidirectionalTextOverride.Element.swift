@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.BidirectionalTextOverride {
 
     public struct Element: WHATWG.HTML.Element {

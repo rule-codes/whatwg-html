@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Cite {
 
     public struct Element: WHATWG.HTML.Element {

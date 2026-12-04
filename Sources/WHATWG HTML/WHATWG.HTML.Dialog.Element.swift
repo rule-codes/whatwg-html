@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Dialog {
 
     public struct Element: WHATWG.HTML.Element {

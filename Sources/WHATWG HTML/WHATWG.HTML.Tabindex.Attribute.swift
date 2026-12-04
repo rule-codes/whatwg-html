@@ -1,11 +1,10 @@
-
 extension WHATWG.HTML.Tabindex {
 
     public struct Attribute: WHATWG.HTML.Attribute {
 
         public var value: Int
 
-        public init(_ value: Int) { self.value = value }
+        public init(_ value: some BinaryInteger) { self.value = Int(value) }
     }
 }
 

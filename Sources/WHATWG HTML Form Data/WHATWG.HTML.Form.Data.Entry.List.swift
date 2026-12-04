@@ -1,3 +1,4 @@
+public import Cardinal
 public import WHATWG_HTML
 
 extension WHATWG.HTML.Form.Data.Entry {
@@ -51,10 +52,16 @@ extension WHATWG.HTML.Form.Data.Entry.List {
         entries.contains { $0.name == name }
     }
 
-    @inlinable @discardableResult public mutating func remove(name: String) -> Int {
+    @inlinable @discardableResult public mutating func remove(name: String) -> Cardinal {
         let initialCount = entries.count
         entries.removeAll { $0.name == name }
-        return initialCount - entries.count
+        return Cardinal(UInt(initialCount - entries.count))
+    }
+
+    @_disfavoredOverload
+    @available(*, deprecated, message: "the count of removed entries is a Cardinal")
+    @inlinable @discardableResult public mutating func remove(name: String) -> Int {
+        Int(clamping: (remove(name: name) as Cardinal).rawValue)
     }
 
     @inlinable public var count: Int { entries.count }

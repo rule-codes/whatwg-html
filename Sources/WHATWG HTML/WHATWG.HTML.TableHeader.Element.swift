@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.TableHeader {
 
     public struct Element: WHATWG.HTML.Element {

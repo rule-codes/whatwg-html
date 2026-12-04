@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.NoBr {
 
     @available(*, deprecated, message: "Use CSS property 'white-space: nowrap' instead.")

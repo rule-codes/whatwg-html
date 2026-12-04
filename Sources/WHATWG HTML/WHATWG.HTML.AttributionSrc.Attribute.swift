@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.AttributionSrc {
 
     public struct Attribute: WHATWG.HTML.Attribute, CustomStringConvertible {

@@ -21,15 +21,13 @@ extension WHATWG.HTML.Opener.Policy {
 
 extension WHATWG.HTML.Opener.Policy.Parser {
 
-    typealias Policy = WHATWG.HTML.Opener.Policy
-
-    mutating func policy() throws(Policy.Error) -> Policy {
+    mutating func policy() throws(WHATWG.HTML.Opener.Policy.Error) -> WHATWG.HTML.Opener.Policy {
         while index < end, bytes[index] == 0x20 || bytes[index] == 0x09 { index += 1 }
         while end > index, bytes[end - 1] == 0x20 || bytes[end - 1] == 0x09 { end -= 1 }
 
         let start = index
         guard case .token(let token) = try item() else { throw .malformed(at: start) }
-        var reportTo: Policy.Endpoint?
+        var reportTo: WHATWG.HTML.Opener.Policy.Endpoint?
         while index < end, bytes[index] == 0x3B {
             index += 1
             while index < end, bytes[index] == 0x20 { index += 1 }
@@ -42,18 +40,18 @@ extension WHATWG.HTML.Opener.Policy.Parser {
             if key == "report-to" {
                 reportTo =
                     if case .string(let name) = value {
-                        Policy.Endpoint(unchecked: name)
+                        WHATWG.HTML.Opener.Policy.Endpoint(unchecked: name)
                     } else {
                         nil
                     }
             }
         }
         guard index == end else { throw .malformed(at: index) }
-        guard let value = Policy.Value(rawValue: token) else { throw .unknown(token) }
-        return Policy(value, reportTo: reportTo)
+        guard let value = WHATWG.HTML.Opener.Policy.Value(rawValue: token) else { throw .unknown(token) }
+        return WHATWG.HTML.Opener.Policy(value, reportTo: reportTo)
     }
 
-    mutating func key() throws(Policy.Error) -> String {
+    mutating func key() throws(WHATWG.HTML.Opener.Policy.Error) -> String {
         let start = index
         guard index < end, Self.isLowercase(bytes[index]) || bytes[index] == 0x2A else {
             throw .malformed(at: index)
@@ -65,7 +63,7 @@ extension WHATWG.HTML.Opener.Policy.Parser {
         return String(decoding: bytes[start..<index], as: UTF8.self)
     }
 
-    mutating func item() throws(Policy.Error) -> Item {
+    mutating func item() throws(WHATWG.HTML.Opener.Policy.Error) -> Item {
         guard index < end else { throw .malformed(at: index) }
         let byte = bytes[index]
         switch byte {
@@ -99,7 +97,7 @@ extension WHATWG.HTML.Opener.Policy.Parser {
         return String(decoding: bytes[start..<index], as: UTF8.self)
     }
 
-    mutating func string() throws(Policy.Error) -> String {
+    mutating func string() throws(WHATWG.HTML.Opener.Policy.Error) -> String {
         index += 1
         var result: [UInt8] = []
         while index < end {
@@ -126,7 +124,7 @@ extension WHATWG.HTML.Opener.Policy.Parser {
         throw .malformed(at: index)
     }
 
-    mutating func byteSequence() throws(Policy.Error) {
+    mutating func byteSequence() throws(WHATWG.HTML.Opener.Policy.Error) {
         index += 1
         while index < end {
             let byte = bytes[index]
@@ -142,14 +140,14 @@ extension WHATWG.HTML.Opener.Policy.Parser {
         throw .malformed(at: index)
     }
 
-    mutating func boolean() throws(Policy.Error) {
+    mutating func boolean() throws(WHATWG.HTML.Opener.Policy.Error) {
         index += 1
         guard index < end, bytes[index] == 0x30 || bytes[index] == 0x31 else { throw .malformed(at: index) }
         index += 1
     }
 
     /// An integer of up to 15 digits, or a decimal of up to 12 digits, a period and 1 to 3 digits.
-    mutating func number() throws(Policy.Error) {
+    mutating func number() throws(WHATWG.HTML.Opener.Policy.Error) {
         if bytes[index] == 0x2D { index += 1 }
         var integerDigits = 0
         while index < end, Self.isDigit(bytes[index]) {

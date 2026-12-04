@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ThematicBreak {
 
     public struct Element: WHATWG.HTML.Element {

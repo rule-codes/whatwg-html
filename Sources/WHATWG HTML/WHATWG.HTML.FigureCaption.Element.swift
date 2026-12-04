@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.FigureCaption {
 
     public struct Element: WHATWG.HTML.Element {

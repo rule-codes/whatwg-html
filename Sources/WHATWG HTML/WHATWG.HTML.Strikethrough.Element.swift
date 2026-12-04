@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Strikethrough {
 
     public struct Element: WHATWG.HTML.Element {

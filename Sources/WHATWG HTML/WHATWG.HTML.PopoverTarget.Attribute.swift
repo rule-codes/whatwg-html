@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.PopoverTarget {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

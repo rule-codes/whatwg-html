@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Superscript {
 
     public struct Element: WHATWG.HTML.Element {

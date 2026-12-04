@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ProgressIndicator {
 
     public struct Element: WHATWG.HTML.Element {

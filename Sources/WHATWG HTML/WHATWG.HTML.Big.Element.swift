@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Big {
 
     @available(*, deprecated, message: "Use CSS for styling instead")

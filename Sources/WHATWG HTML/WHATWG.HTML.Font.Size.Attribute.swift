@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Font.Size {
 
     /// The `size` attribute of the obsolete `font` element: a size from 1 to 7, or a size
@@ -29,15 +28,15 @@ extension WHATWG.HTML.Font.Size.Attribute: ExpressibleByIntegerLiteral {
 extension WHATWG.HTML.Font.Size.Attribute {
 
     /// The size `numericValue`, or `nil` outside 1 to 7.
-    public init?(numericValue: Int) {
-        guard Self.range.contains(numericValue) else { return nil }
-        self.rawValue = String(numericValue)
+    public init?(numericValue: some BinaryInteger) {
+        guard let size = Int(exactly: numericValue), Self.range.contains(size) else { return nil }
+        self.rawValue = String(size)
     }
 
     /// A size relative to 3, or `nil` where 3 plus `relativeValue` is outside 1 to 7.
-    public init?(relativeValue: Int) {
-        guard Self.range.contains(3 + relativeValue) else { return nil }
-        self.rawValue = relativeValue < 0 ? "\(relativeValue)" : "+\(relativeValue)"
+    public init?(relativeValue: some BinaryInteger) {
+        guard let step = Int(exactly: relativeValue), Self.range.contains(3 + step) else { return nil }
+        self.rawValue = step < 0 ? "\(step)" : "+\(step)"
     }
 
     /// The size from 1 to 7 a user agent reads from this text with the rules for parsing a

@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Base.Element {
     public enum Configuration: Sendable, Hashable {
 

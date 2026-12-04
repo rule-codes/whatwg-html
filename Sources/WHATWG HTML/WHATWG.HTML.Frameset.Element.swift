@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Frameset {
 
     @available(*, deprecated, message: "Use <iframe> and modern CSS layout instead.")

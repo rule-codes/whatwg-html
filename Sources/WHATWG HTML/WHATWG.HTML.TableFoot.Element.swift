@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.TableFoot {
 
     public struct Element: WHATWG.HTML.Element {

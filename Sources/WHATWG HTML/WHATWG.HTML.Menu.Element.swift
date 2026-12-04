@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Menu {
 
     public struct Element: WHATWG.HTML.Element {

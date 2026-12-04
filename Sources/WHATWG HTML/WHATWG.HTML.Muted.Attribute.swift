@@ -1,10 +1,9 @@
-
 extension WHATWG.HTML.Muted {
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.BooleanAttribute {
 
         public var rawValue: Bool
 
-        public init(value: Bool = true) { self.rawValue = value }
+        public init(rawValue: Bool = true) { self.rawValue = rawValue }
     }
 }
 

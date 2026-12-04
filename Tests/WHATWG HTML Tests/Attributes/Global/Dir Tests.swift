@@ -15,9 +15,8 @@ extension `Dir Tests` {
         }
 
         @Test(
-            "Dir cases description should match the spec",
             arguments: WHATWG.HTML.Dir.Attribute.allCases
-        ) func cases(
+        ) func `Dir cases description should match the spec`(
             dir: WHATWG.HTML.Dir.Attribute
         ) {
             switch dir {

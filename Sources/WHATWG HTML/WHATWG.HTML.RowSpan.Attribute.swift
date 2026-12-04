@@ -1,3 +1,4 @@
+public import Cardinal
 
 extension WHATWG.HTML.RowSpan {
 
@@ -14,9 +15,18 @@ extension WHATWG.HTML.RowSpan {
         }
 
         /// A span of `value` rows, or `nil` outside 0 to 65534.
-        public init?(_ value: Int) {
-            guard Self.range.contains(value) else { return nil }
-            self.height = value
+        public init?(_ value: Cardinal) {
+            guard let count = Int(exactly: value.rawValue), Self.range.contains(count) else {
+                return nil
+            }
+            self.height = count
+        }
+
+        @_disfavoredOverload
+        @available(*, deprecated, message: "rewrite: WHATWG.HTML.RowSpan.Attribute(Cardinal(UInt(clamping: $0)))")
+        public init?(_ value: some BinaryInteger) {
+            guard let count = Int(exactly: value), Self.range.contains(count) else { return nil }
+            self.height = count
         }
 
         public init(integerLiteral value: Int) {

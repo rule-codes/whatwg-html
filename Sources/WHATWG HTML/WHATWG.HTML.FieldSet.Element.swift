@@ -1,17 +1,16 @@
-
 extension WHATWG.HTML.FieldSet {
 
     public struct Element: WHATWG.HTML.Element {
 
         public var disabled: WHATWG.HTML.Disabled.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute.ID?
+        public var form: WHATWG.HTML.Id.Attribute?
 
         public var name: WHATWG.HTML.Name.Attribute?
 
         public init(
             disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute.ID? = nil,
+            form: WHATWG.HTML.Id.Attribute? = nil,
             name: WHATWG.HTML.Name.Attribute? = nil
         ) {
             self.disabled = disabled

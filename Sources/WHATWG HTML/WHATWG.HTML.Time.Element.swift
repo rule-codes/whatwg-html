@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Time {
 
     public struct Element: WHATWG.HTML.Element {

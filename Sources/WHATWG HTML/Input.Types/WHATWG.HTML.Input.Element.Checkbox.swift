@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input.Element {
     public struct Checkbox: Sendable, Hashable {
 
@@ -30,7 +29,7 @@ extension WHATWG.HTML.Input.Element {
         checked: WHATWG.HTML.Checked.Attribute? = nil,
         required: WHATWG.HTML.Required.Attribute? = nil,
         disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-        form: WHATWG.HTML.Form.Attribute.ID? = nil
+        form: WHATWG.HTML.Id.Attribute? = nil
     ) -> Self {
         .init(
             name: name,

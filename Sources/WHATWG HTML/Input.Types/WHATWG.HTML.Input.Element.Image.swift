@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input.Element {
     public struct Image: Sendable, Hashable {
 
@@ -36,7 +35,7 @@ extension WHATWG.HTML.Input.Element {
         alt: WHATWG.HTML.Alt.Attribute? = nil,
         height: WHATWG.HTML.Height.Attribute? = nil,
         width: WHATWG.HTML.Width.Attribute? = nil,
-        formId: WHATWG.HTML.Form.Attribute.ID? = nil,
+        formId: WHATWG.HTML.Id.Attribute? = nil,
         form: WHATWG.HTML.Form.Attribute,
         disabled: WHATWG.HTML.Disabled.Attribute? = nil
     ) -> Self {

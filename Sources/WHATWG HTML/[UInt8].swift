@@ -21,14 +21,15 @@ extension [UInt8] {
     public init<T: WHATWG.HTML.StringAttribute>(_ attribute: T) {
         self = []
 
+        let value: String = attribute.rawValue
         let attributeBytes = T.attribute.utf8.count
-        let valueBytes = attribute.rawValue.utf8.count
+        let valueBytes = value.utf8.count
         self.reserveCapacity(attributeBytes + 3 + valueBytes)
 
         self.append(contentsOf: T.attribute.utf8)
         self.append(UInt8.ascii.equalsSign)
         self.append(UInt8.ascii.dquote)
-        for byte in attribute.rawValue.utf8 {
+        for byte in value.utf8 {
             switch byte {
             case UInt8.ascii.ampersand: self.append(contentsOf: "&amp;".utf8)
             case UInt8.ascii.dquote: self.append(contentsOf: "&quot;".utf8)

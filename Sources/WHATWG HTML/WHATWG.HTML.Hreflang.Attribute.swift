@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Hreflang {
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
         public let rawValue: String

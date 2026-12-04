@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.UnarticulatedAnnotation {
 
     public struct Element: WHATWG.HTML.Element {

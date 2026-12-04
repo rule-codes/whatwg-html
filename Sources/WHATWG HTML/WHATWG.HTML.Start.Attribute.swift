@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Start {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
@@ -7,7 +6,7 @@ extension WHATWG.HTML.Start {
 
         public init(value: String) { self.rawValue = value }
 
-        public init(_ value: Int) { self.init(value: String(value)) }
+        public init(_ value: some BinaryInteger) { self.init(value: String(value)) }
     }
 }
 

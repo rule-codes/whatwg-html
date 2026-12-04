@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.PreformattedText {
 
     public struct Element: WHATWG.HTML.Element {

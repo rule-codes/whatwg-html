@@ -1,17 +1,16 @@
-
 extension WHATWG.HTML.Output {
 
     public struct Element: WHATWG.HTML.Element {
 
         public var `for`: WHATWG.HTML.For.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute.ID?
+        public var form: WHATWG.HTML.Id.Attribute?
 
         public var name: WHATWG.HTML.Name.Attribute?
 
         public init(
             `for`: WHATWG.HTML.For.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute.ID? = nil,
+            form: WHATWG.HTML.Id.Attribute? = nil,
             name: WHATWG.HTML.Name.Attribute? = nil
         ) {
             self.`for` = `for`

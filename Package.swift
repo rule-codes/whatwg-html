@@ -80,7 +80,8 @@ let package = Package(
         .target(
             name: "WHATWG HTML Form Data",
             dependencies: [
-                .target(name: "WHATWG HTML")
+                .target(name: "WHATWG HTML"),
+                .product(name: "Cardinal", package: "cardinal"),
             ]
         ),
         .target(

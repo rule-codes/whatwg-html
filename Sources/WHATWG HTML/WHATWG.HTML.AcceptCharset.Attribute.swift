@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.AcceptCharset {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

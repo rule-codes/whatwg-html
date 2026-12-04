@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Center {
 
     public struct Element: WHATWG.HTML.Element {

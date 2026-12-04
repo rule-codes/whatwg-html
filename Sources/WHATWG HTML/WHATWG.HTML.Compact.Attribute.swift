@@ -1,11 +1,10 @@
-
 extension WHATWG.HTML.Compact {
 
     @available(*, deprecated) @dynamicMemberLookup
     public struct Attribute: WHATWG.HTML.BooleanAttribute, CustomStringConvertible {
         public var rawValue: Bool
 
-        public init(value: Bool = true) { self.rawValue = value }
+        public init(rawValue: Bool = true) { self.rawValue = rawValue }
     }
 }
 

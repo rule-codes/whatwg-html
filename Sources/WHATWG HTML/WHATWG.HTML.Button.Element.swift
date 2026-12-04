@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Button {
 
     public struct Element: WHATWG.HTML.Element {
@@ -7,7 +6,7 @@ extension WHATWG.HTML.Button {
 
         public var disabled: WHATWG.HTML.Disabled.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute.ID?
+        public var form: WHATWG.HTML.Id.Attribute?
 
         public var name: WHATWG.HTML.Name.Attribute?
 
@@ -32,7 +31,7 @@ extension WHATWG.HTML.Button {
         public init(
             type: WHATWG.HTML.Button.`Type`.Attribute? = nil,
             disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute.ID? = nil,
+            form: WHATWG.HTML.Id.Attribute? = nil,
             name: WHATWG.HTML.Name.Attribute? = nil,
             value: WHATWG.HTML.Value.Attribute<String>? = nil,
             autofocus: WHATWG.HTML.Autofocus.Attribute? = nil,

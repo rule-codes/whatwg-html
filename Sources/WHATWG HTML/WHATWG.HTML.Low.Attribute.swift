@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Low {
 
     public struct Attribute: WHATWG.HTML.Attribute, CustomStringConvertible {

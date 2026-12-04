@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Noscript {
 
     public struct Element: WHATWG.HTML.Element {

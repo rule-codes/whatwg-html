@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input.Element {
     public struct Search: Sendable, Hashable {
 
@@ -65,7 +64,7 @@ extension WHATWG.HTML.Input.Element {
         spellcheck: WHATWG.HTML.Spellcheck.Attribute? = nil,
         required: WHATWG.HTML.Required.Attribute? = nil,
         disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-        form: WHATWG.HTML.Form.Attribute.ID? = nil
+        form: WHATWG.HTML.Id.Attribute? = nil
     ) -> Self {
         .init(
             name: name,

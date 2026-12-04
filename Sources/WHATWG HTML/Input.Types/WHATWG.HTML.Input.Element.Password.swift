@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input.Element {
     public struct Password: Sendable, Hashable {
 
@@ -59,7 +58,7 @@ extension WHATWG.HTML.Input.Element {
         size: WHATWG.HTML.Size.Attribute? = nil,
         autocomplete: WHATWG.HTML.Autocomplete.Attribute? = nil,
         disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-        form: WHATWG.HTML.Form.Attribute.ID? = nil,
+        form: WHATWG.HTML.Id.Attribute? = nil,
         required: WHATWG.HTML.Required.Attribute? = nil
     ) -> Self {
         .init(

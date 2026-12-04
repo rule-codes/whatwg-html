@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.RubyParenthesis {
 
     public struct Element: WHATWG.HTML.Element {

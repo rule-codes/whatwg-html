@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Autocomplete.Attribute {
     public enum RecipientType: String {
 

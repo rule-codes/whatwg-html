@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.IdiomaticText {
 
     public struct Element: WHATWG.HTML.Element {

@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Samp {
 
     public struct Element: WHATWG.HTML.Element {

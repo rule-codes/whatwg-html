@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.CharSet {
     public struct Attribute: Sendable, Hashable, ExpressibleByStringLiteral,
         CustomStringConvertible

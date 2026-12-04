@@ -15,10 +15,9 @@ extension `Spellcheck Tests` {
         }
 
         @Test(
-            "Spellcheck cases description should match the spec",
             arguments: WHATWG.HTML.Spellcheck.Attribute.allCases
         )
-        func cases(spellcheck: WHATWG.HTML.Spellcheck.Attribute) {
+        func `Spellcheck cases description should match the spec`(spellcheck: WHATWG.HTML.Spellcheck.Attribute) {
             switch spellcheck.rawValue {
             case true: #expect(spellcheck.description == "true")
             case false: #expect(spellcheck.description == "false")

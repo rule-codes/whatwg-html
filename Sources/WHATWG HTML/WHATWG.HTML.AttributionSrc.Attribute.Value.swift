@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.AttributionSrc.Attribute {
     public enum Value: Sendable, Hashable {
 

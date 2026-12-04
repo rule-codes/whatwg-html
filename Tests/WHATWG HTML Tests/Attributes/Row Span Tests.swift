@@ -19,10 +19,9 @@ extension `RowSpan Tests` {
             #expect(WHATWG.HTML.RowSpan.Attribute(value: "abc").height == 1)
             #expect(WHATWG.HTML.RowSpan.Attribute(value: "-2").height == 1)
             #expect(WHATWG.HTML.RowSpan.Attribute(value: "70000").height == 65534)
-            let heights = [-1, 65535, 0]
+            let heights: [Cardinal] = [65535, 0]
             #expect(WHATWG.HTML.RowSpan.Attribute(heights[0]) == nil)
-            #expect(WHATWG.HTML.RowSpan.Attribute(heights[1]) == nil)
-            #expect(WHATWG.HTML.RowSpan.Attribute(heights[2])?.height == 0)
+            #expect(WHATWG.HTML.RowSpan.Attribute(heights[1])?.height == 0)
         }
     }
 }

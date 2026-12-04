@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Video {
 
     public struct Element: WHATWG.HTML.Element {

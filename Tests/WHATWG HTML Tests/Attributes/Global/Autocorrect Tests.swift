@@ -15,10 +15,9 @@ extension `Autocorrect Tests` {
         }
 
         @Test(
-            "Autocorrect cases description should match the spec",
             arguments: WHATWG.HTML.Autocorrect.Attribute.allCases
         )
-        func cases(autocorrect: WHATWG.HTML.Autocorrect.Attribute) {
+        func `Autocorrect cases description should match the spec`(autocorrect: WHATWG.HTML.Autocorrect.Attribute) {
             switch autocorrect {
             case .on: #expect(autocorrect.description == "on")
             case .empty: #expect(autocorrect.description == "")

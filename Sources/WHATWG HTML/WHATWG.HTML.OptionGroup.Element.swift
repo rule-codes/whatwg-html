@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.OptionGroup {
 
     public struct Element: WHATWG.HTML.Element {

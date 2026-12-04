@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Blocking {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.DataList {
 
     public struct Element: WHATWG.HTML.Element {

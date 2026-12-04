@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Canvas {
 
     public struct Element: WHATWG.HTML.Element {

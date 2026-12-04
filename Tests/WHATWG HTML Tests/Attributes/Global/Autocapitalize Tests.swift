@@ -15,9 +15,8 @@ extension `Autocapitalize Tests` {
         }
 
         @Test(
-            "Autocapitalize cases description should match the spec",
             arguments: WHATWG.HTML.Autocapitalize.Attribute.allCases
-        ) func cases(autocapitalize: WHATWG.HTML.Autocapitalize.Attribute) {
+        ) func `Autocapitalize cases description should match the spec`(autocapitalize: WHATWG.HTML.Autocapitalize.Attribute) {
             switch autocapitalize {
             case .none: #expect(autocapitalize.description == "none")
             case .off: #expect(autocapitalize.description == "off")

@@ -15,10 +15,9 @@ extension `Enterkeyhint Tests` {
         }
 
         @Test(
-            "Enterkeyhint cases description should match the spec",
             arguments: WHATWG.HTML.Enterkeyhint.Attribute.allCases
         )
-        func cases(enterkeyhint: WHATWG.HTML.Enterkeyhint.Attribute) {
+        func `Enterkeyhint cases description should match the spec`(enterkeyhint: WHATWG.HTML.Enterkeyhint.Attribute) {
             switch enterkeyhint {
             case .enter: #expect(enterkeyhint.description == "enter")
             case .done: #expect(enterkeyhint.description == "done")

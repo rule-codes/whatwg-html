@@ -1,10 +1,9 @@
-
 extension WHATWG.HTML.ShadowRootClonable {
 
     public struct Attribute: WHATWG.HTML.BooleanAttribute, CustomStringConvertible {
         public var rawValue: Bool
 
-        public init(value: Bool = true) { self.rawValue = value }
+        public init(rawValue: Bool = true) { self.rawValue = rawValue }
     }
 }
 

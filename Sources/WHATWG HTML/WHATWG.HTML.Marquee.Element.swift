@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Marquee {
 
     @available(*, deprecated, message: "Use CSS animations instead.")

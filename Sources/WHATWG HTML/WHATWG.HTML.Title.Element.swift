@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Title {
 
     public struct Element: WHATWG.HTML.Element {

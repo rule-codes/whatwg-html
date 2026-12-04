@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ImageSrcSet {
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
 

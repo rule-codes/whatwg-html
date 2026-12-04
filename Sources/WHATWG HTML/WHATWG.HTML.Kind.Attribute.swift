@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Kind {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

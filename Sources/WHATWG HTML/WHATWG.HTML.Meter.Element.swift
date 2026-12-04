@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Meter {
 
     public struct Element: WHATWG.HTML.Element {
@@ -15,7 +14,7 @@ extension WHATWG.HTML.Meter {
 
         public var optimum: WHATWG.HTML.Optimum.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute.ID?
+        public var form: WHATWG.HTML.Id.Attribute?
 
         public init(
             value: WHATWG.HTML.Value.Attribute<Double>,
@@ -24,7 +23,7 @@ extension WHATWG.HTML.Meter {
             low: WHATWG.HTML.Low.Attribute? = nil,
             high: WHATWG.HTML.High.Attribute? = nil,
             optimum: WHATWG.HTML.Optimum.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute.ID? = nil
+            form: WHATWG.HTML.Id.Attribute? = nil
         ) {
             self.value = value
             self.min = min

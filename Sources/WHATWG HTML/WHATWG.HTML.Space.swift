@@ -1,12 +1,13 @@
 public import Geometry
 
+@available(*, deprecated, message: "rewrite: Geometry::Geometry")
 public typealias GeometryTypeAlias = Geometry
 
 extension WHATWG.HTML {
 
     public enum Space {}
 
-    public typealias Geometry<Scalar> = GeometryTypeAlias<Scalar, WHATWG.HTML.Space>
+    public typealias Geometry<Scalar> = Geometry::Geometry<Scalar, WHATWG.HTML.Space>
 }
 
 extension WHATWG.HTML {

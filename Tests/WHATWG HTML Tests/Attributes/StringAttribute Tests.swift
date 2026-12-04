@@ -74,7 +74,8 @@ extension `StringAttribute Tests` {
 
         @Test func `Empty string value`() {
             let attr = TestStringAttribute(value: "")
-            #expect(attr.rawValue.isEmpty)
+            let value: String = attr.rawValue
+            #expect(value.isEmpty)
             #expect(attr.description.isEmpty)
         }
 

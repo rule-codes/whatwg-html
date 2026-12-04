@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Integrity {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

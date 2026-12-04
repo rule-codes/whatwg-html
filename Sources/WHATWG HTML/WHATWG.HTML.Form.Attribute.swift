@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Form {
     public struct Attribute: Sendable, Hashable {
 
@@ -45,4 +44,8 @@ extension WHATWG.HTML.Form.Attribute {
     public mutating func target(_ value: WHATWG.HTML.FormTarget.Attribute?) { self.target = value }
 }
 
-extension WHATWG.HTML.Form.Attribute { public typealias ID = WHATWG.HTML.Id.Attribute }
+extension WHATWG.HTML.Form.Attribute {
+
+    @available(*, deprecated, message: "rewrite: WHATWG.HTML.Id.Attribute")
+    public typealias ID = WHATWG.HTML.Id.Attribute
+}

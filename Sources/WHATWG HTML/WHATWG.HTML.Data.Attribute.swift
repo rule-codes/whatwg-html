@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Data {
 
     public struct Attribute: WHATWG.HTML.Attribute {

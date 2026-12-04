@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Meta.Property {
 
     /// The RDFa `property` attribute of a `meta` element, which Open Graph reads (`og:title`).

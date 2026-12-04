@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Draggable {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Nonce {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

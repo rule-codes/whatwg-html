@@ -10,7 +10,7 @@ extension `Performance Tests Tests` {
 
         @Test(.timed(threshold: .milliseconds(1)))
         func `Autofocus RFC pattern`() {
-            let attr = WHATWG.HTML.Autofocus.Attribute(value: true)
+            let attr = WHATWG.HTML.Autofocus.Attribute(rawValue: true)
             let _ = [UInt8](attr)
         }
 

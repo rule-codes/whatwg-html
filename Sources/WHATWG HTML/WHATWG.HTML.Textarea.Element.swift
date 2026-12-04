@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Textarea {
 
     public struct Element: WHATWG.HTML.Element {
@@ -17,7 +16,7 @@ extension WHATWG.HTML.Textarea {
 
         public var disabled: WHATWG.HTML.Disabled.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute.ID?
+        public var form: WHATWG.HTML.Id.Attribute?
 
         public var maxlength: WHATWG.HTML.Maxlength.Attribute?
 
@@ -45,7 +44,7 @@ extension WHATWG.HTML.Textarea {
             cols: WHATWG.HTML.Cols.Attribute? = nil,
             dirname: WHATWG.HTML.Dirname.Attribute? = nil,
             disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute.ID? = nil,
+            form: WHATWG.HTML.Id.Attribute? = nil,
             maxlength: WHATWG.HTML.Maxlength.Attribute? = nil,
             minlength: WHATWG.HTML.Minlength.Attribute? = nil,
             name: WHATWG.HTML.Name.Attribute? = nil,

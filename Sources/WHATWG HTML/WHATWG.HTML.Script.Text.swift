@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Script {
 
     /// Text a `script` element can hold, as the standard restricts it (HTML section 4.12.1.3,

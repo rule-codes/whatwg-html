@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.InsertedText {
 
     public struct Element: WHATWG.HTML.Element {

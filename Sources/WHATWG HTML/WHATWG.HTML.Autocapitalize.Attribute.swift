@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Autocapitalize {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Enterkeyhint {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

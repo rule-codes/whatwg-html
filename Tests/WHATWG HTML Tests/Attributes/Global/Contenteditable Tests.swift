@@ -15,9 +15,8 @@ extension `Contenteditable Tests` {
         }
 
         @Test(
-            "Contenteditable cases description should match the spec",
             arguments: WHATWG.HTML.Contenteditable.Attribute.allCases
-        ) func cases(contenteditable: WHATWG.HTML.Contenteditable.Attribute) {
+        ) func `Contenteditable cases description should match the spec`(contenteditable: WHATWG.HTML.Contenteditable.Attribute) {
             switch contenteditable {
             case .true: #expect(contenteditable.description == "true")
             case .false: #expect(contenteditable.description == "false")

@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input.Element {
 
     public enum Variant: Sendable, Hashable {

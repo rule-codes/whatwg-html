@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Select {
 
     public struct Element: WHATWG.HTML.Element {
@@ -13,7 +12,7 @@ extension WHATWG.HTML.Select {
 
         public var disabled: WHATWG.HTML.Disabled.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute.ID?
+        public var form: WHATWG.HTML.Id.Attribute?
 
         public var autofocus: WHATWG.HTML.Autofocus.Attribute?
 
@@ -23,7 +22,7 @@ extension WHATWG.HTML.Select {
             required: WHATWG.HTML.Required.Attribute? = nil,
             size: WHATWG.HTML.Size.Attribute? = nil,
             disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute.ID? = nil,
+            form: WHATWG.HTML.Id.Attribute? = nil,
             autofocus: WHATWG.HTML.Autofocus.Attribute? = nil
         ) {
             self.multiple = multiple

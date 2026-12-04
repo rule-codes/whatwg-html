@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Area.Element {
     public enum Shape: Sendable, Hashable {
 

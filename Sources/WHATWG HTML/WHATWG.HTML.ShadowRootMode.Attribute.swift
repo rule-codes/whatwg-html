@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ShadowRootMode {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

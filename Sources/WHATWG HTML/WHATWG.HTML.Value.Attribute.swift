@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Value {
     public struct Attribute<Element: Sendable & Hashable>: WHATWG.HTML.Attribute {
         public var value: Element

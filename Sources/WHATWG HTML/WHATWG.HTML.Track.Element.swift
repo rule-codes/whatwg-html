@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Track {
 
     public struct Element: WHATWG.HTML.Element {

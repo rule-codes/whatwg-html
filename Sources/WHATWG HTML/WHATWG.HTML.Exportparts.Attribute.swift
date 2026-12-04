@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Exportparts {
 
     public struct Attribute: WHATWG.HTML.Attribute {
@@ -20,28 +19,6 @@ extension WHATWG.HTML.Exportparts {
 extension WHATWG.HTML.Exportparts.Attribute {
 
     @inlinable public static var attribute: String { "exportparts" }
-
-    public struct PartMapping: Sendable, Hashable {
-
-        public let originalName: String
-
-        public let exposedName: String
-
-        public init(originalName: String, exposedName: String) {
-            self.originalName = originalName
-            self.exposedName = exposedName
-        }
-    }
-}
-
-extension WHATWG.HTML.Exportparts.Attribute.PartMapping {
-
-    public var description: String {
-        guard originalName == exposedName else {
-            return "\(originalName):\(exposedName)"
-        }
-        return originalName
-    }
 }
 
 extension WHATWG.HTML.Exportparts.Attribute: CustomStringConvertible {

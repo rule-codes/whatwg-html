@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Ruby {
 
     public struct Element: WHATWG.HTML.Element {

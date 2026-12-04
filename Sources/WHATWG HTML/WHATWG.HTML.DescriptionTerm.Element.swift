@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.DescriptionTerm {
 
     public struct Element: WHATWG.HTML.Element {

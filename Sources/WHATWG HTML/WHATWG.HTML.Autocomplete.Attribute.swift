@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Autocomplete {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

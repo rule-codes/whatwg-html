@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Download.Attribute {
     public enum Value: Sendable, Hashable {
 

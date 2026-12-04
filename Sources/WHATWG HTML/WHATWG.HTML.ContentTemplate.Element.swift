@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ContentTemplate {
 
     public struct Element: WHATWG.HTML.Element {

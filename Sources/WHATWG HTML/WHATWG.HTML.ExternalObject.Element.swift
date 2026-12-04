@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ExternalObject {
 
     public struct Element: WHATWG.HTML.Element {
@@ -7,7 +6,7 @@ extension WHATWG.HTML.ExternalObject {
 
         public var type: WHATWG.HTML.ExternalObject.`Type`.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute.ID?
+        public var form: WHATWG.HTML.Id.Attribute?
 
         public var name: WHATWG.HTML.Name.Attribute?
 
@@ -20,7 +19,7 @@ extension WHATWG.HTML.ExternalObject {
         public init(
             data: WHATWG.HTML.ExternalObject.Data.Attribute? = nil,
             type: WHATWG.HTML.ExternalObject.`Type`.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute.ID? = nil,
+            form: WHATWG.HTML.Id.Attribute? = nil,
             name: WHATWG.HTML.Name.Attribute? = nil,
             height: WHATWG.HTML.Height.Attribute? = nil,
             width: WHATWG.HTML.Width.Attribute? = nil,

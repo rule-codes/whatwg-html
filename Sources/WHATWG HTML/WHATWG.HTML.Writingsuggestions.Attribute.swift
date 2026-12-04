@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Writingsuggestions {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ContentSpan {
 
     public struct Element: WHATWG.HTML.Element {

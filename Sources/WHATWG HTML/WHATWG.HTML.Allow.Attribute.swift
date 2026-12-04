@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Allow {
     /// The permissions policy an `iframe` or `fencedframe` gives its content, written as a
     /// serialized permissions policy such as `camera 'none'; fullscreen 'self'`.

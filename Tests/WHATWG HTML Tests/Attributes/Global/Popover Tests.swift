@@ -15,10 +15,9 @@ extension `Popover Tests` {
         }
 
         @Test(
-            "Popover cases description should match the spec",
             arguments: WHATWG.HTML.Popover.Attribute.allCases
         )
-        func cases(popover: WHATWG.HTML.Popover.Attribute) {
+        func `Popover cases description should match the spec`(popover: WHATWG.HTML.Popover.Attribute) {
             switch popover {
             case .auto: #expect(popover.description == "auto")
             case .manual: #expect(popover.description == "manual")

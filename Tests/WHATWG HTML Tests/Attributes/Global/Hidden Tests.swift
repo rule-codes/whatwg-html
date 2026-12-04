@@ -15,9 +15,8 @@ extension `Hidden Tests` {
         }
 
         @Test(
-            "Hidden cases description should match the spec",
             arguments: WHATWG.HTML.Hidden.Attribute.allCases
-        ) func cases(
+        ) func `Hidden cases description should match the spec`(
             hidden: WHATWG.HTML.Hidden.Attribute
         ) {
             switch hidden {

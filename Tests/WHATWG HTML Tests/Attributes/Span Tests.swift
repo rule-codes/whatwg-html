@@ -30,7 +30,7 @@ extension `Span Tests` {
         }
 
         @Test func `an integer span outside 1 to 1000 is refused`() {
-            let widths = [0, 1001, 1000]
+            let widths: [Cardinal] = [0, 1001, 1000]
             #expect(WHATWG.HTML.Span.Attribute(widths[0]) == nil)
             #expect(WHATWG.HTML.Span.Attribute(widths[1]) == nil)
             #expect(WHATWG.HTML.Span.Attribute(widths[2])?.width == 1000)

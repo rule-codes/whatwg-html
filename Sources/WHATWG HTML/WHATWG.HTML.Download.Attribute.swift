@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Download {
 
     public struct Attribute: WHATWG.HTML.Attribute, CustomStringConvertible {

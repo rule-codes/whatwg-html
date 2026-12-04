@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Area {
 
     public struct Element: WHATWG.HTML.Element {
@@ -85,10 +84,10 @@ extension WHATWG.HTML.Area.Element.Shape {
 extension WHATWG.HTML.Area.Element {
 
     public static func rectangle(
-        x1: Int,
-        y1: Int,
-        x2: Int,
-        y2: Int,
+        x1: some BinaryInteger,
+        y1: some BinaryInteger,
+        x2: some BinaryInteger,
+        y2: some BinaryInteger,
         href: WHATWG.HTML.Href.Attribute,
         alt: WHATWG.HTML.Alt.Attribute,
         target: WHATWG.HTML.Target.Attribute? = nil
@@ -103,9 +102,9 @@ extension WHATWG.HTML.Area.Element {
     }
 
     public static func circle(
-        x: Int,
-        y: Int,
-        radius: Int,
+        x: some BinaryInteger,
+        y: some BinaryInteger,
+        radius: some BinaryInteger,
         href: WHATWG.HTML.Href.Attribute,
         alt: WHATWG.HTML.Alt.Attribute,
         target: WHATWG.HTML.Target.Attribute? = nil

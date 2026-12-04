@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.KeyboardInput {
 
     public struct Element: WHATWG.HTML.Element {

@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ListItem {
 
     public struct Element: WHATWG.HTML.Element {

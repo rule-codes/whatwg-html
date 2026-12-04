@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input.Element {
     public struct DatetimeLocal: Sendable, Hashable {
 
@@ -40,7 +39,7 @@ extension WHATWG.HTML.Input.Element {
         step: WHATWG.HTML.Step.Attribute? = nil,
         disabled: WHATWG.HTML.Disabled.Attribute? = nil,
         required: WHATWG.HTML.Required.Attribute? = nil,
-        form: WHATWG.HTML.Form.Attribute.ID? = nil
+        form: WHATWG.HTML.Id.Attribute? = nil
     ) -> Self {
         .init(
             name: name,

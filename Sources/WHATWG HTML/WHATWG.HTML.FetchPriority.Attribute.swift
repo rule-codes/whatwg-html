@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.FetchPriority {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

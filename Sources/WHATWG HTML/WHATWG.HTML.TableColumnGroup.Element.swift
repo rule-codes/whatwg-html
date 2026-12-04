@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.TableColumnGroup {
 
     public struct Element: WHATWG.HTML.Element {

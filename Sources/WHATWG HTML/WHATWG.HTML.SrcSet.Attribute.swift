@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.SrcSet {
     /// The srcset attribute of the img and source elements: a list of image candidates.
     /// The link element's attribute of the same value is imagesrcset, a type of its own.

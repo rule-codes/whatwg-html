@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Optimum {
 
     public struct Attribute: WHATWG.HTML.Attribute, CustomStringConvertible {

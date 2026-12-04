@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Subscript {
 
     public struct Element: WHATWG.HTML.Element {

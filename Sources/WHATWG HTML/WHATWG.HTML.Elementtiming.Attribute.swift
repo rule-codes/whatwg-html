@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Elementtiming {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

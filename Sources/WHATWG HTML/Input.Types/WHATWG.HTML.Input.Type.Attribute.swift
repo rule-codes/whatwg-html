@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input.`Type` {
 
     public enum Attribute: String, CustomStringConvertible {

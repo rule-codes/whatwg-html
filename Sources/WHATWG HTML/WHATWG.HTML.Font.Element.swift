@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Font {
 
     @available(*, deprecated, message: "Use CSS for font styling instead.")

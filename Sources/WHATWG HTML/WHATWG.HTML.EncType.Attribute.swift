@@ -43,16 +43,11 @@ extension IETF.RFC.`2045`.ContentType {
 
             return IETF.RFC.`2045`.ContentType(__unchecked: (), type: "multipart", subtype: "form-data")
         }
-        do {
-            return IETF.RFC.`2045`.ContentType(
-                __unchecked: (),
-                type: "multipart",
-                subtype: "form-data",
-
-                parameters: [try .init("boundary"): boundary]
-            )
-        } catch {
-            preconditionFailure("\"boundary\" is a valid parameter name: \(error)")
-        }
+        return IETF.RFC.`2045`.ContentType(
+            __unchecked: (),
+            type: "multipart",
+            subtype: "form-data",
+            parameters: [.init(__unchecked: (), rawValue: "boundary"): boundary]
+        )
     }
 }

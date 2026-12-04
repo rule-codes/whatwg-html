@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Inputmode {
 
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {

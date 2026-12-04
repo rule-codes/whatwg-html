@@ -6,16 +6,17 @@ extension WHATWG.HTML {
         ExpressibleByBooleanLiteral, CaseIterable, RawRepresentable
     {
         var rawValue: Bool { get }
-        init(value: Bool)
+        init(rawValue: Bool)
     }
 }
 
 extension WHATWG.HTML.BooleanAttribute {
-    public init?(rawValue value: Bool) { self = .init(value: value) }
+    @available(*, deprecated, renamed: "init(rawValue:)")
+    public init(value: Bool) { self.init(rawValue: value) }
 }
 
 extension WHATWG.HTML.BooleanAttribute {
-    public init(booleanLiteral value: Bool) { self = .init(value: value) }
+    public init(booleanLiteral value: Bool) { self.init(rawValue: value) }
 }
 
 extension WHATWG.HTML.BooleanAttribute {

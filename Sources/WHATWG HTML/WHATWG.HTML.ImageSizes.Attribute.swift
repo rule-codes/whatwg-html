@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.ImageSizes {
     @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
 

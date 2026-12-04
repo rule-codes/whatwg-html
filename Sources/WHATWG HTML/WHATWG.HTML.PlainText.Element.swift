@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.PlainText {
 
     @available(

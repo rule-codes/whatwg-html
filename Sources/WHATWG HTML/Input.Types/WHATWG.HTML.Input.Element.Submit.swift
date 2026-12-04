@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input.Element {
     public struct Submit: Sendable, Hashable {
 
@@ -45,7 +44,7 @@ extension WHATWG.HTML.Input.Element {
         formnovalidate: WHATWG.HTML.FormNovalidate.Attribute? = nil,
         formtarget: WHATWG.HTML.FormTarget.Attribute? = nil,
         disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-        form: WHATWG.HTML.Form.Attribute.ID? = nil
+        form: WHATWG.HTML.Id.Attribute? = nil
     ) -> Self {
         .init(
             name: name,

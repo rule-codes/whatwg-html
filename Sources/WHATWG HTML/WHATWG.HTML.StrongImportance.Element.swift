@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.StrongImportance {
 
     public struct Element: WHATWG.HTML.Element {

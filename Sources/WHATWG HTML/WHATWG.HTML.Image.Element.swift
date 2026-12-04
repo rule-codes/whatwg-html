@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Image {
     public struct Element: WHATWG.HTML.Element {
         public var src: WHATWG.HTML.Src.Attribute?

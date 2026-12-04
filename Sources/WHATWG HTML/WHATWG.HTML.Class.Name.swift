@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Class {
 
     /// One class name: a token of the `class` attribute, which is not empty and holds no

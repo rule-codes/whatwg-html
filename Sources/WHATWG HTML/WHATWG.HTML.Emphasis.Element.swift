@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Emphasis {
 
     public struct Element: WHATWG.HTML.Element {

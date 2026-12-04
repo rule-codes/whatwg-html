@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Input {
 
     public struct Element: WHATWG.HTML.Element {
@@ -7,14 +6,14 @@ extension WHATWG.HTML.Input {
 
         public var disabled: WHATWG.HTML.Disabled.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute.ID?
+        public var form: WHATWG.HTML.Id.Attribute?
 
         public var type: WHATWG.HTML.Input.Element.Variant
 
         public init(
             name: WHATWG.HTML.Name.Attribute? = nil,
             disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute.ID? = nil,
+            form: WHATWG.HTML.Id.Attribute? = nil,
             type: WHATWG.HTML.Input.Element.Variant
         ) {
             self.name = name

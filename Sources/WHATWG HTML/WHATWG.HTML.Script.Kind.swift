@@ -1,4 +1,3 @@
-
 extension WHATWG.HTML.Script {
 
     /// What a `script` element holds, as its `type` attribute decides (HTML section 4.12.1).

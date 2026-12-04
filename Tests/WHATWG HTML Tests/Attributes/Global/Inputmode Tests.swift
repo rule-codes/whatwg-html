@@ -15,10 +15,9 @@ extension `Inputmode Tests` {
         }
 
         @Test(
-            "Inputmode cases description should match the spec",
             arguments: WHATWG.HTML.Inputmode.Attribute.allCases
         )
-        func cases(inputmode: WHATWG.HTML.Inputmode.Attribute) {
+        func `Inputmode cases description should match the spec`(inputmode: WHATWG.HTML.Inputmode.Attribute) {
             switch inputmode {
             case .none: #expect(inputmode.description == "none")
             case .text: #expect(inputmode.description == "text")
