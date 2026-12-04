@@ -1,5 +1,5 @@
 public import RFC_2045
-public import WHATWG_HTML_Shared
+public import WHATWG_HTML
 
 extension WHATWG.HTML.Event {
 

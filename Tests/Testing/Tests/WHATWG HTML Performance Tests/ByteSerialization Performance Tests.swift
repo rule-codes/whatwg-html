@@ -1,6 +1,6 @@
 import Testing
 
-@testable import WHATWG_HTML_GlobalAttributes
+@testable import WHATWG_HTML
 
 enum `Performance Tests Tests` {}
 

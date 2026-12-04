@@ -1,7 +1,7 @@
 import RFC_2045
 import Testing
 import WHATWG_HTML_Server_Sent_Events
-import WHATWG_HTML_Shared
+import WHATWG_HTML
 
 @Suite struct `Stream Tests` {
 

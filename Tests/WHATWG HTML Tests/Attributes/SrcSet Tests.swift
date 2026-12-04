@@ -1,6 +1,5 @@
 import Testing
-import WHATWG_HTML_MediaAttributes
-import WHATWG_HTML_Shared
+import WHATWG_HTML
 
 @Suite
 struct `SrcSet Tests` {

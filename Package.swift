@@ -12,126 +12,25 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-
         .library(
-            name: "WHATWG HTML Shared",
-            targets: ["WHATWG HTML Shared"]
+            name: "WHATWG HTML",
+            targets: ["WHATWG HTML"]
         ),
-
         .library(
-            name: "WHATWG HTML FormData",
-            targets: ["WHATWG HTML FormData"]
+            name: "WHATWG HTML Form Data",
+            targets: ["WHATWG HTML Form Data"]
         ),
-
         .library(
             name: "WHATWG HTML Server Sent Events",
             targets: ["WHATWG HTML Server Sent Events"]
         ),
-
         .library(
             name: "WHATWG HTML Cross Origin Opener Policy",
             targets: ["WHATWG HTML Cross Origin Opener Policy"]
         ),
-
         .library(
             name: "WHATWG HTML Tokenizer",
             targets: ["WHATWG HTML Tokenizer"]
-        ),
-
-        .library(
-            name: "WHATWG HTML Document",
-            targets: ["WHATWG HTML Document"]
-        ),
-        .library(
-            name: "WHATWG HTML Metadata",
-            targets: ["WHATWG HTML Metadata"]
-        ),
-        .library(
-            name: "WHATWG HTML Sections",
-            targets: ["WHATWG HTML Sections"]
-        ),
-        .library(
-            name: "WHATWG HTML Grouping",
-            targets: ["WHATWG HTML Grouping"]
-        ),
-        .library(
-            name: "WHATWG HTML TextSemantics",
-            targets: ["WHATWG HTML TextSemantics"]
-        ),
-        .library(
-            name: "WHATWG HTML Links",
-            targets: ["WHATWG HTML Links"]
-        ),
-        .library(
-            name: "WHATWG HTML Edits",
-            targets: ["WHATWG HTML Edits"]
-        ),
-        .library(
-            name: "WHATWG HTML Embedded",
-            targets: ["WHATWG HTML Embedded"]
-        ),
-        .library(
-            name: "WHATWG HTML Tables",
-            targets: ["WHATWG HTML Tables"]
-        ),
-        .library(
-            name: "WHATWG HTML Forms",
-            targets: ["WHATWG HTML Forms"]
-        ),
-        .library(
-            name: "WHATWG HTML Interactive",
-            targets: ["WHATWG HTML Interactive"]
-        ),
-        .library(
-            name: "WHATWG HTML Scripting",
-            targets: ["WHATWG HTML Scripting"]
-        ),
-        .library(
-            name: "WHATWG HTML CustomElements",
-            targets: ["WHATWG HTML CustomElements"]
-        ),
-        .library(
-            name: "WHATWG HTML Obsolete",
-            targets: ["WHATWG HTML Obsolete"]
-        ),
-
-        .library(
-            name: "WHATWG HTML GlobalAttributes",
-            targets: ["WHATWG HTML GlobalAttributes"]
-        ),
-        .library(
-            name: "WHATWG HTML FormAttributes",
-            targets: ["WHATWG HTML FormAttributes"]
-        ),
-        .library(
-            name: "WHATWG HTML LinkAttributes",
-            targets: ["WHATWG HTML LinkAttributes"]
-        ),
-        .library(
-            name: "WHATWG HTML MediaAttributes",
-            targets: ["WHATWG HTML MediaAttributes"]
-        ),
-        .library(
-            name: "WHATWG HTML TableAttributes",
-            targets: ["WHATWG HTML TableAttributes"]
-        ),
-        .library(
-            name: "WHATWG HTML ScriptAttributes",
-            targets: ["WHATWG HTML ScriptAttributes"]
-        ),
-
-        .library(
-            name: "WHATWG HTML Elements",
-            targets: ["WHATWG HTML Elements"]
-        ),
-        .library(
-            name: "WHATWG HTML Attributes",
-            targets: ["WHATWG HTML Attributes"]
-        ),
-
-        .library(
-            name: "WHATWG HTML",
-            targets: ["WHATWG HTML"]
         ),
     ],
     dependencies: [
@@ -156,11 +55,11 @@ let package = Package(
             traits: ["Parser", "Serializer"]
         ),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Radix"]),
+        .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
     ],
     targets: [
-
         .target(
-            name: "WHATWG HTML Shared",
+            name: "WHATWG HTML",
             dependencies: [
                 .product(name: "WHATWG", package: "whatwg"),
                 .product(
@@ -169,296 +68,51 @@ let package = Package(
                 ),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "ASCII", package: "ascii"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML FormData",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared")
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Server Sent Events",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
+                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Cross Origin Opener Policy",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared")
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Tokenizer",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared")
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML GlobalAttributes",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
+                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
                 .product(name: "ISO 8601", package: "iso-8601"),
                 .product(name: "Formatter", package: "formatter"),
             ]
         ),
         .target(
-            name: "WHATWG HTML FormAttributes",
+            name: "WHATWG HTML Form Data",
             dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-                .product(name: "ISO 8601", package: "iso-8601"),
+                .target(name: "WHATWG HTML")
             ]
         ),
         .target(
-            name: "WHATWG HTML LinkAttributes",
+            name: "WHATWG HTML Server Sent Events",
             dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-            ]
-        ),
-        .target(
-            name: "WHATWG HTML MediaAttributes",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
+                .target(name: "WHATWG HTML"),
                 .product(name: "RFC 2045", package: "ietf-rfc-2045"),
             ]
         ),
         .target(
-            name: "WHATWG HTML TableAttributes",
-            dependencies: [.target(name: "WHATWG HTML Shared")]
-        ),
-        .target(
-            name: "WHATWG HTML ScriptAttributes",
+            name: "WHATWG HTML Cross Origin Opener Policy",
             dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
+                .target(name: "WHATWG HTML")
             ]
         ),
-
         .target(
-            name: "WHATWG HTML Document",
+            name: "WHATWG HTML Tokenizer",
             dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML Attributes"),
+                .target(name: "WHATWG HTML")
             ]
         ),
-
-        .target(
-            name: "WHATWG HTML Metadata",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML LinkAttributes"),
-                .target(name: "WHATWG HTML ScriptAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Sections",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Grouping",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML TextSemantics",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML LinkAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Links",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML LinkAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Edits",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Embedded",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-                .target(name: "WHATWG HTML LinkAttributes"),
-                .target(name: "WHATWG HTML ScriptAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Tables",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML TableAttributes"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Forms",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-                .target(name: "WHATWG HTML TableAttributes"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-                .target(name: "WHATWG HTML LinkAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Interactive",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Scripting",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML ScriptAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-                .target(name: "WHATWG HTML LinkAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML CustomElements",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Obsolete",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML TableAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Elements",
-            dependencies: [
-                .target(name: "WHATWG HTML Document"),
-                .target(name: "WHATWG HTML Metadata"),
-                .target(name: "WHATWG HTML Sections"),
-                .target(name: "WHATWG HTML Grouping"),
-                .target(name: "WHATWG HTML TextSemantics"),
-                .target(name: "WHATWG HTML Links"),
-                .target(name: "WHATWG HTML Edits"),
-                .target(name: "WHATWG HTML Embedded"),
-                .target(name: "WHATWG HTML Tables"),
-                .target(name: "WHATWG HTML Forms"),
-                .target(name: "WHATWG HTML Interactive"),
-                .target(name: "WHATWG HTML Scripting"),
-                .target(name: "WHATWG HTML CustomElements"),
-                .target(name: "WHATWG HTML Obsolete"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML Attributes",
-            dependencies: [
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-                .target(name: "WHATWG HTML LinkAttributes"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-                .target(name: "WHATWG HTML TableAttributes"),
-                .target(name: "WHATWG HTML ScriptAttributes"),
-            ]
-        ),
-
-        .target(
-            name: "WHATWG HTML",
-            dependencies: [
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML FormData"),
-                .target(name: "WHATWG HTML Server Sent Events"),
-                .target(name: "WHATWG HTML Cross Origin Opener Policy"),
-                .target(name: "WHATWG HTML Elements"),
-                .target(name: "WHATWG HTML Attributes"),
-            ]
-        ),
-
         .testTarget(
             name: "WHATWG HTML Tests",
             dependencies: [
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "ISO 8601", package: "iso-8601"),
-                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
                 .target(name: "WHATWG HTML"),
-                .target(name: "WHATWG HTML Shared"),
-                .target(name: "WHATWG HTML FormData"),
+                .target(name: "WHATWG HTML Form Data"),
                 .target(name: "WHATWG HTML Server Sent Events"),
                 .target(name: "WHATWG HTML Cross Origin Opener Policy"),
                 .target(name: "WHATWG HTML Tokenizer"),
-                .target(name: "WHATWG HTML Elements"),
-                .target(name: "WHATWG HTML Attributes"),
-                .target(name: "WHATWG HTML Document"),
-                .target(name: "WHATWG HTML Metadata"),
-                .target(name: "WHATWG HTML Sections"),
-                .target(name: "WHATWG HTML Grouping"),
-                .target(name: "WHATWG HTML TextSemantics"),
-                .target(name: "WHATWG HTML Embedded"),
-                .target(name: "WHATWG HTML Forms"),
-                .target(name: "WHATWG HTML Obsolete"),
-                .target(name: "WHATWG HTML GlobalAttributes"),
-                .target(name: "WHATWG HTML FormAttributes"),
-                .target(name: "WHATWG HTML LinkAttributes"),
-                .target(name: "WHATWG HTML MediaAttributes"),
-                .target(name: "WHATWG HTML TableAttributes"),
-                .target(name: "WHATWG HTML ScriptAttributes"),
+                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "ISO 8601", package: "iso-8601"),
+                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"

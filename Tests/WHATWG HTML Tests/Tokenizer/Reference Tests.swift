@@ -1,5 +1,5 @@
 import Testing
-import WHATWG_HTML_Shared
+import WHATWG_HTML
 
 @testable import WHATWG_HTML_Tokenizer
 

@@ -1,4 +1,4 @@
-import WHATWG_HTML_Shared
+import WHATWG_HTML
 
 extension WHATWG.HTML.Opener.Policy.Parser {
 

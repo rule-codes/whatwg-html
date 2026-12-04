@@ -1,7 +1,7 @@
 import Testing
 import WHATWG_HTML
 
-@testable import WHATWG_HTML_FormData
+@testable import WHATWG_HTML_Form_Data
 
 @Suite struct `EntryList Tests` {
 
