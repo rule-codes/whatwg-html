@@ -16,14 +16,14 @@ extension WHATWG.HTML.Span {
 
         /// A span of `value` columns, or `nil` outside 1 to 1000.
         public init?(_ value: Cardinal) {
-            guard let count = Int(exactly: value.rawValue), Self.range.contains(count) else {
+            guard let count = Int(exactly: value), Self.range.contains(count) else {
                 return nil
             }
             self.width = count
         }
 
         @_disfavoredOverload
-        @available(*, deprecated, message: "rewrite: WHATWG.HTML.Span.Attribute(Cardinal(UInt(clamping: $0)))")
+        @available(*, deprecated, message: "rewrite: Attribute.init(Cardinal(UInt(clamping: $0)))")
         public init?(_ value: some BinaryInteger) {
             guard let count = Int(exactly: value), Self.range.contains(count) else { return nil }
             self.width = count

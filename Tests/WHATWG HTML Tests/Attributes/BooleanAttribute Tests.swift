@@ -8,8 +8,6 @@ import WHATWG_HTML
 
 @dynamicMemberLookup private struct TestBooleanAttribute: WHATWG.HTML.BooleanAttribute {
     var rawValue: Bool
-
-    init(rawValue: Bool) { self.rawValue = rawValue }
 }
 
 extension TestBooleanAttribute {

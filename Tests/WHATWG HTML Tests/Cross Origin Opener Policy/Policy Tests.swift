@@ -1,6 +1,6 @@
 import Testing
-import WHATWG_HTML_Cross_Origin_Opener_Policy
 import WHATWG_HTML
+import WHATWG_HTML_Cross_Origin_Opener_Policy
 
 @Suite struct `Policy Tests` {
 

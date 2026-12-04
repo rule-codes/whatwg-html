@@ -1,6 +1,6 @@
 import Testing
-import WHATWG_HTML_Server_Sent_Events
 import WHATWG_HTML
+import WHATWG_HTML_Server_Sent_Events
 
 @Suite struct `Parser Tests` {
 

@@ -24,7 +24,7 @@ extension String {
     }
 
     public func padded(to width: Cardinal, with character: Character) -> String {
-        let padding = max(0, Int(clamping: width.rawValue) - self.count)
+        let padding = max(0, Int(clamping: width) - self.count)
         return String(repeating: character, count: padding) + self
     }
 

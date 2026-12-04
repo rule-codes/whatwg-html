@@ -60,8 +60,9 @@ extension WHATWG.HTML.Form.Data.Entry.List {
 
     @_disfavoredOverload
     @available(*, deprecated, message: "the count of removed entries is a Cardinal")
-    @inlinable @discardableResult public mutating func remove(name: String) -> Int {
-        Int(clamping: (remove(name: name) as Cardinal).rawValue)
+    @discardableResult
+    public mutating func remove(name: String) -> Int {
+        Int(clamping: remove(name: name) as Cardinal)
     }
 
     @inlinable public var count: Int { entries.count }
