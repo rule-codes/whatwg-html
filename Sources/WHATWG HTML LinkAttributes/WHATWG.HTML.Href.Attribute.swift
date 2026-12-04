@@ -1,5 +1,5 @@
-public import RFC_6531
 public import RFC_3986
+public import RFC_6531
 public import WHATWG_HTML_Shared
 
 extension WHATWG.HTML.Href {
