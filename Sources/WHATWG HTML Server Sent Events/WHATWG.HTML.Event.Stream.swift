@@ -1,4 +1,4 @@
-public import RFC_2045
+public import IETF_RFC_2045
 public import WHATWG_HTML
 
 extension WHATWG.HTML.Event {

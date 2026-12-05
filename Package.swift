@@ -69,10 +69,10 @@ let package = Package(
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
                 .product(name: "ISO 8601", package: "iso-8601"),
                 .product(name: "Formatter", package: "formatter"),
             ]
@@ -88,7 +88,7 @@ let package = Package(
             name: "WHATWG HTML Server Sent Events",
             dependencies: [
                 .target(name: "WHATWG HTML"),
-                .product(name: "RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
             ]
         ),
         .target(
@@ -111,9 +111,9 @@ let package = Package(
                 .target(name: "WHATWG HTML Server Sent Events"),
                 .target(name: "WHATWG HTML Cross Origin Opener Policy"),
                 .target(name: "WHATWG HTML Tokenizer"),
-                .product(name: "RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "ISO 8601", package: "iso-8601"),
-                .product(name: "RFC 6531", package: "ietf-rfc-6531"),
+                .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"

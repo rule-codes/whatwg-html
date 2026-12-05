@@ -1,5 +1,5 @@
-import RFC_3986
-import RFC_6531
+import IETF_RFC_3986
+import IETF_RFC_6531
 import Testing
 import WHATWG_HTML
 
