@@ -158,7 +158,7 @@ extension `Aside Tests` {
             ]
 
             #expect(asides.count == 3)
-            asides.forEach { aside in #expect(type(of: aside).tag == "aside") }
+            for aside in asides { #expect(type(of: aside).tag == "aside") }
         }
     }
 

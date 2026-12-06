@@ -318,7 +318,7 @@ extension `Audio Tests` {
             let audioElements = [audio1, audio2, audio3]
 
             #expect(audioElements.count == 3)
-            audioElements.forEach { audio in
+            for audio in audioElements {
                 #expect(type(of: audio).tag == "audio")
                 #expect(audio.controls != nil)
             }
@@ -344,7 +344,7 @@ extension `Audio Tests` {
             ]
 
             #expect(playlist.count == 3)
-            playlist.forEach { audio in
+            for audio in playlist {
                 #expect(audio.preload == WHATWG.HTML.Preload.Attribute.metadata)
                 #expect(audio.controls != nil)
             }

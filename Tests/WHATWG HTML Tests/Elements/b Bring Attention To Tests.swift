@@ -165,7 +165,7 @@ extension `b Bring Attention To Tests`.`Bring Attention To Tests` {
             let elements = [b1, b2, b3]
 
             #expect(elements.count == 3)
-            elements.forEach { element in #expect(type(of: element).tag == "b") }
+            for element in elements { #expect(type(of: element).tag == "b") }
         }
 
         @Test func `B element within content flow`() {

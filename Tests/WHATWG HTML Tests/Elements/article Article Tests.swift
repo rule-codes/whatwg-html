@@ -97,7 +97,7 @@ extension `Article Tests` {
             ]
 
             #expect(articles.count == 3)
-            articles.forEach { article in #expect(type(of: article).tag == "article") }
+            for article in articles { #expect(type(of: article).tag == "article") }
         }
 
         @Test func `Article collection rendering`() {
@@ -108,7 +108,7 @@ extension `Article Tests` {
             let allArticles = [newsArticle, blogPost, review]
 
             #expect(allArticles.count == 3)
-            allArticles.forEach { article in
+            for article in allArticles {
                 #expect(type(of: article).tag == "article")
             }
         }

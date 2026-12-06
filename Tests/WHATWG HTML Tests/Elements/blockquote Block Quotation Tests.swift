@@ -216,7 +216,7 @@ extension `blockquote Block Quotation Tests`.`Block Quotation Tests` {
             #expect(blockquote2.cite?.rawValue == "https://example.com/source2")
             #expect(blockquote3.cite == nil)
 
-            elements.forEach { element in #expect(type(of: element).tag == "blockquote") }
+            for element in elements { #expect(type(of: element).tag == "blockquote") }
         }
 
         @Test func `BlockQuote element within content flow`() {

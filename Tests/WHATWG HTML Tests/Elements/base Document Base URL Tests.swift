@@ -260,7 +260,7 @@ extension `base Document Base URL Tests`.`Document Base URL Tests` {
             ]
 
             #expect(bases.count == 3)
-            bases.forEach { base in
+            for base in bases {
                 #expect(type(of: base).tag == "base")
             }
         }

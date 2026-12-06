@@ -176,7 +176,7 @@ extension `bdo Bidirectional Text Override Tests`.`Bidirectional Text Override T
             #expect(rtlBdo.dir.rawValue == "rtl")
             #expect(autoBdo.dir.rawValue == "auto")
 
-            elements.forEach { element in #expect(type(of: element).tag == "bdo") }
+            for element in elements { #expect(type(of: element).tag == "bdo") }
         }
 
         @Test func `BDO element within content flow`() {

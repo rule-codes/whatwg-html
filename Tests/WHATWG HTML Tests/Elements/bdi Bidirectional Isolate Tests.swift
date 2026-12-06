@@ -155,7 +155,7 @@ extension `bdi Bidirectional Isolate Tests`.`Bidirectional Isolate Tests` {
             let elements = [bdi1, bdi2, bdi3]
 
             #expect(elements.count == 3)
-            elements.forEach { element in #expect(type(of: element).tag == "bdi") }
+            for element in elements { #expect(type(of: element).tag == "bdi") }
         }
 
         @Test func `BDI element within content flow`() {
