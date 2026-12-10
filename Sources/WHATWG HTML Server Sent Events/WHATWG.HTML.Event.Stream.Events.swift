@@ -2,6 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Event.Stream {
 
+    @frozen
     public struct Events<Failure: Swift.Error>: Sendable {
 
         let make: @Sendable () -> Iterator

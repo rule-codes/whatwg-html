@@ -2,6 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Event.Stream.Events {
 
+    @frozen
     public struct Iterator {
 
         let advance: () async throws(Failure) -> [UInt8]?

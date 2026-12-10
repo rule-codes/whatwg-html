@@ -111,6 +111,7 @@ let package = Package(
                 .target(name: "WHATWG HTML Server Sent Events"),
                 .target(name: "WHATWG HTML Cross Origin Opener Policy"),
                 .target(name: "WHATWG HTML Tokenizer"),
+                .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "ISO 8601", package: "iso-8601"),
                 .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
