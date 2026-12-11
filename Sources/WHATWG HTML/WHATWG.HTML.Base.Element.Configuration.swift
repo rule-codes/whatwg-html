@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Base.Element {
-    public enum Configuration: Sendable, Hashable {
+    @frozen public enum Configuration: Sendable, Hashable {
 
         case href(WHATWG.HTML.Href.Attribute)
 

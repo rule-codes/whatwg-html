@@ -1,4 +1,5 @@
 extension WHATWG.HTML.CharSet {
+    @frozen
     public struct Attribute: Sendable, Hashable, ExpressibleByStringLiteral,
         CustomStringConvertible
     {

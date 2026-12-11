@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Strike {}
+    @frozen public enum Strike {}
 }

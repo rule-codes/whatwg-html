@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Loading {}
+    @frozen public enum Loading {}
 }

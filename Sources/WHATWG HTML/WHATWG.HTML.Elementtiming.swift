@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Elementtiming {}
+    @frozen public enum Elementtiming {}
 }

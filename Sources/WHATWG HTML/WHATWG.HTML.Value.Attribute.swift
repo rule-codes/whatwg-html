@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Value {
-    public struct Attribute<Element: Sendable & Hashable>: WHATWG.HTML.Attribute {
+    @frozen public struct Attribute<Element: Sendable & Hashable>: WHATWG.HTML.Attribute {
         public var value: Element
 
         public init(_ value: Element) { self.value = value }

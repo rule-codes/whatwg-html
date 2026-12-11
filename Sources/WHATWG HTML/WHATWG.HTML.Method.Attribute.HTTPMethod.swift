@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Method.Attribute {
-    public enum HTTPMethod: String {
+    @frozen public enum HTTPMethod: String {
 
         case get
 

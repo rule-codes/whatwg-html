@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Autocapitalize {}
+    @frozen public enum Autocapitalize {}
 }

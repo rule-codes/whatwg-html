@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Lang {}
+    @frozen public enum Lang {}
 }

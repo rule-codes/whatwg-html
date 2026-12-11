@@ -2,8 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// The tag open, end tag open, tag name and self-closing start tag states
-    /// (HTML 13.2.5.6 to 13.2.5.8, and 13.2.5.40).
     mutating func tagState(_ character: UInt8?) {
         switch state {
         case .tagOpen:
@@ -43,7 +41,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The tag open state (HTML 13.2.5.6).
     mutating func tagOpen(_ character: UInt8?) {
         guard let character else {
             emit(UInt8(ascii: "<"))
@@ -71,7 +68,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The end tag open state (HTML 13.2.5.7).
     mutating func endTagOpen(_ character: UInt8?) {
         guard let character else {
             emit(Array("</".utf8))
@@ -89,7 +85,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The attribute states (HTML 13.2.5.32 to 13.2.5.39).
     mutating func attributeState(_ character: UInt8?) {
         switch state {
         case .beforeAttributeName:
@@ -178,8 +173,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The attribute value states: double-quoted, single-quoted and unquoted
-    /// (HTML 13.2.5.36 to 13.2.5.38).
     mutating func attributeValue(_ character: UInt8?) {
         guard let character else {
             endOfFile()

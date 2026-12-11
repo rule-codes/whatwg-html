@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Alt {}
+    @frozen public enum Alt {}
 }

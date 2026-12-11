@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum WebComponentSlot {}
+    @frozen public enum WebComponentSlot {}
 }

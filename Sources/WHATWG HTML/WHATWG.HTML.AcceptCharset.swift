@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum AcceptCharset {}
+    @frozen public enum AcceptCharset {}
 }

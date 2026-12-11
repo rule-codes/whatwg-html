@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Readonly {}
+    @frozen public enum Readonly {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Style {}
+    @frozen public enum Style {}
 }

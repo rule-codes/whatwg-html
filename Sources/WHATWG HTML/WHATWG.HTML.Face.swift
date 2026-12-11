@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Face {}
+    @frozen public enum Face {}
 }

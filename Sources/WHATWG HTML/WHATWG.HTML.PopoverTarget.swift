@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum PopoverTarget {}
+    @frozen public enum PopoverTarget {}
 }

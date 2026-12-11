@@ -2,7 +2,7 @@ public import IETF_RFC_3986
 
 extension WHATWG.HTML.Action {
 
-    @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
+    @dynamicMemberLookup @frozen public struct Attribute: WHATWG.HTML.StringAttribute {
 
         public let rawValue: String
 

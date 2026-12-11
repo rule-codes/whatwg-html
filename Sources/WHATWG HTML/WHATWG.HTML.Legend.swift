@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Legend {}
+    @frozen public enum Legend {}
 }

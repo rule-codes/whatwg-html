@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum ThematicBreak {}
+    @frozen public enum ThematicBreak {}
 }

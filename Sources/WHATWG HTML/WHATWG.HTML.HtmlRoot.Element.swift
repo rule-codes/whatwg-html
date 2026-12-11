@@ -1,6 +1,6 @@
 extension WHATWG.HTML.HtmlRoot {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var xmlns: WHATWG.HTML.Xmlns.Attribute?
 

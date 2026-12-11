@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum DateTime {}
+    @frozen public enum DateTime {}
 }

@@ -2,7 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Opener.Policy {
 
-    /// Reads a header field value as a structured field item (RFC 9651, section 4.2).
     struct Parser {
 
         let bytes: [UInt8]
@@ -146,7 +145,6 @@ extension WHATWG.HTML.Opener.Policy.Parser {
         index += 1
     }
 
-    /// An integer of up to 15 digits, or a decimal of up to 12 digits, a period and 1 to 3 digits.
     mutating func number() throws(WHATWG.HTML.Opener.Policy.Error) {
         if bytes[index] == 0x2D { index += 1 }
         var integerDigits = 0

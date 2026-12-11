@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum TableRow {}
+    @frozen public enum TableRow {}
 }

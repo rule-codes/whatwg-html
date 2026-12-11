@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum MarginWidth {}
+    @frozen public enum MarginWidth {}
 }

@@ -2,7 +2,7 @@ public import Cardinal
 
 extension WHATWG.HTML.Maxlength {
 
-    public struct Attribute: WHATWG.HTML.Attribute {
+    @frozen public struct Attribute: WHATWG.HTML.Attribute {
 
         public var value: Int
 

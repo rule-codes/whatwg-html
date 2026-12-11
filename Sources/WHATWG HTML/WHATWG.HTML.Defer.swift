@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Defer {}
+    @frozen public enum Defer {}
 }

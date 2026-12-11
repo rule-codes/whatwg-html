@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum FencedFrame {}
+    @frozen public enum FencedFrame {}
 }

@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Script {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var src: WHATWG.HTML.Src.Attribute?
 
@@ -69,7 +69,5 @@ extension WHATWG.HTML.Script.Element {
 
 extension WHATWG.HTML.Script.Element {
 
-    /// What this element holds, as its `type` attribute decides. A data block's text is
-    /// data, which a composition can write from a typed value.
     public var kind: WHATWG.HTML.Script.Kind { type?.kind ?? .classic }
 }

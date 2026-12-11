@@ -2,7 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// The processing instruction states (HTML 13.2.5.72 to 13.2.5.76).
     mutating func instructionState(_ character: UInt8?) {
         guard let character else {
             if state == .afterProcessingInstructionTarget {
@@ -50,7 +49,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The processing instruction target state (HTML 13.2.5.73).
     mutating func instructionTarget(_ character: UInt8) {
         if Self.isWhitespace(character) || character == UInt8(ascii: "?") || character == UInt8(ascii: ">") {
             let target = buffer.map(Self.lowercased)
@@ -67,14 +65,11 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// Converts the temporary buffer to a comment and reconsumes in the bogus comment state
-    /// (HTML 13.2.5).
     mutating func bufferToComment() {
         comment = [UInt8(ascii: "?")] + buffer
         reconsume(in: .bogusComment)
     }
 
-    /// Emits the current processing instruction token, whose target is in the temporary buffer.
     mutating func emitInstruction() {
         let instruction = WHATWG.HTML.Token.Instruction(
             target: String(decoding: buffer, as: UTF8.self),

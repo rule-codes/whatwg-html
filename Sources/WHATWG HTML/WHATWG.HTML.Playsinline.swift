@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Playsinline {}
+    @frozen public enum Playsinline {}
 }

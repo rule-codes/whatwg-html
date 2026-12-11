@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Form {
-    public struct Attribute: Sendable, Hashable {
+    @frozen public struct Attribute: Sendable, Hashable {
 
         public var acceptCharset: WHATWG.HTML.AcceptCharset.Attribute?
 

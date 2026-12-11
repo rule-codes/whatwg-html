@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Direction {}
+    @frozen public enum Direction {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum ControlsList {}
+    @frozen public enum ControlsList {}
 }

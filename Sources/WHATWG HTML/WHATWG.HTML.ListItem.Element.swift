@@ -1,6 +1,6 @@
 extension WHATWG.HTML.ListItem {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var value: WHATWG.HTML.Value.Attribute<Int>?
 

@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Body {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         @available(*, deprecated, message: "Use JavaScript addEventListener('afterprint') instead")
         public var onAfterPrint: String?

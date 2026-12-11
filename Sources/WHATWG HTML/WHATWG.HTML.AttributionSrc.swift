@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum AttributionSrc {}
+    @frozen public enum AttributionSrc {}
 }

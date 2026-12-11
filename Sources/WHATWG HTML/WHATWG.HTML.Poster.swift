@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Poster {}
+    @frozen public enum Poster {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Muted {}
+    @frozen public enum Muted {}
 }

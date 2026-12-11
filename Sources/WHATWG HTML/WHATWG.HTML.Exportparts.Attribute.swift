@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Exportparts {
 
-    public struct Attribute: WHATWG.HTML.Attribute {
+    @frozen public struct Attribute: WHATWG.HTML.Attribute {
 
         private let partMappings: [PartMapping]
 

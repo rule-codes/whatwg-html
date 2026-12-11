@@ -1,6 +1,6 @@
 extension WHATWG.HTML.ContentTemplate {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var shadowrootmode: WHATWG.HTML.ShadowRootMode.Attribute?
 

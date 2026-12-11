@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Max {}
+    @frozen public enum Max {}
 }

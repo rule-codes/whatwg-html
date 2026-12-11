@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum RubyBase {}
+    @frozen public enum RubyBase {}
 }

@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Elementtiming.Attribute {
-    public struct Category: Sendable, Hashable, ExpressibleByStringLiteral, CustomStringConvertible {
+    @frozen public struct Category: Sendable, Hashable, ExpressibleByStringLiteral, CustomStringConvertible {
         public var value: String
 
         public init(_ value: String) { self.value = value }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Crossorigin {}
+    @frozen public enum Crossorigin {}
 }

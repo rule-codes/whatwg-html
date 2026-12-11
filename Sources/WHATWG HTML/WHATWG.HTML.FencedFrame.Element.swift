@@ -1,6 +1,6 @@
 extension WHATWG.HTML.FencedFrame {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var allow: WHATWG.HTML.Allow.Attribute?
 

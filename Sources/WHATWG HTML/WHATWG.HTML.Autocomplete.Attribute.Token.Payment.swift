@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Autocomplete.Attribute.Token {
-    public enum Payment: String {
+    @frozen public enum Payment: String {
 
         case ccName = "cc-name"
 

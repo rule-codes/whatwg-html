@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Input {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var name: WHATWG.HTML.Name.Attribute?
 

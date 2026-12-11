@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Itemscope {}
+    @frozen public enum Itemscope {}
 }

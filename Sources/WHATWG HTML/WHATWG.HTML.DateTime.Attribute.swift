@@ -3,13 +3,12 @@ public import ISO_8601
 
 extension WHATWG.HTML.DateTime {
 
-    @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
+    @dynamicMemberLookup @frozen public struct Attribute: WHATWG.HTML.StringAttribute {
 
         public let rawValue: String
 
         public init(value: String) { self.rawValue = value }
 
-        /// A global date and time string: the moment in UTC, ending in `Z`.
         public init(dateTime: ISO.`8601`.DateTime) {
             self.rawValue = ISO.`8601`.DateTime.Formatter.format(dateTime)
         }
@@ -23,7 +22,6 @@ extension WHATWG.HTML.DateTime.Attribute {
 
 extension WHATWG.HTML.DateTime.Attribute {
 
-    /// A date string, `YYYY-MM-DD`.
     public static func date(
         year: some BinaryInteger,
         month: some BinaryInteger,
@@ -33,7 +31,6 @@ extension WHATWG.HTML.DateTime.Attribute {
         return WHATWG.HTML.DateTime.Attribute(ISO.`8601`.DateTime.Formatter.format(dt, time: .none))
     }
 
-    /// A local date and time string, with no time zone.
     public static func dateTime(
         year: some BinaryInteger,
         month: some BinaryInteger,
@@ -53,7 +50,6 @@ extension WHATWG.HTML.DateTime.Attribute {
         return WHATWG.HTML.DateTime.Attribute(ISO.`8601`.DateTime.Formatter.format(dt, timezone: .none))
     }
 
-    /// A global date and time string that keeps the given offset from UTC.
     public static func dateTimeWithOffset(
         year: some BinaryInteger,
         month: some BinaryInteger,
@@ -77,7 +73,6 @@ extension WHATWG.HTML.DateTime.Attribute {
         )
     }
 
-    /// A global date and time string in UTC, ending in `Z`.
     public static func utc(
         year: some BinaryInteger,
         month: some BinaryInteger,

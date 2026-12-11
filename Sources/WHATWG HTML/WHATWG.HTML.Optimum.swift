@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Optimum {}
+    @frozen public enum Optimum {}
 }

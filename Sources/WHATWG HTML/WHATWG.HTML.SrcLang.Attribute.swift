@@ -1,6 +1,7 @@
 extension WHATWG.HTML.SrcLang {
 
     @dynamicMemberLookup
+    @frozen
     public struct Attribute: WHATWG.HTML.StringAttribute, ExpressibleByStringInterpolation,
         CustomStringConvertible
     {

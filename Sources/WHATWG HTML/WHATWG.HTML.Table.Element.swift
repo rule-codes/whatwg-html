@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Table {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public init(
 

@@ -2,8 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// The DOCTYPE, DOCTYPE name and bogus DOCTYPE states (HTML 13.2.5.53 to 13.2.5.56
-    /// and 13.2.5.68).
     mutating func doctypeState(_ character: UInt8?) {
         guard let character else {
             if state == .doctype || state == .beforeDoctypeName {
@@ -70,8 +68,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The states from after the DOCTYPE public keyword to after the DOCTYPE system identifier
-    /// (HTML 13.2.5.57 to 13.2.5.67).
     mutating func doctypeIdentifierState(_ character: UInt8?) {
         guard let character else {
             emitDoctype(forceQuirks: true)
@@ -88,7 +84,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The states around the DOCTYPE identifiers, where white space, quotes and `>` are read.
     mutating func beforeOrAfterIdentifier(_ character: UInt8) {
         if Self.isWhitespace(character) {
             switch state {
@@ -130,8 +125,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The quoted DOCTYPE public and system identifier states (HTML 13.2.5.59, 13.2.5.60,
-    /// 13.2.5.65 and 13.2.5.66).
     mutating func quotedIdentifier(_ character: UInt8) {
         let isPublic =
             state == .doctypePublicIdentifierDoubleQuoted || state == .doctypePublicIdentifierSingleQuoted

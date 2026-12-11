@@ -2,7 +2,7 @@ import ASCII
 
 extension WHATWG.HTML.Content {
 
-    public enum Text: Sendable, Hashable {
+    @frozen public enum Text: Sendable, Hashable {
 
         case empty
 

@@ -2,11 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer.Reference {
 
-    /// The names of the named character references (HTML 13.5), without the ampersand,
-    /// in ascending order of their UTF-8 bytes. A name that may end without a semicolon
-    /// is listed both with and without it.
-    ///
-    /// The table is generated from https://html.spec.whatwg.org/entities.json (2231 entries).
     static let names: [String] = [
         "AElig",
         "AElig;",
@@ -2241,7 +2236,6 @@ extension WHATWG.HTML.Tokenizer.Reference {
         "zwnj;",
     ]
 
-    /// The characters of each named character reference, at the index of its name.
     static let replacements: [String] = [
         "\u{C6}",
         "\u{C6}",

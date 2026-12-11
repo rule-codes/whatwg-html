@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Area {}
+    @frozen public enum Area {}
 }

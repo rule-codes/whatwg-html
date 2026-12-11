@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum ReferrerPolicy {}
+    @frozen public enum ReferrerPolicy {}
 }

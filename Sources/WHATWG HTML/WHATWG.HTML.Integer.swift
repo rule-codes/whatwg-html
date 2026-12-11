@@ -1,16 +1,10 @@
 extension WHATWG.HTML {
 
-    /// The HTML standard's microsyntax for integers.
-    public enum Integer {}
+    @frozen public enum Integer {}
 }
 
 extension WHATWG.HTML.Integer {
 
-    /// The rules for parsing non-negative integers: leading ASCII whitespace is skipped,
-    /// a `+` or `-` sign is read, then the digits up to the first other character.
-    ///
-    /// Returns `nil` when there are no digits or the number is below zero. A value above
-    /// `limit` is returned as `limit + 1`, so a caller can clamp it without overflow.
     package static func nonNegative(_ text: String, limit: Int) -> Int? {
         var bytes = Substring(text).utf8.drop {
             $0 == 0x20 || $0 == 0x09 || $0 == 0x0A || $0 == 0x0C || $0 == 0x0D

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum SrcSet {}
+    @frozen public enum SrcSet {}
 }

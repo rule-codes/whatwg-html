@@ -1,10 +1,8 @@
-import WHATWG_HTML
+public import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// The states of the tokenization state machine (HTML 13.2.5.1 to 13.2.5.84), without the
-    /// CDATA section states, which only foreign content uses.
-    enum State: Sendable, Hashable {
+    @usableFromInline enum State: Sendable, Hashable {
         case data
         case rcdata
         case rawtext

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Allowfullscreen {}
+    @frozen public enum Allowfullscreen {}
 }

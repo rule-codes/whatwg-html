@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Dialog {}
+    @frozen public enum Dialog {}
 }

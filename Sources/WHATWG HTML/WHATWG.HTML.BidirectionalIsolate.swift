@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum BidirectionalIsolate {}
+    @frozen public enum BidirectionalIsolate {}
 }

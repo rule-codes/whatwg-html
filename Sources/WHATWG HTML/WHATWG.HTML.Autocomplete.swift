@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Autocomplete {}
+    @frozen public enum Autocomplete {}
 }

@@ -1,6 +1,6 @@
 extension WHATWG.HTML {
 
-    public struct Content: Sendable, Equatable, Hashable {
+    @frozen public struct Content: Sendable, Equatable, Hashable {
 
         public var model: Model
 

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Cite {}
+    @frozen public enum Cite {}
 }

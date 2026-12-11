@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum FieldSet {}
+    @frozen public enum FieldSet {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum FrameFallback {}
+    @frozen public enum FrameFallback {}
 }

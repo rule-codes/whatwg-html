@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Input.Element {
-    public struct Checkbox: Sendable, Hashable {
+    @frozen public struct Checkbox: Sendable, Hashable {
 
         public var value: WHATWG.HTML.Value.Attribute<String>?
 

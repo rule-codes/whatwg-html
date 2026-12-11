@@ -2,7 +2,6 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer: Swift.Sequence, Swift.IteratorProtocol {
 
-    /// The next token, or nil at the end of the input.
     public mutating func next() -> WHATWG.HTML.Token? {
         while tokens.isEmpty, !finished {
             step()
@@ -13,7 +12,6 @@ extension WHATWG.HTML.Tokenizer: Swift.Sequence, Swift.IteratorProtocol {
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// Runs the state machine for one input character, or for one state that reads ahead.
     mutating func step() {
         switch state {
         case .markupDeclarationOpen:

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum OptionGroup {}
+    @frozen public enum OptionGroup {}
 }

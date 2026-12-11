@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum DisableRemotePlayback {}
+    @frozen public enum DisableRemotePlayback {}
 }

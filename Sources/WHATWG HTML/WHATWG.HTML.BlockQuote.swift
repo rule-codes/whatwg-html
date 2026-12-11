@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum BlockQuote {}
+    @frozen public enum BlockQuote {}
 }

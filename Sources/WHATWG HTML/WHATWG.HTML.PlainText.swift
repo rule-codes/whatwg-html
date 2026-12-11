@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum PlainText {}
+    @frozen public enum PlainText {}
 }

@@ -3,7 +3,7 @@ import Geometry
 extension WHATWG.HTML.MarginHeight {
 
     @dynamicMemberLookup
-    public struct Attribute: WHATWG.HTML.StringAttribute, ExpressibleByIntegerLiteral {
+    @frozen public struct Attribute: WHATWG.HTML.StringAttribute, ExpressibleByIntegerLiteral {
 
         public let rawValue: String
 

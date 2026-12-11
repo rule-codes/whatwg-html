@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum ShadowRootDelegatesFocus {}
+    @frozen public enum ShadowRootDelegatesFocus {}
 }

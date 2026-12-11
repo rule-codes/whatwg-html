@@ -2,7 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Form.Data {
 
-    public enum Value: Sendable, Hashable {
+    @frozen public enum Value: Sendable, Hashable {
 
         case string(String)
 

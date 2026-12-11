@@ -2,29 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML {
 
-    /// The HTML tokenizer (HTML 13.2.5): it reads a document as bytes or as a string and gives
-    /// its tokens in order.
-    ///
-    /// ```swift
-    /// for token in WHATWG.HTML.Tokenizer("<title>A &amp; B</title>") {
-    ///     // .start(title), .text("A & B"), .end(title)
-    /// }
-    /// ```
-    ///
-    /// Bytes are read as UTF-8. CR LF and a CR alone become LF before tokenization. The tokenizer
-    /// does not stop at a parse error: it continues as the standard tells, so a malformed page
-    /// still gives its tags.
-    ///
-    /// The tokenizer has no tree construction. In place of it, a start tag switches the tokenizer
-    /// to the state that tree construction selects for that element: RCDATA for `title` and
-    /// `textarea`, RAWTEXT for `style`, `xmp`, `iframe`, `noembed` and `noframes`, script data
-    /// for `script` and PLAINTEXT for `plaintext`. The content of `noscript` is tokenized as
-    /// markup, as when scripting is disabled. CDATA sections are bogus comments, as in HTML
-    /// content.
-    ///
-    /// The tokenizer follows the standard as of November 2026, which has processing
-    /// instructions (HTML 13.2.5.72 to 13.2.5.76).
-    public struct Tokenizer: Sendable {
+    @frozen public struct Tokenizer: Sendable {
 
         let input: [UInt8]
 
@@ -68,7 +46,6 @@ extension WHATWG.HTML {
 
         var code: UInt32
 
-        /// Creates a tokenizer that reads the bytes as UTF-8.
         public init(_ bytes: some Swift.Sequence<UInt8>) {
             self.input = Self.normalized(bytes)
             self.index = 0
@@ -93,7 +70,6 @@ extension WHATWG.HTML {
             self.code = 0
         }
 
-        /// Creates a tokenizer that reads the UTF-8 form of the text.
         public init(_ text: some Swift.StringProtocol) {
             self.init(text.utf8)
         }
@@ -102,7 +78,6 @@ extension WHATWG.HTML {
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// The input stream with each CR LF pair and each CR alone as one LF (HTML 13.2.3.5).
     static func normalized(_ bytes: some Swift.Sequence<UInt8>) -> [UInt8] {
         var result: [UInt8] = []
         result.reserveCapacity(bytes.underestimatedCount)

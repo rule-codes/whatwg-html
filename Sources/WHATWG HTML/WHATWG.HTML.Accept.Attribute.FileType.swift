@@ -2,7 +2,7 @@ public import IETF_RFC_2045
 
 extension WHATWG.HTML.Accept.Attribute {
 
-    public struct FileType: Sendable, Hashable, CustomStringConvertible, ExpressibleByStringLiteral {
+    @frozen public struct FileType: Sendable, Hashable, CustomStringConvertible, ExpressibleByStringLiteral {
 
         public var value: String
 

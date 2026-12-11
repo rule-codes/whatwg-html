@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Writingsuggestions {}
+    @frozen public enum Writingsuggestions {}
 }

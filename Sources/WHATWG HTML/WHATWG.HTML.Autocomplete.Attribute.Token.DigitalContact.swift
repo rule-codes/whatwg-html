@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Autocomplete.Attribute.Token {
-    public enum DigitalContact: String {
+    @frozen public enum DigitalContact: String {
 
         case tel
 

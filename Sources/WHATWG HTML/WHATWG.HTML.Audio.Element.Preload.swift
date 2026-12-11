@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Audio.Element {
-    public enum Preload: String, Sendable {
+    @frozen public enum Preload: String, Sendable {
 
         case none
 

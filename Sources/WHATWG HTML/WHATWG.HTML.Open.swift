@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Open {}
+    @frozen public enum Open {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML.Script {
 
-    public enum `Type` {}
+    @frozen public enum `Type` {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum DisclosureSummary {}
+    @frozen public enum DisclosureSummary {}
 }

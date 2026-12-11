@@ -1,6 +1,6 @@
 extension WHATWG.HTML.BidirectionalTextOverride {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public let dir: WHATWG.HTML.Dir.Attribute
 

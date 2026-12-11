@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Autocorrect {
 
-    @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
+    @dynamicMemberLookup @frozen public struct Attribute: WHATWG.HTML.StringAttribute {
         public let rawValue: String
 
         public init(value: String) { self.rawValue = value }
@@ -16,7 +16,6 @@ extension WHATWG.HTML.Autocorrect.Attribute {
 
     @inlinable public static var on: Self { "on" }
 
-    /// The empty string, which means the same as `on`.
     @inlinable public static var empty: Self { "" }
 
     @inlinable public static var off: Self { "off" }

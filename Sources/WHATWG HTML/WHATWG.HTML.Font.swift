@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Font {}
+    @frozen public enum Font {}
 }

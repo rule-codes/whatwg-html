@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Name {
 
-    @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
+    @dynamicMemberLookup @frozen public struct Attribute: WHATWG.HTML.StringAttribute {
 
         public let rawValue: String
 

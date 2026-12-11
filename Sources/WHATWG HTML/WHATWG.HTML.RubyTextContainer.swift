@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum RubyTextContainer {}
+    @frozen public enum RubyTextContainer {}
 }

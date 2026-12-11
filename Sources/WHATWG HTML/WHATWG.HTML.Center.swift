@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Center {}
+    @frozen public enum Center {}
 }

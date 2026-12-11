@@ -1,6 +1,6 @@
 extension WHATWG.HTML.ExternalObject {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var data: WHATWG.HTML.ExternalObject.Data.Attribute?
 

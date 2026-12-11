@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Exportparts.Attribute {
 
-    public struct PartMapping: Sendable, Hashable {
+    @frozen public struct PartMapping: Sendable, Hashable {
 
         public let originalName: String
 

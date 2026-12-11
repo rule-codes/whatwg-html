@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Content {
 
-    public enum Model: Sendable, Equatable, Hashable {
+    @frozen public enum Model: Sendable, Equatable, Hashable {
 
         case nothing
 

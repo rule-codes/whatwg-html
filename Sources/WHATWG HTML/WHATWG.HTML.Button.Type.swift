@@ -1,4 +1,4 @@
 extension WHATWG.HTML.Button {
 
-    public enum `Type` {}
+    @frozen public enum `Type` {}
 }

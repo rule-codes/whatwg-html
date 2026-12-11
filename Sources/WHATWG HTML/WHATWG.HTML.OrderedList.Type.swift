@@ -1,4 +1,4 @@
 extension WHATWG.HTML.OrderedList {
 
-    public enum `Type` {}
+    @frozen public enum `Type` {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum RubyParenthesis {}
+    @frozen public enum RubyParenthesis {}
 }

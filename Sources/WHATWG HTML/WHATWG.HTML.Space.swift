@@ -5,7 +5,7 @@ public typealias GeometryTypeAlias = Geometry
 
 extension WHATWG.HTML {
 
-    public enum Space {}
+    @frozen public enum Space {}
 
     public typealias Geometry<Scalar> = Geometry::Geometry<Scalar, WHATWG.HTML.Space>
 }

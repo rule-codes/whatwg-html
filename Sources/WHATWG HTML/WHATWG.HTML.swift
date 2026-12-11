@@ -2,5 +2,5 @@ public import WHATWG
 
 extension WHATWG {
 
-    public enum HTML {}
+    @frozen public enum HTML {}
 }

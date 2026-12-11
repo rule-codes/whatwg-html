@@ -1,6 +1,6 @@
 extension WHATWG.HTML.ReferrerPolicy {
 
-    @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
+    @dynamicMemberLookup @frozen public struct Attribute: WHATWG.HTML.StringAttribute {
         public var rawValue: String
 
         public init(value: String) { self.rawValue = value }

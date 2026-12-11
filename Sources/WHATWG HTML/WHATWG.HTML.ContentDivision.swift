@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum ContentDivision {}
+    @frozen public enum ContentDivision {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum NavigationSection {}
+    @frozen public enum NavigationSection {}
 }

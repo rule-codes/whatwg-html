@@ -1,4 +1,4 @@
 extension WHATWG.HTML.Source {
 
-    public enum `Type` {}
+    @frozen public enum `Type` {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum InsertedText {}
+    @frozen public enum InsertedText {}
 }

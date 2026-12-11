@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Disabled {}
+    @frozen public enum Disabled {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Audio {}
+    @frozen public enum Audio {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Multiple {}
+    @frozen public enum Multiple {}
 }

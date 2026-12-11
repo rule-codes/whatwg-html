@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Meta {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var charset: WHATWG.HTML.CharSet.Attribute?
 

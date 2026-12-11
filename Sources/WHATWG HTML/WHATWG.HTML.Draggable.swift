@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Draggable {}
+    @frozen public enum Draggable {}
 }

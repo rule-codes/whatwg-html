@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum InlineQuotation {}
+    @frozen public enum InlineQuotation {}
 }

@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Select {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var multiple: WHATWG.HTML.Multiple.Attribute?
 

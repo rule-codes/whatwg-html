@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Button {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var type: WHATWG.HTML.Button.`Type`.Attribute?
 

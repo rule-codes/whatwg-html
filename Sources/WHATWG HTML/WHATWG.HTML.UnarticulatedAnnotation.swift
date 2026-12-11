@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum UnarticulatedAnnotation {}
+    @frozen public enum UnarticulatedAnnotation {}
 }

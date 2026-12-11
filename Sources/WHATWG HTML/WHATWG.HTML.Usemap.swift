@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Usemap {}
+    @frozen public enum Usemap {}
 }

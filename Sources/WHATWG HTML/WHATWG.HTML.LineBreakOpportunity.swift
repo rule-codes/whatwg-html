@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum LineBreakOpportunity {}
+    @frozen public enum LineBreakOpportunity {}
 }

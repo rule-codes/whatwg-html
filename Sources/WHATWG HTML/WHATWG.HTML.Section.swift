@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Section {}
+    @frozen public enum Section {}
 }

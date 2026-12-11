@@ -2,7 +2,7 @@ import Geometry
 
 extension WHATWG.HTML.MarginWidth {
     @dynamicMemberLookup
-    public struct Attribute: WHATWG.HTML.StringAttribute, ExpressibleByIntegerLiteral {
+    @frozen public struct Attribute: WHATWG.HTML.StringAttribute, ExpressibleByIntegerLiteral {
 
         public let rawValue: String
 

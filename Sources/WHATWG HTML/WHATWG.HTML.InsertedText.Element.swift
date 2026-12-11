@@ -1,6 +1,6 @@
 extension WHATWG.HTML.InsertedText {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var cite: WHATWG.HTML.Cite.Attribute?
 

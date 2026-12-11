@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Superscript {}
+    @frozen public enum Superscript {}
 }

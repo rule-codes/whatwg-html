@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Input.Element {
-    public struct Url: Sendable, Hashable {
+    @frozen public struct Url: Sendable, Hashable {
 
         public var value: WHATWG.HTML.Value.Attribute<String>?
 

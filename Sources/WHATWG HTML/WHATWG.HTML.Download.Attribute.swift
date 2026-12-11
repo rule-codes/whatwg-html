@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Download {
 
-    public struct Attribute: WHATWG.HTML.Attribute, CustomStringConvertible {
+    @frozen public struct Attribute: WHATWG.HTML.Attribute, CustomStringConvertible {
 
         public var value: Value
 

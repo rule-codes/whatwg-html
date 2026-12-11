@@ -2,7 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// The data, RCDATA, RAWTEXT, script data and PLAINTEXT states (HTML 13.2.5.1 to 13.2.5.5).
     mutating func textState(_ character: UInt8?) {
         guard let character else {
             endOfFile()
@@ -36,8 +35,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The RCDATA, RAWTEXT and script data less-than sign states (HTML 13.2.5.9, 13.2.5.12
-    /// and 13.2.5.15).
     mutating func lessThanSignState(_ character: UInt8?) {
         let text = textStateOfEndTag
         if character == UInt8(ascii: "/") {
@@ -54,8 +51,6 @@ extension WHATWG.HTML.Tokenizer {
         reconsume(in: text)
     }
 
-    /// The end tag open states of RCDATA, RAWTEXT, script data and escaped script data
-    /// (HTML 13.2.5.10, 13.2.5.13, 13.2.5.16 and 13.2.5.24).
     mutating func endTagOpenState(_ character: UInt8?) {
         let text = textStateOfEndTag
         if let character, Self.isAlpha(character) {
@@ -67,8 +62,6 @@ extension WHATWG.HTML.Tokenizer {
         reconsume(in: text)
     }
 
-    /// The end tag name states of RCDATA, RAWTEXT, script data and escaped script data
-    /// (HTML 13.2.5.11, 13.2.5.14, 13.2.5.17 and 13.2.5.25).
     mutating func endTagNameState(_ character: UInt8?) {
         let text = textStateOfEndTag
         if let character {
@@ -95,7 +88,6 @@ extension WHATWG.HTML.Tokenizer {
         reconsume(in: text)
     }
 
-    /// The text state that a less-than sign, end tag open or end tag name state returns to.
     var textStateOfEndTag: State {
         switch state {
         case .rcdataLessThanSign, .rcdataEndTagOpen, .rcdataEndTagName:
@@ -112,7 +104,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The end tag open state for the text state of the current less-than sign state.
     var endTagOpenStateOfText: State {
         switch textStateOfEndTag {
         case .rcdata: .rcdataEndTagOpen
@@ -122,7 +113,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The end tag name state for a text state.
     func endTagNameStateOfText(_ text: State) -> State {
         switch text {
         case .rcdata: .rcdataEndTagName

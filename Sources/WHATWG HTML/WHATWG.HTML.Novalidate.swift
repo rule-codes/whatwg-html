@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Novalidate {}
+    @frozen public enum Novalidate {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Tabindex {}
+    @frozen public enum Tabindex {}
 }

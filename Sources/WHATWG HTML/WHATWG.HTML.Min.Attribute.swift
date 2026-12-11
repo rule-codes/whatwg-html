@@ -2,7 +2,7 @@ public import ISO_8601
 
 extension WHATWG.HTML.Min {
 
-    @dynamicMemberLookup public struct Attribute: WHATWG.HTML.StringAttribute {
+    @dynamicMemberLookup @frozen public struct Attribute: WHATWG.HTML.StringAttribute {
 
         public let rawValue: String
 

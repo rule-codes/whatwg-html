@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Canvas {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var width: WHATWG.HTML.Width.Attribute?
 

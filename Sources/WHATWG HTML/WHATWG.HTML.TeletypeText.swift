@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum TeletypeText {}
+    @frozen public enum TeletypeText {}
 }

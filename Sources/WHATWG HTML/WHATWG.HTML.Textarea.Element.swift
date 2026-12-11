@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Textarea {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var autocapitalize: WHATWG.HTML.Autocapitalize.Attribute?
 

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Canvas {}
+    @frozen public enum Canvas {}
 }

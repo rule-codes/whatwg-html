@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Dirname {}
+    @frozen public enum Dirname {}
 }

@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Autocomplete.Attribute.Token {
-    public enum Other: String {
+    @frozen public enum Other: String {
 
         case newPassword = "new-password"
 

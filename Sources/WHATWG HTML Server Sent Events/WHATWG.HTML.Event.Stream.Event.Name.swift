@@ -2,12 +2,10 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Event.Stream.Event {
 
-    /// The value of an `event` field: any text with no carriage return or line feed.
-    public struct Name: Sendable, Hashable {
+    @frozen public struct Name: Sendable, Hashable {
 
         public let rawValue: String
 
-        /// The text, when it holds no line break.
         public init(validating text: String) throws(Error) {
             var offset = 0
             for byte in text.utf8 {
@@ -25,7 +23,6 @@ extension WHATWG.HTML.Event.Stream.Event {
 
 extension WHATWG.HTML.Event.Stream.Event.Name {
 
-    /// The type a client gives an event with no `event` field.
     public static let message = Self(unchecked: "message")
 }
 
@@ -36,7 +33,6 @@ extension WHATWG.HTML.Event.Stream.Event.Name: CustomStringConvertible {
 
 extension WHATWG.HTML.Event.Stream.Event.Name: ExpressibleByStringLiteral {
 
-    /// A name written in the source. It must hold no line break.
     public init(stringLiteral value: String) {
         do {
             try self.init(validating: value)

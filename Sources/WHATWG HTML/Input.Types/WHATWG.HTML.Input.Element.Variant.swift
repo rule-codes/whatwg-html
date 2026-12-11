@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Input.Element {
 
-    public enum Variant: Sendable, Hashable {
+    @frozen public enum Variant: Sendable, Hashable {
 
         case button(WHATWG.HTML.Input.Element.Button)
 

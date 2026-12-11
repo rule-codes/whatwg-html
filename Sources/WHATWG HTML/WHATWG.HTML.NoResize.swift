@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum NoResize {}
+    @frozen public enum NoResize {}
 }

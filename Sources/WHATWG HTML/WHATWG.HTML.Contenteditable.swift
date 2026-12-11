@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Contenteditable {}
+    @frozen public enum Contenteditable {}
 }

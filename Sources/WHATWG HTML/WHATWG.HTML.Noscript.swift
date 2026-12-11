@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Noscript {}
+    @frozen public enum Noscript {}
 }

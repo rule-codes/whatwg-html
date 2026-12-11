@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Autocorrect {}
+    @frozen public enum Autocorrect {}
 }

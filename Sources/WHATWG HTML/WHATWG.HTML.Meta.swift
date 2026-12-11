@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Meta {}
+    @frozen public enum Meta {}
 }

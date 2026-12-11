@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum FetchPriority {}
+    @frozen public enum FetchPriority {}
 }

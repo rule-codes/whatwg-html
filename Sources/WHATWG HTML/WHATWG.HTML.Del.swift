@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Del {}
+    @frozen public enum Del {}
 }

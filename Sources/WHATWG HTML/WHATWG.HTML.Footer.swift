@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Footer {}
+    @frozen public enum Footer {}
 }

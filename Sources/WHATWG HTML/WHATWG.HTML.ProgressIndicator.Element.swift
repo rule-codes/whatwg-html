@@ -1,6 +1,6 @@
 extension WHATWG.HTML.ProgressIndicator {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var max: WHATWG.HTML.Max.Attribute?
 

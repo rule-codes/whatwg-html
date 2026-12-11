@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Textarea {}
+    @frozen public enum Textarea {}
 }

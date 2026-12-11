@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Step {
 
     @dynamicMemberLookup
+    @frozen
     public enum Attribute: WHATWG.HTML.StringAttribute, ExpressibleByFloatLiteral,
         ExpressibleByIntegerLiteral
     {

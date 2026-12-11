@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Placeholder {}
+    @frozen public enum Placeholder {}
 }

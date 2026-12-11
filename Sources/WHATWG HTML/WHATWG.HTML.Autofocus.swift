@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Autofocus {}
+    @frozen public enum Autofocus {}
 }

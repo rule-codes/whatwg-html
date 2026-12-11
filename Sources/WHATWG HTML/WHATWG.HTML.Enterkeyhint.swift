@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Enterkeyhint {}
+    @frozen public enum Enterkeyhint {}
 }

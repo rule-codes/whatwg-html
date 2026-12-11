@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Aside {}
+    @frozen public enum Aside {}
 }

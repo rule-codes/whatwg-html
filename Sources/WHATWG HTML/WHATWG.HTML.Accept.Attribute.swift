@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Accept {
 
-    public struct Attribute: WHATWG.HTML.Attribute {
+    @frozen public struct Attribute: WHATWG.HTML.Attribute {
 
         private let fileTypes: [FileType]
 

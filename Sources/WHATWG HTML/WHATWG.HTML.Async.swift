@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Async {}
+    @frozen public enum Async {}
 }

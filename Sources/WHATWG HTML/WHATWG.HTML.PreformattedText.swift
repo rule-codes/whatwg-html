@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum PreformattedText {}
+    @frozen public enum PreformattedText {}
 }

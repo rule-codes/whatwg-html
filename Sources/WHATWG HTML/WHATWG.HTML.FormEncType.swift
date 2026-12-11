@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum FormEncType {}
+    @frozen public enum FormEncType {}
 }

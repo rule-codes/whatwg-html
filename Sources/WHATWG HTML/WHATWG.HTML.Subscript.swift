@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Subscript {}
+    @frozen public enum Subscript {}
 }

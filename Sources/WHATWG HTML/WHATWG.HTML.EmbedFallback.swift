@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum EmbedFallback {}
+    @frozen public enum EmbedFallback {}
 }

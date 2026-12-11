@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum HtmlRoot {}
+    @frozen public enum HtmlRoot {}
 }

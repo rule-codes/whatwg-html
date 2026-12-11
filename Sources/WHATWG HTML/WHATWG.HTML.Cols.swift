@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Cols {}
+    @frozen public enum Cols {}
 }

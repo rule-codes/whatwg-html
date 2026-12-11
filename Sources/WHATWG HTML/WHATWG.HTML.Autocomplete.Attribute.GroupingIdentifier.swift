@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Autocomplete.Attribute {
-    public enum GroupingIdentifier: String {
+    @frozen public enum GroupingIdentifier: String {
 
         case shipping
 

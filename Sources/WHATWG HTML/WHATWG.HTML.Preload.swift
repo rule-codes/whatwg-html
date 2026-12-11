@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Preload {}
+    @frozen public enum Preload {}
 }

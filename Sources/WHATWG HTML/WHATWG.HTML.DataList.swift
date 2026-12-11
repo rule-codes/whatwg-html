@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum DataList {}
+    @frozen public enum DataList {}
 }

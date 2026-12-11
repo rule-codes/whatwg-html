@@ -1,4 +1,4 @@
 extension WHATWG.HTML.ExternalObject {
 
-    public enum Form {}
+    @frozen public enum Form {}
 }

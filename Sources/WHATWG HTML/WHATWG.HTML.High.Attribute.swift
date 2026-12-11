@@ -1,6 +1,6 @@
 extension WHATWG.HTML.High {
 
-    public struct Attribute: WHATWG.HTML.Attribute, CustomStringConvertible {
+    @frozen public struct Attribute: WHATWG.HTML.Attribute, CustomStringConvertible {
 
         public let value: Double
 

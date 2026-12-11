@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Anchor {}
+    @frozen public enum Anchor {}
 }

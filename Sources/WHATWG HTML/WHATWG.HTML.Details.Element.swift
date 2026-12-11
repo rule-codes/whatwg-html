@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Details {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var open: WHATWG.HTML.Open.Attribute?
 

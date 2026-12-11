@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Figure {}
+    @frozen public enum Figure {}
 }

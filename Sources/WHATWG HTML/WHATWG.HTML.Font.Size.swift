@@ -1,4 +1,4 @@
 extension WHATWG.HTML.Font {
 
-    public enum Size {}
+    @frozen public enum Size {}
 }

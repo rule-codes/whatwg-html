@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Caption {}
+    @frozen public enum Caption {}
 }

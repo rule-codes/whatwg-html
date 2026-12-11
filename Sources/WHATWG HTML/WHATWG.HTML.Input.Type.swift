@@ -1,4 +1,4 @@
 extension WHATWG.HTML.Input {
 
-    public enum `Type` {}
+    @frozen public enum `Type` {}
 }

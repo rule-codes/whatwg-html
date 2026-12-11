@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum ShadowRootClonable {}
+    @frozen public enum ShadowRootClonable {}
 }

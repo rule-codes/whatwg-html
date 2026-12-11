@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum StrongImportance {}
+    @frozen public enum StrongImportance {}
 }

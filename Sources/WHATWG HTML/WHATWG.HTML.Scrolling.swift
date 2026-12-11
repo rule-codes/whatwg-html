@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Scrolling {}
+    @frozen public enum Scrolling {}
 }

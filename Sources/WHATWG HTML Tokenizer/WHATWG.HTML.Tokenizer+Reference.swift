@@ -2,13 +2,11 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// True when the character reference is in an attribute value.
     var isInAttribute: Bool {
         returnState == .attributeValueDoubleQuoted || returnState == .attributeValueSingleQuoted
             || returnState == .attributeValueUnquoted
     }
 
-    /// Flushes the code points consumed as a character reference (HTML 13.2.5).
     mutating func flushReference() {
         if isInAttribute {
             attribute?.value.append(contentsOf: buffer)
@@ -18,7 +16,6 @@ extension WHATWG.HTML.Tokenizer {
         buffer = []
     }
 
-    /// The character reference states (HTML 13.2.5.77 and 13.2.5.79 to 13.2.5.83).
     mutating func referenceState(_ character: UInt8?) {
         switch state {
         case .characterReference:
@@ -75,7 +72,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The value of an ASCII digit, or of an ASCII hex digit when hexadecimal is true.
     static func digit(_ byte: UInt8, hexadecimal: Bool) -> UInt32? {
         if isDigit(byte) {
             return UInt32(byte - UInt8(ascii: "0"))
@@ -86,8 +82,6 @@ extension WHATWG.HTML.Tokenizer {
         return UInt32(lower - UInt8(ascii: "a") + 10)
     }
 
-    /// The named character reference state (HTML 13.2.5.78). It reads ahead from the current
-    /// input character.
     mutating func namedCharacterReference() {
         guard let match = Reference.longestMatch(in: input[index...]) else {
             flushReference()
@@ -109,7 +103,6 @@ extension WHATWG.HTML.Tokenizer {
         state = returnState
     }
 
-    /// The numeric character reference end state (HTML 13.2.5.84).
     mutating func numericCharacterReferenceEnd() {
         var value = code
         switch value {
@@ -128,7 +121,6 @@ extension WHATWG.HTML.Tokenizer {
         state = returnState
     }
 
-    /// The code points that numeric references from 0x80 to 0x9F stand for (HTML 13.2.5.84).
     static let windows1252: [UInt32?] = [
         0x20AC, nil, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021,
         0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, nil, 0x017D, nil,

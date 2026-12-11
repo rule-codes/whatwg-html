@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Tabindex {
 
-    public struct Attribute: WHATWG.HTML.Attribute {
+    @frozen public struct Attribute: WHATWG.HTML.Attribute {
 
         public var value: Int
 

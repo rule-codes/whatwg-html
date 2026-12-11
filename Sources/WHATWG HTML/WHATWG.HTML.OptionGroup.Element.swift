@@ -1,6 +1,6 @@
 extension WHATWG.HTML.OptionGroup {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var disabled: WHATWG.HTML.Disabled.Attribute?
 

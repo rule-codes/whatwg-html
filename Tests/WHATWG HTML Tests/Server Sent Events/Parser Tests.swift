@@ -7,7 +7,6 @@ import WHATWG_HTML_Server_Sent_Events
     typealias Event = WHATWG.HTML.Event.Stream.Event
     typealias Parser = WHATWG.HTML.Event.Stream.Parser
 
-    /// The events of the bytes, given to a new parser in one chunk.
     func events(_ bytes: [UInt8]) -> [Event] {
         var parser = Parser()
         return parser.parse(bytes)
@@ -17,7 +16,6 @@ import WHATWG_HTML_Server_Sent_Events
         events(Array(text.utf8))
     }
 
-    /// The events of the bytes, given to a new parser in chunks that end at the offsets.
     func events(_ bytes: [UInt8], splitAt offsets: [Int]) -> [Event] {
         var parser = Parser()
         var result: [Event] = []
@@ -29,7 +27,6 @@ import WHATWG_HTML_Server_Sent_Events
         return result
     }
 
-    /// Every offset at which the bytes can be split, both ends included.
     func boundaries(_ bytes: [UInt8]) -> [Int] {
         Array(bytes.indices) + [bytes.endIndex]
     }
@@ -38,14 +35,10 @@ import WHATWG_HTML_Server_Sent_Events
         Event(type: .message, data: data, id: id, retry: retry)
     }
 
-    /// A stream with each line end, a byte order mark, comments, multi-byte characters and
-    /// every field.
     static let sample: [UInt8] =
         [0xEF, 0xBB, 0xBF]
         + Array(": comment\r\nevent: é€😀\r\ndata: één\rdata: twee 😀\r\nid: ü1\n\r\n".utf8)
         + Array("retry: 250\r\rdata\n\n:\r\ndata:  x\r\n\r\nid\ndata: last\r\n\r\ndata: lost".utf8)
-
-    // MARK: Chunks
 
     @Test func `The sample stream gives its events in one chunk`() {
         let expected: [Event] = [
@@ -124,8 +117,6 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(events("data: 1\n\ndata: 2\n\ndata: 3\n\n") == [message("1"), message("2"), message("3")])
     }
 
-    // MARK: Lines
-
     @Test func `Lines end at LF, CR or CRLF`() {
         #expect(events("data: a\ndata: b\n\n") == [message("a\nb")])
         #expect(events("data: a\rdata: b\r\r") == [message("a\nb")])
@@ -146,8 +137,6 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(events("\n\n\r\n\r\r\n").isEmpty)
     }
 
-    // MARK: Comments
-
     @Test func `A line that starts with a colon is a comment and gives no event`() {
         #expect(events(": keep-alive\n\n").isEmpty)
         #expect(events(":\n\n").isEmpty)
@@ -158,8 +147,6 @@ import WHATWG_HTML_Server_Sent_Events
         let expected = [Event(type: "a", data: "one\ntwo")]
         #expect(events("event: a\n: note\ndata: one\n:\ndata: two\n\n") == expected)
     }
-
-    // MARK: Fields
 
     @Test func `An event without an event field has the type message`() {
         #expect(events("data: a\n\n") == [Event(type: .message, data: "a")])
@@ -226,8 +213,6 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(events("data: a\u{0}b\n\n") == [message("a\u{0}b")])
     }
 
-    // MARK: ID
-
     @Test func `An ID is given with its event and with the events after it`() {
         let expected = [message("a", id: "1"), message("b", id: "1"), message("c", id: "2")]
         #expect(events("id: 1\ndata: a\n\ndata: b\n\nid: 2\ndata: c\n\n") == expected)
@@ -258,8 +243,6 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parser.lastEventID == "7")
         #expect(parser.parse(Array("data: a\n\n".utf8)) == [message("a", id: "7")])
     }
-
-    // MARK: Retry
 
     @Test func `A retry field sets the reconnection time and is given with its event`() {
         var parser = Parser()
@@ -297,8 +280,6 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parser.reconnectionTime == .max)
     }
 
-    // MARK: Byte order mark
-
     @Test func `A leading byte order mark is dropped`() {
         #expect(events([0xEF, 0xBB, 0xBF] + Array("data: a\n\n".utf8)) == [message("a")])
         #expect(events([0xEF, 0xBB, 0xBF]).isEmpty)
@@ -324,9 +305,6 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(events([0xEF, 0xEF, 0xBB, 0xBF] + Array("data: a\n\n".utf8)).isEmpty)
     }
 
-    // MARK: Serializer
-
-    /// The event that a new parser gives for the bytes of an event that has data.
     func read(_ event: Event) -> Event {
         var copy = event
         if copy.type == nil || copy.type == "" { copy.type = .message }

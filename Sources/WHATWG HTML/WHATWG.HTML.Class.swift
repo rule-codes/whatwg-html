@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Class {}
+    @frozen public enum Class {}
 }

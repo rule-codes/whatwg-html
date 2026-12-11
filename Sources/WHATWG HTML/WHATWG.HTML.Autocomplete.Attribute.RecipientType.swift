@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Autocomplete.Attribute {
-    public enum RecipientType: String {
+    @frozen public enum RecipientType: String {
 
         case home
 

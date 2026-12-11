@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Autocomplete.Attribute.Token {
-    public enum Address: String {
+    @frozen public enum Address: String {
 
         case streetAddress = "street-address"
 

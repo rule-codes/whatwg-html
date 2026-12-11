@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Input.`Type` {
 
-    public enum Attribute: String, CustomStringConvertible {
+    @frozen public enum Attribute: String, CustomStringConvertible {
 
         case button
 

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum UnorderedList {}
+    @frozen public enum UnorderedList {}
 }

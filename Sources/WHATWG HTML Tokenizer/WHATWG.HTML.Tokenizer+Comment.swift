@@ -2,8 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// The markup declaration open state (HTML 13.2.5.42). It reads ahead without consuming
-    /// the current input character.
     mutating func markupDeclarationOpen() {
         comment = []
         if lookahead("--") {
@@ -21,7 +19,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The bogus comment state and the comment states (HTML 13.2.5.41 and 13.2.5.43 to 13.2.5.52).
     mutating func commentState(_ character: UInt8?) {
         guard let character else {
             switch state {
@@ -75,7 +72,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The bogus comment state (HTML 13.2.5.41).
     mutating func bogusComment(_ character: UInt8) {
         switch character {
         case UInt8(ascii: ">"):
@@ -90,7 +86,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The comment start and comment start dash states (HTML 13.2.5.43 and 13.2.5.44).
     mutating func commentStart(_ character: UInt8) {
         switch character {
         case UInt8(ascii: "-"):
@@ -108,7 +103,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The comment less-than sign states (HTML 13.2.5.46 to 13.2.5.49).
     mutating func commentLessThanSign(_ character: UInt8) {
         switch (state, character) {
         case (.commentLessThanSign, UInt8(ascii: "!")):
@@ -135,7 +129,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The comment end dash, comment end and comment end bang states (HTML 13.2.5.50 to 13.2.5.52).
     mutating func commentEnd(_ character: UInt8) {
         switch (state, character) {
         case (.commentEndDash, UInt8(ascii: "-")):

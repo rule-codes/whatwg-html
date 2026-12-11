@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Audio {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var src: WHATWG.HTML.Src.Attribute?
 

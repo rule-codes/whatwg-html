@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Content {
 
-    public enum Category: String, Sendable, Hashable, CaseIterable {
+    @frozen public enum Category: String, Sendable, Hashable, CaseIterable {
 
         case metadata
 

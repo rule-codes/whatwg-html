@@ -1,18 +1,9 @@
 extension WHATWG.HTML.Script {
 
-    /// Text a `script` element can hold, as the standard restricts it (HTML section 4.12.1.3,
-    /// "Restrictions for contents of script elements").
-    ///
-    /// The text matches the standard's `script` production: every `<!--` is closed by a
-    /// later `-->`, and no `<script` followed by a tag end comes between them. It also holds
-    /// no `</script` followed by a tag end, which would close the element. Letters match in
-    /// any case, and a carriage return counts as a tag end, since a parser reads it as a line
-    /// feed. Written between `<script>` and `</script>`, the text reads back unchanged.
-    public struct Text: Sendable, Hashable {
+    @frozen public struct Text: Sendable, Hashable {
 
         public let rawValue: String
 
-        /// The text, when it meets the restriction.
         public init(validating text: String) throws(Error) {
             try Self.check(text)
             self.rawValue = text
@@ -24,7 +15,6 @@ extension WHATWG.HTML.Script {
 
 extension WHATWG.HTML.Script.Text {
 
-    /// No text.
     public static let empty = Self(unchecked: "")
 }
 
@@ -35,7 +25,6 @@ extension WHATWG.HTML.Script.Text: CustomStringConvertible {
 
 extension WHATWG.HTML.Script.Text: ExpressibleByStringLiteral {
 
-    /// Text written in the source. It must meet the restriction.
     public init(stringLiteral value: String) {
         do {
             try Self.check(value)
@@ -46,7 +35,6 @@ extension WHATWG.HTML.Script.Text: ExpressibleByStringLiteral {
     }
 }
 
-/// Text written in the source with values put in. The whole text must meet the restriction.
 extension WHATWG.HTML.Script.Text: ExpressibleByStringInterpolation {}
 
 extension WHATWG.HTML.Script.Text {
@@ -78,7 +66,6 @@ extension WHATWG.HTML.Script.Text {
         if let comment { throw .unclosed(at: comment) }
     }
 
-    /// Whether `bytes` from `index` on spell `word`, with ASCII letters in any case.
     private static func matches(_ bytes: [UInt8], at index: Int, _ word: StaticString) -> Bool {
         let count = word.utf8CodeUnitCount
         guard index + count <= bytes.count else { return false }

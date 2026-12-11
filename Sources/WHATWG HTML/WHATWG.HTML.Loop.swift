@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Loop {}
+    @frozen public enum Loop {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum NoBr {}
+    @frozen public enum NoBr {}
 }

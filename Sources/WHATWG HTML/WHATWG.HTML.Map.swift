@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Map {}
+    @frozen public enum Map {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Span {}
+    @frozen public enum Span {}
 }

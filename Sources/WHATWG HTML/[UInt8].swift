@@ -16,8 +16,6 @@ extension [UInt8] {
 
 extension [UInt8] {
 
-    /// The attribute written as a double-quoted attribute value, with `&`, `"`, `<` and `>`
-    /// written as character references, as the HTML fragment serialization algorithm escapes them.
     public init<T: WHATWG.HTML.StringAttribute>(_ attribute: T) {
         self = []
 

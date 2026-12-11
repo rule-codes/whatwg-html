@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum DisablePictureInPicture {}
+    @frozen public enum DisablePictureInPicture {}
 }

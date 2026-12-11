@@ -2,7 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// U+FFFD REPLACEMENT CHARACTER in UTF-8.
     static let replacement: [UInt8] = [0xEF, 0xBF, 0xBD]
 
     static func isWhitespace(_ byte: UInt8) -> Bool {
@@ -25,18 +24,15 @@ extension WHATWG.HTML.Tokenizer {
         isAlpha(byte) || isDigit(byte)
     }
 
-    /// The byte with an ASCII upper-case letter in lower case.
     static func lowercased(_ byte: UInt8) -> UInt8 {
         isUppercase(byte) ? byte + 0x20 : byte
     }
 
-    /// Reads the current input character again in the given state.
     mutating func reconsume(in next: State) {
         index -= 1
         state = next
     }
 
-    /// Emits characters as text. Text is kept until another token or the end of the input.
     mutating func emit(_ bytes: [UInt8]) {
         text.append(contentsOf: bytes)
     }
@@ -56,13 +52,11 @@ extension WHATWG.HTML.Tokenizer {
         text.removeAll(keepingCapacity: true)
     }
 
-    /// Emits the end-of-file token.
     mutating func endOfFile() {
         flushText()
         finished = true
     }
 
-    /// Starts a new start or end tag token.
     mutating func startTag(end: Bool) {
         tagName = []
         tagIsEnd = end
@@ -71,13 +65,11 @@ extension WHATWG.HTML.Tokenizer {
         attribute = nil
     }
 
-    /// Starts a new attribute in the current tag token.
     mutating func startAttribute(name: [UInt8] = []) {
         commitAttribute()
         attribute = (name: name, value: [])
     }
 
-    /// Adds the current attribute to the attributes of the current tag token.
     mutating func commitAttribute() {
         if let attribute {
             attributes.append(attribute)
@@ -85,9 +77,6 @@ extension WHATWG.HTML.Tokenizer {
         attribute = nil
     }
 
-    /// Emits the current tag token and switches to the state its element selects.
-    ///
-    /// An attribute with the name of an earlier attribute is dropped (HTML 13.2.5.33).
     mutating func emitTag() {
         commitAttribute()
         var kept: [WHATWG.HTML.Token.Attribute] = []
@@ -125,12 +114,10 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// Emits the current comment token.
     mutating func emitComment() {
         emit(.comment(String(decoding: comment, as: UTF8.self)))
     }
 
-    /// Starts a new DOCTYPE token.
     mutating func startDoctype(name: [UInt8]? = nil) {
         doctypeName = name
         publicIdentifier = nil
@@ -138,7 +125,6 @@ extension WHATWG.HTML.Tokenizer {
         forceQuirks = false
     }
 
-    /// Emits the current DOCTYPE token.
     mutating func emitDoctype(forceQuirks quirks: Bool = false) {
         if quirks { forceQuirks = true }
         let doctype = WHATWG.HTML.Token.Doctype(
@@ -150,12 +136,10 @@ extension WHATWG.HTML.Tokenizer {
         emit(.doctype(doctype))
     }
 
-    /// True when the current end tag has the name of the last start tag (HTML 13.2.5).
     var isAppropriateEndTag: Bool {
         !lastStartTagName.isEmpty && tagName == lastStartTagName
     }
 
-    /// True when the input at the current position starts with the ASCII word, in any case.
     func lookahead(_ word: String) -> Bool {
         let bytes = Array(word.utf8)
         guard input.count - index >= bytes.count else { return false }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Spellcheck {}
+    @frozen public enum Spellcheck {}
 }

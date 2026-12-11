@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Media {}
+    @frozen public enum Media {}
 }

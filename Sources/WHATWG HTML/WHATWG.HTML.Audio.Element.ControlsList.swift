@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Audio.Element {
-    public struct ControlsList: Sendable, Hashable {
+    @frozen public struct ControlsList: Sendable, Hashable {
 
         public var nodownload: Bool
 

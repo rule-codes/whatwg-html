@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Search {}
+    @frozen public enum Search {}
 }

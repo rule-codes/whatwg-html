@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Integrity {}
+    @frozen public enum Integrity {}
 }

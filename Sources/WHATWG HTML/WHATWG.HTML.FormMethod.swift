@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum FormMethod {}
+    @frozen public enum FormMethod {}
 }

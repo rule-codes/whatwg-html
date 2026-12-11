@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Marquee {}
+    @frozen public enum Marquee {}
 }

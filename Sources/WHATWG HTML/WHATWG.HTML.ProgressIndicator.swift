@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum ProgressIndicator {}
+    @frozen public enum ProgressIndicator {}
 }

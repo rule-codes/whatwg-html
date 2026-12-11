@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum TableHeader {}
+    @frozen public enum TableHeader {}
 }

@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Image {
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
         public var src: WHATWG.HTML.Src.Attribute?
         public var alt: WHATWG.HTML.Alt.Attribute?
         public var srcset: WHATWG.HTML.SrcSet.Attribute?

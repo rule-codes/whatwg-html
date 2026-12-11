@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Min {}
+    @frozen public enum Min {}
 }

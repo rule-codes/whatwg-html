@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Time {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var datetime: WHATWG.HTML.DateTime.Attribute?
 

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Default {}
+    @frozen public enum Default {}
 }

@@ -2,7 +2,6 @@ import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    /// The script data escape states (HTML 13.2.5.18 to 13.2.5.23).
     mutating func scriptEscapedState(_ character: UInt8?) {
         switch state {
         case .scriptDataEscapeStart, .scriptDataEscapeStartDash:
@@ -35,8 +34,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The script data escaped, escaped dash and escaped dash dash states
-    /// (HTML 13.2.5.20 to 13.2.5.22).
     mutating func escapedCharacter(_ character: UInt8) {
         switch character {
         case UInt8(ascii: "-"):
@@ -64,7 +61,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The script data double escape states (HTML 13.2.5.26 to 13.2.5.31).
     mutating func scriptDoubleEscapedState(_ character: UInt8?) {
         switch state {
         case .scriptDataDoubleEscapeStart, .scriptDataDoubleEscapeEnd:
@@ -107,8 +103,6 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
-    /// The script data double escaped, double escaped dash and double escaped dash dash states
-    /// (HTML 13.2.5.27 to 13.2.5.29).
     mutating func doubleEscapedCharacter(_ character: UInt8) {
         switch character {
         case UInt8(ascii: "-"):

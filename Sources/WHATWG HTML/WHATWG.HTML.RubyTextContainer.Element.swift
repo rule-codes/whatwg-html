@@ -1,6 +1,6 @@
 extension WHATWG.HTML.RubyTextContainer {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public init() {}
     }

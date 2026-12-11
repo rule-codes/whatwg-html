@@ -1,4 +1,4 @@
 extension WHATWG.HTML.ExternalObject {
 
-    public enum `Type` {}
+    @frozen public enum `Type` {}
 }

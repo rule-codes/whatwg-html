@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum BidirectionalTextOverride {}
+    @frozen public enum BidirectionalTextOverride {}
 }

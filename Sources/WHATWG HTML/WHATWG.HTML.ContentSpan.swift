@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum ContentSpan {}
+    @frozen public enum ContentSpan {}
 }

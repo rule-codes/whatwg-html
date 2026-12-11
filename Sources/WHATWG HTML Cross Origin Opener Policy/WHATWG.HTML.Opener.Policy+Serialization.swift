@@ -2,8 +2,6 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Opener.Policy {
 
-    /// The header field value in ASCII: the value, then `; report-to=` and the endpoint as a
-    /// quoted string with `"` and `\` escaped.
     public var bytes: [UInt8] {
         var result = Array(value.description.utf8)
         if let reportTo {
@@ -20,7 +18,6 @@ extension WHATWG.HTML.Opener.Policy {
 
 extension [UInt8] {
 
-    /// The policy written as a header field value.
     public init(_ policy: WHATWG.HTML.Opener.Policy) {
         self = policy.bytes
     }

@@ -1,6 +1,6 @@
 extension WHATWG.HTML.TableHeader {
 
-    public struct Element: WHATWG.HTML.Element {
+    @frozen public struct Element: WHATWG.HTML.Element {
 
         public var abbr: WHATWG.HTML.Abbr.Attribute?
 

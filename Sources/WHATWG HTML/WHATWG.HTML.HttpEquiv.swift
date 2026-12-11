@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum HttpEquiv {}
+    @frozen public enum HttpEquiv {}
 }

@@ -2,8 +2,6 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Event.Stream.Event {
 
-    /// The event's lines written as `text/event-stream` bytes in UTF-8, the blank line that
-    /// ends the event included.
     public var bytes: [UInt8] {
         var result: [UInt8] = []
         for comment in comments {
@@ -29,9 +27,6 @@ extension WHATWG.HTML.Event.Stream.Event {
         return result
     }
 
-    /// Writes `field: value` and a line feed, or `field:` when the value is empty. The space
-    /// keeps a value that starts with a space intact, since a client drops one space after
-    /// the colon.
     static func write(field: [UInt8], value: ArraySlice<UInt8>, to result: inout [UInt8]) {
         result.append(contentsOf: field)
         result.append(0x3A)
@@ -42,7 +37,6 @@ extension WHATWG.HTML.Event.Stream.Event {
         result.append(0x0A)
     }
 
-    /// The lines of a text, split at CRLF, CR and LF, as a client splits them.
     static func lines(_ text: String) -> [ArraySlice<UInt8>] {
         let bytes = Array(text.utf8)
         var lines: [ArraySlice<UInt8>] = []
@@ -71,7 +65,6 @@ extension WHATWG.HTML.Event.Stream.Event {
 
 extension [UInt8] {
 
-    /// The event written as `text/event-stream` bytes.
     public init(_ event: WHATWG.HTML.Event.Stream.Event) {
         self = event.bytes
     }

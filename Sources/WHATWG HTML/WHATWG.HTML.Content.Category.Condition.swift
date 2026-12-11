@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Content.Category {
 
-    public enum Condition: Sendable, Hashable {
+    @frozen public enum Condition: Sendable, Hashable {
 
         case `descendant of`(String)
 

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum HeadingGroup {}
+    @frozen public enum HeadingGroup {}
 }

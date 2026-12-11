@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Slot {}
+    @frozen public enum Slot {}
 }

@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Meter {}
+    @frozen public enum Meter {}
 }

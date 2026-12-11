@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Step {}
+    @frozen public enum Step {}
 }

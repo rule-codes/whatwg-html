@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    public enum Frameset {}
+    @frozen public enum Frameset {}
 }
