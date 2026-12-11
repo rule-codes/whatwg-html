@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Audio.Element {
-    @frozen public enum Preload: String, Sendable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Preload: String, Sendable {
 
         case none
 

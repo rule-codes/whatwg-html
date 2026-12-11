@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Input.Element {
 
-    @frozen public enum Variant: Sendable, Hashable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Variant: Sendable, Hashable {
 
         case button(WHATWG.HTML.Input.Element.Button)
 

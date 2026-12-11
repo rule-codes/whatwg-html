@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Autocomplete.Attribute {
-    @frozen public enum GroupingIdentifier: String {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum GroupingIdentifier: String {
 
         case shipping
 

@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Method.Attribute {
-    @frozen public enum HTTPMethod: String {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum HTTPMethod: String {
 
         case get
 

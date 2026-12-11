@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Autocomplete.Attribute {
-    @frozen public enum RecipientType: String {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum RecipientType: String {
 
         case home
 

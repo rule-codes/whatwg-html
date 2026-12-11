@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Data {
 
-    @frozen public struct Element: WHATWG.HTML.Element {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Element: WHATWG.HTML.Element {
 
         public var value: WHATWG.HTML.Value.Attribute<String>
 

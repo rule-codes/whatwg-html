@@ -2,7 +2,8 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML {
 
-    @frozen public enum Token: Sendable, Hashable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Token: Sendable, Hashable {
 
         case doctype(Doctype)
 

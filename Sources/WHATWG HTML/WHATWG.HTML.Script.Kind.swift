@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Script {
 
-    @frozen public enum Kind: Sendable, Hashable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Kind: Sendable, Hashable {
 
         case classic
 

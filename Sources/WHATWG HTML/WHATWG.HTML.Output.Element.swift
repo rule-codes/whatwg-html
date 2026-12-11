@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Output {
 
-    @frozen public struct Element: WHATWG.HTML.Element {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Element: WHATWG.HTML.Element {
 
         public var `for`: WHATWG.HTML.For.Attribute?
 

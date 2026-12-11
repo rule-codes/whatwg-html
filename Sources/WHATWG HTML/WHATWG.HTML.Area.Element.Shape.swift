@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Area.Element {
-    @frozen public enum Shape: Sendable, Hashable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Shape: Sendable, Hashable {
 
         case rect(coords: String)
 

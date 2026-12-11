@@ -1,6 +1,6 @@
 extension WHATWG.HTML {
 
-    @frozen public enum Integer {}
+    public enum Integer {}
 }
 
 extension WHATWG.HTML.Integer {

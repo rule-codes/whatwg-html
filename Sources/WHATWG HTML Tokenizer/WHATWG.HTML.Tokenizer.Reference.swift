@@ -2,7 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    @frozen public enum Reference {}
+    public enum Reference {}
 }
 
 extension WHATWG.HTML.Tokenizer.Reference {

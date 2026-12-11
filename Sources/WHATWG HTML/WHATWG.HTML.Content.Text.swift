@@ -2,7 +2,8 @@ import ASCII
 
 extension WHATWG.HTML.Content {
 
-    @frozen public enum Text: Sendable, Hashable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Text: Sendable, Hashable {
 
         case empty
 

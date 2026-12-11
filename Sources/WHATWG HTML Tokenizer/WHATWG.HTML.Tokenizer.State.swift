@@ -1,8 +1,8 @@
-public import WHATWG_HTML
+import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer {
 
-    @usableFromInline enum State: Sendable, Hashable {
+    enum State: Sendable, Hashable {
         case data
         case rcdata
         case rawtext

@@ -1,6 +1,7 @@
 extension WHATWG.HTML.TableDataCell {
 
-    @frozen public struct Element: WHATWG.HTML.Element {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Element: WHATWG.HTML.Element {
 
         public var colspan: WHATWG.HTML.ColSpan.Attribute?
 

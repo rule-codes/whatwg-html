@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Autocomplete.Attribute.Token {
-    @frozen public enum Payment: String {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Payment: String {
 
         case ccName = "cc-name"
 

@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Content.Category {
 
-    @frozen public enum Condition: Sendable, Hashable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Condition: Sendable, Hashable {
 
         case `descendant of`(String)
 

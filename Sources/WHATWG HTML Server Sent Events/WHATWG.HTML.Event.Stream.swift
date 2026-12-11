@@ -3,7 +3,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Event {
 
-    @frozen public enum Stream {}
+    public enum Stream {}
 }
 
 extension WHATWG.HTML.Event.Stream {

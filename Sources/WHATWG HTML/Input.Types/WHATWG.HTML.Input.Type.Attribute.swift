@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Input.`Type` {
 
-    @frozen public enum Attribute: String, CustomStringConvertible {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Attribute: String, CustomStringConvertible {
 
         case button
 

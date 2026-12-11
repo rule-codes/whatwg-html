@@ -2,7 +2,8 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Event.Stream {
 
-    @frozen public struct Parser: Sendable {
+    // UNFROZEN: parser state; it changes with the implementation
+    public struct Parser: Sendable {
 
         public private(set) var lastEventID: Event.Identifier?
 

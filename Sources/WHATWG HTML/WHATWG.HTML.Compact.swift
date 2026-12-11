@@ -1,4 +1,4 @@
 extension WHATWG.HTML {
 
-    @frozen public enum Compact {}
+    public enum Compact {}
 }

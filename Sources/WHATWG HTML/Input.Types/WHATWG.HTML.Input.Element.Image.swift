@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Input.Element {
-    @frozen public struct Image: Sendable, Hashable {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Image: Sendable, Hashable {
 
         public var src: WHATWG.HTML.Src.Attribute
 

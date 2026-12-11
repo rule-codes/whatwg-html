@@ -2,7 +2,8 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Opener.Policy {
 
-    @frozen public enum Error: Swift.Error, Sendable, Hashable {
+    // UNFROZEN: an error; cases and details will be added
+    public enum Error: Swift.Error, Sendable, Hashable {
 
         case malformed(at: Int)
 

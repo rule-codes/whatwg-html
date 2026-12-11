@@ -1,6 +1,7 @@
 extension WHATWG.HTML.ContentTemplate {
 
-    @frozen public struct Element: WHATWG.HTML.Element {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Element: WHATWG.HTML.Element {
 
         public var shadowrootmode: WHATWG.HTML.ShadowRootMode.Attribute?
 

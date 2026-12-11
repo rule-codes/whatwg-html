@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Canvas {
 
-    @frozen public struct Element: WHATWG.HTML.Element {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Element: WHATWG.HTML.Element {
 
         public var width: WHATWG.HTML.Width.Attribute?
 

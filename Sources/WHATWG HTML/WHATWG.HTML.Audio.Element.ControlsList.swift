@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Audio.Element {
-    @frozen public struct ControlsList: Sendable, Hashable {
+    // UNFROZEN: a record of attributes; more attributes will join
+    public struct ControlsList: Sendable, Hashable {
 
         public var nodownload: Bool
 

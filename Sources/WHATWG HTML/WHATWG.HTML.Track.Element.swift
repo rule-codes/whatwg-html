@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Track {
 
-    @frozen public struct Element: WHATWG.HTML.Element {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Element: WHATWG.HTML.Element {
 
         public var `default`: WHATWG.HTML.Default.Attribute?
 

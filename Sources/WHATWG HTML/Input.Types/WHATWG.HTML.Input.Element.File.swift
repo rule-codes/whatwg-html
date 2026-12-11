@@ -1,5 +1,6 @@
 extension WHATWG.HTML.Input.Element {
-    @frozen public struct File: Sendable, Hashable {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct File: Sendable, Hashable {
 
         public var accept: WHATWG.HTML.Accept.Attribute?
 

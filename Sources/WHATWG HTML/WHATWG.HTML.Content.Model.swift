@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Content {
 
-    @frozen public enum Model: Sendable, Equatable, Hashable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Model: Sendable, Equatable, Hashable {
 
         case nothing
 

@@ -2,7 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Event.Stream.Events {
 
-    @frozen
+    // UNFROZEN: parser state; it changes with the implementation
     public struct Iterator {
 
         let advance: () async throws(Failure) -> [UInt8]?

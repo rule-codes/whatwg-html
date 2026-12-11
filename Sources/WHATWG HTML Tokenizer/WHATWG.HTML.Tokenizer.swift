@@ -2,7 +2,8 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML {
 
-    @frozen public struct Tokenizer: Sendable {
+    // UNFROZEN: parser state; it changes with the implementation
+    public struct Tokenizer: Sendable {
 
         let input: [UInt8]
 

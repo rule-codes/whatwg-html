@@ -1,6 +1,7 @@
 extension WHATWG.HTML.Content {
 
-    @frozen public enum Category: String, Sendable, Hashable, CaseIterable {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum Category: String, Sendable, Hashable, CaseIterable {
 
         case metadata
 

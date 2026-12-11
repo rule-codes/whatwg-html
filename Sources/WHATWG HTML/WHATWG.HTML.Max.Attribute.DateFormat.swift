@@ -1,7 +1,8 @@
 import ISO_8601
 
 extension WHATWG.HTML.Max.Attribute {
-    @frozen public enum DateFormat {
+    // UNFROZEN: a list of keywords; the standard adds keywords
+    public enum DateFormat {
 
         case fullDate
 

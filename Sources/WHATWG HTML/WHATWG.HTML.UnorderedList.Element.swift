@@ -1,5 +1,6 @@
 extension WHATWG.HTML.UnorderedList {
-    @frozen public struct Element: WHATWG.HTML.Element {
+    // UNFROZEN: an element's attributes; the standard adds attributes
+    public struct Element: WHATWG.HTML.Element {
 
         public init(
 

@@ -2,7 +2,8 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Opener {
 
-    @frozen public struct Policy: Sendable, Hashable {
+    // UNFROZEN: a record of attributes; more attributes will join
+    public struct Policy: Sendable, Hashable {
 
         public var value: Value
 
