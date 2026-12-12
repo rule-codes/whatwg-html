@@ -43,7 +43,7 @@ extension WHATWG.HTML.Form.Data.Value: CustomStringConvertible {
         case .string(let value): return value
 
         case .file(let file):
-            return "<File: \(file.name), type: \(file.type), size: \(file.body.count) bytes>"
+            return file.description
         }
     }
 }

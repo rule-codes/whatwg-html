@@ -19,11 +19,11 @@ extension WHATWG.HTML.Content.Model {
         .categories([category])
     }
 
-    @inlinable public static var flow: Self { .category(.flow) }
+    public static let flow: Self = .category(.flow)
 
-    @inlinable public static var phrasing: Self { .category(.phrasing) }
+    public static let phrasing: Self = .category(.phrasing)
 
-    @inlinable public static var metadata: Self { .category(.metadata) }
+    public static let metadata: Self = .category(.metadata)
 }
 
 #if !hasFeature(Embedded)

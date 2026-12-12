@@ -40,21 +40,28 @@ extension WHATWG.HTML.Script.Text: ExpressibleByStringInterpolation {}
 extension WHATWG.HTML.Script.Text {
 
     static func check(_ text: String) throws(Error) {
-        let bytes = Array(text.utf8)
+        let failure =
+            text.utf8.withContiguousStorageIfAvailable { bytes in unsafe Self.failure(in: bytes) }
+            ?? Self.failure(in: Array(text.utf8))
+        if let failure { throw failure }
+    }
+
+    private static func failure<Bytes: RandomAccessCollection<UInt8>>(in bytes: Bytes) -> WHATWG.HTML.Script.Text.Error?
+    where Bytes.Index == Int {
         var comment: Int?
         var index = 0
         while index < bytes.count {
             if bytes[index] == 0x3C, matches(bytes, at: index + 1, "/script"), isTagEnd(bytes, at: index + 8) {
-                throw .end(at: index)
+                return .end(at: index)
             }
-            if let _ = comment {
+            if comment != nil {
                 if matches(bytes, at: index, "-->") {
                     comment = nil
                     index += 3
                     continue
                 }
                 if bytes[index] == 0x3C, matches(bytes, at: index + 1, "script"), isTagEnd(bytes, at: index + 7) {
-                    throw .opening(at: index)
+                    return .opening(at: index)
                 }
             } else if matches(bytes, at: index, "<!--") {
                 comment = index
@@ -63,10 +70,15 @@ extension WHATWG.HTML.Script.Text {
             }
             index += 1
         }
-        if let comment { throw .unclosed(at: comment) }
+        if let comment { return .unclosed(at: comment) }
+        return nil
     }
 
-    private static func matches(_ bytes: [UInt8], at index: Int, _ word: StaticString) -> Bool {
+    private static func matches<Bytes: RandomAccessCollection<UInt8>>(
+        _ bytes: Bytes,
+        at index: Int,
+        _ word: StaticString
+    ) -> Bool where Bytes.Index == Int {
         let count = word.utf8CodeUnitCount
         guard index + count <= bytes.count else { return false }
         return word.withUTF8Buffer { letters in
@@ -76,8 +88,14 @@ extension WHATWG.HTML.Script.Text {
         }
     }
 
-    private static func isTagEnd(_ bytes: [UInt8], at index: Int) -> Bool {
+    private static func isTagEnd<Bytes: RandomAccessCollection<UInt8>>(
+        _ bytes: Bytes,
+        at index: Int
+    ) -> Bool where Bytes.Index == Int {
         guard index < bytes.count else { return false }
-        return [0x09, 0x0A, 0x0C, 0x0D, 0x20, 0x2F, 0x3E].contains(bytes[index])
+        switch bytes[index] {
+        case 0x09, 0x0A, 0x0C, 0x0D, 0x20, 0x2F, 0x3E: return true
+        default: return false
+        }
     }
 }

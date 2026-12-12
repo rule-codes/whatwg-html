@@ -39,7 +39,7 @@ extension WHATWG.HTML.Href.Attribute {
     }
 
     public static func whatsapp(_ phoneNumber: String) -> WHATWG.HTML.Href.Attribute {
-        return WHATWG.HTML.Href.Attribute(value: "https://wa.me/\(phoneNumber)")
+        return WHATWG.HTML.Href.Attribute(value: "https://wa.me/" + phoneNumber)
     }
 
     public static func facetime(_ contact: String) -> WHATWG.HTML.Href.Attribute {
@@ -47,7 +47,7 @@ extension WHATWG.HTML.Href.Attribute {
     }
 
     public static func facetimeVideo(_ contact: String) -> WHATWG.HTML.Href.Attribute {
-        return WHATWG.HTML.Href.Attribute(value: "facetime-video:\(contact)")
+        return WHATWG.HTML.Href.Attribute(value: "facetime-video:" + contact)
     }
 }
 

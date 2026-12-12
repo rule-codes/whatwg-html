@@ -32,9 +32,9 @@ extension WHATWG.HTML.Accept.Attribute: CustomStringConvertible {
 
 extension WHATWG.HTML.Accept.Attribute {
 
-    @inlinable public static var images: Self { "image/*" }
+    public static let images: Self = "image/*"
 
-    @inlinable public static var videos: Self { "video/*" }
+    public static let videos: Self = "video/*"
 
-    @inlinable public static var audio: Self { "audio/*" }
+    public static let audio: Self = "audio/*"
 }

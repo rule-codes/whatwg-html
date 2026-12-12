@@ -30,7 +30,14 @@ extension WHATWG.HTML.Rel.Attribute {
 
 extension WHATWG.HTML.Rel.Attribute {
     public init(_ rels: [WHATWG.HTML.Rel.Attribute]) {
-        self = .init(rels.map({ $0.description }).joined(separator: " "))
+        var value = ""
+        for rel in rels {
+            if !value.isEmpty {
+                value.append(" ")
+            }
+            value += rel.description
+        }
+        self = .init(value)
     }
 }
 

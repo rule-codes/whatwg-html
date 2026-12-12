@@ -15,7 +15,7 @@ extension WHATWG.HTML.Itemtype.Attribute {
 
 extension WHATWG.HTML.Itemtype.Attribute {
 
-    public init(schemaOrg type: String) { self = .init("https://schema.org/\(type)") }
+    public init(schemaOrg type: String) { self = .init("https://schema.org/" + type) }
 }
 
 extension WHATWG.HTML.Itemtype.Attribute: ExpressibleByArrayLiteral {

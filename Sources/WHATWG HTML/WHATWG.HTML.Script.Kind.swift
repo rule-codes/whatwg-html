@@ -30,13 +30,13 @@ extension WHATWG.HTML.Script.Kind {
             self = .classic
             return
         }
-        let whitespace: Set<UInt8> = [0x20, 0x09, 0x0A, 0x0C, 0x0D]
-        var bytes = Substring(type).utf8.drop { whitespace.contains($0) }
-        while let last = bytes.last, whitespace.contains(last) { bytes = bytes.dropLast() }
-        let lowered = String(
-            decoding: bytes.map { (0x41...0x5A).contains($0) ? $0 | 0x20 : $0 },
-            as: UTF8.self
-        )
+        var bytes = Substring(type).utf8.drop(while: Self.isWhitespace)
+        while let last = bytes.last, Self.isWhitespace(last) { bytes = bytes.dropLast() }
+        var lowered = ""
+        lowered.reserveCapacity(bytes.count)
+        for byte in bytes {
+            lowered.unicodeScalars.append(Unicode.Scalar((0x41...0x5A).contains(byte) ? byte | 0x20 : byte))
+        }
         self =
             switch lowered {
             case "module": .module
@@ -45,6 +45,10 @@ extension WHATWG.HTML.Script.Kind {
             case _ where Self.javaScriptEssences.contains(lowered): .classic
             default: .data
             }
+    }
+
+    private static func isWhitespace(_ byte: UInt8) -> Bool {
+        byte == 0x20 || byte == 0x09 || byte == 0x0A || byte == 0x0C || byte == 0x0D
     }
 }
 

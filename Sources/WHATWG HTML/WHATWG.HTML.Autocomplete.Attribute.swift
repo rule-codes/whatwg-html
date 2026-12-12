@@ -35,7 +35,16 @@ extension WHATWG.HTML.Autocomplete.Attribute: ExpressibleByArrayLiteral {
 
 extension WHATWG.HTML.Autocomplete.Attribute {
 
-    public init(_ tokens: [Token]) { self.init(value: tokens.map({ $0.value }).joined(separator: " ")) }
+    public init(_ tokens: [Token]) {
+        var value = ""
+        for token in tokens {
+            if !value.isEmpty {
+                value.append(" ")
+            }
+            value += token.value
+        }
+        self.init(value: value)
+    }
 
     public init(_ tokens: Token...) { self.init(tokens) }
 }
@@ -43,33 +52,36 @@ extension WHATWG.HTML.Autocomplete.Attribute {
 extension WHATWG.HTML.Autocomplete.Attribute {
 
     public static func shipping(_ detailToken: Token.Address) -> WHATWG.HTML.Autocomplete.Attribute {
-        return WHATWG.HTML.Autocomplete.Attribute([
-            Token.grouping(.shipping), Token.address(detailToken),
-        ])
+        return WHATWG.HTML.Autocomplete.Attribute(
+            value: Token.grouping(.shipping).value + " " + Token.address(detailToken).value
+        )
     }
 
     public static func billing(_ detailToken: Token.Address) -> WHATWG.HTML.Autocomplete.Attribute {
-        return WHATWG.HTML.Autocomplete.Attribute([
-            Token.grouping(.billing), Token.address(detailToken),
-        ])
+        return WHATWG.HTML.Autocomplete.Attribute(
+            value: Token.grouping(.billing).value + " " + Token.address(detailToken).value
+        )
     }
 
     public static func contact(
         _ recipientType: RecipientType,
         _ contactToken: Token.DigitalContact
     ) -> WHATWG.HTML.Autocomplete.Attribute {
-        return WHATWG.HTML.Autocomplete.Attribute([
-            Token.recipientType(recipientType), Token.contact(contactToken),
-        ])
+        return WHATWG.HTML.Autocomplete.Attribute(
+            value: Token.recipientType(recipientType).value + " " + Token.contact(contactToken).value
+        )
     }
 
     public static func section(
         _ name: String,
         _ tokens: WHATWG.HTML.Autocomplete.Attribute.Token...
     ) -> WHATWG.HTML.Autocomplete.Attribute {
-        var allTokens: [WHATWG.HTML.Autocomplete.Attribute.Token] = [Token.section(name)]
-        allTokens.append(contentsOf: tokens)
-        return WHATWG.HTML.Autocomplete.Attribute(allTokens)
+        var value = Token.section(name).value
+        for token in tokens {
+            value += " "
+            value += token.value
+        }
+        return WHATWG.HTML.Autocomplete.Attribute(value: value)
     }
 }
 

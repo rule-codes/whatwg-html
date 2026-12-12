@@ -26,7 +26,19 @@ extension WHATWG.HTML.Form.Data.File {
 }
 
 extension WHATWG.HTML.Form.Data.File: CustomStringConvertible {
-    public var description: String { "<File: \(name), type: \(type), size: \(size) bytes>" }
+    public var description: String {
+        let size = String(self.size)
+        var result = ""
+        result.reserveCapacity(30 + name.utf8.count + type.utf8.count + size.utf8.count)
+        result += "<File: "
+        result += name
+        result += ", type: "
+        result += type
+        result += ", size: "
+        result += size
+        result += " bytes>"
+        return result
+    }
 }
 
 extension WHATWG.HTML.Form.Data.File {

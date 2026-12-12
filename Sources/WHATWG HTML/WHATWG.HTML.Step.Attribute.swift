@@ -12,7 +12,7 @@ extension WHATWG.HTML.Step {
 
         public init(value: String) {
             self =
-                if value.utf8.map({ $0 | 0x20 }) == Array("any".utf8) {
+                if value.utf8.elementsEqual("any".utf8, by: { $0 | 0x20 == $1 }) {
                     .any
                 } else if value.utf8.allSatisfy({ (0x30...0x39).contains($0) || ".eE+-".utf8.contains($0) }),
                     let doubleValue = Double(value),

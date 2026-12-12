@@ -38,12 +38,27 @@ extension WHATWG.HTML.Class.Name: ExpressibleByStringLiteral {
 extension WHATWG.HTML.Class.Attribute {
 
     public init(_ names: [WHATWG.HTML.Class.Name]) {
-        self.init(value: names.map { $0.description }.joined(separator: " "))
+        var value = ""
+        for name in names {
+            if !value.isEmpty {
+                value.append(" ")
+            }
+            value += name.description
+        }
+        self.init(value: value)
     }
 
     public var names: [WHATWG.HTML.Class.Name] {
-        rawValue.utf8
-            .split(whereSeparator: WHATWG.HTML.Class.Name.isWhitespace)
-            .compactMap { WHATWG.HTML.Class.Name(rawValue: String(decoding: $0, as: UTF8.self)) }
+        var names: [WHATWG.HTML.Class.Name] = []
+        var bytes = rawValue.utf8[...]
+        while true {
+            bytes = bytes.drop(while: WHATWG.HTML.Class.Name.isWhitespace)
+            guard !bytes.isEmpty else { return names }
+            let end = bytes.firstIndex(where: WHATWG.HTML.Class.Name.isWhitespace) ?? bytes.endIndex
+            if let name = WHATWG.HTML.Class.Name(rawValue: String(Substring(bytes[..<end]))) {
+                names.append(name)
+            }
+            bytes = bytes[end...]
+        }
     }
 }

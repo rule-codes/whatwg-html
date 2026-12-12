@@ -123,10 +123,19 @@ extension WHATWG.HTML.Form.Data.Entry.List: CustomStringConvertible {
 
 extension WHATWG.HTML.Form.Data.Entry.List: CustomDebugStringConvertible {
     public var debugDescription: String {
-        """
-        WHATWG.HTML.Form.Data.Entry.List(count: \(count)) {
-        \(entries.map { "  \($0.name): \($0.value)" }.joined(separator: "\n"))
+        var result = "WHATWG.HTML.Form.Data.Entry.List(count: "
+        result += String(count)
+        result += ") {\n"
+        for (offset, entry) in entries.enumerated() {
+            if offset > 0 {
+                result += "\n"
+            }
+            result += "  "
+            result += entry.name
+            result += ": "
+            result += entry.value.description
         }
-        """
+        result += "\n}"
+        return result
     }
 }

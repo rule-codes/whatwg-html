@@ -16,9 +16,15 @@ extension WHATWG.HTML.Style.Attribute {
 extension WHATWG.HTML.Style.Attribute {
 
     public init(_ declarations: [String: String]) {
-        let formattedDeclarations = declarations.map { key, value in "\(key): \(value)" }.joined(
-            separator: "; "
-        )
+        var formattedDeclarations = ""
+        for (key, value) in declarations {
+            if !formattedDeclarations.isEmpty {
+                formattedDeclarations += "; "
+            }
+            formattedDeclarations += key
+            formattedDeclarations += ": "
+            formattedDeclarations += value
+        }
 
         self = .init(formattedDeclarations)
     }
@@ -28,7 +34,15 @@ extension WHATWG.HTML.Style.Attribute {
 
 extension WHATWG.HTML.Style.Attribute: ExpressibleByDictionaryLiteral {
     public init(dictionaryLiteral elements: (String, String)...) {
-        let dict = Dictionary(uniqueKeysWithValues: elements)
-        self.init(dict)
+        var formattedDeclarations = ""
+        for (key, value) in elements {
+            if !formattedDeclarations.isEmpty {
+                formattedDeclarations += "; "
+            }
+            formattedDeclarations += key
+            formattedDeclarations += ": "
+            formattedDeclarations += value
+        }
+        self = .init(formattedDeclarations)
     }
 }

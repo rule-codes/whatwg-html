@@ -22,7 +22,14 @@ extension WHATWG.HTML.ControlsList.Attribute {
     @inlinable public static var noremoteplayback: Self { "noremoteplayback" }
 
     public static func combine(_ values: [WHATWG.HTML.ControlsList.Attribute]) -> Self {
-        return Self(values.map(\.description).joined(separator: " "))
+        var value = ""
+        for attribute in values {
+            if !value.isEmpty {
+                value.append(" ")
+            }
+            value += attribute.description
+        }
+        return Self(value)
     }
 }
 
