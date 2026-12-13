@@ -4,9 +4,9 @@ extension WHATWG.HTML.Input.Element {
 
         public var value: WHATWG.HTML.Value.Attribute<String>?
 
-        public var max: WHATWG.HTML.Max.Attribute?
+        public var maximum: WHATWG.HTML.Max.Attribute?
 
-        public var min: WHATWG.HTML.Min.Attribute?
+        public var minimum: WHATWG.HTML.Min.Attribute?
 
         public var step: WHATWG.HTML.Step.Attribute?
 
@@ -14,14 +14,14 @@ extension WHATWG.HTML.Input.Element {
 
         public init(
             value: WHATWG.HTML.Value.Attribute<String>? = nil,
-            min: WHATWG.HTML.Min.Attribute? = nil,
-            max: WHATWG.HTML.Max.Attribute? = nil,
+            minimum: WHATWG.HTML.Min.Attribute? = nil,
+            maximum: WHATWG.HTML.Max.Attribute? = nil,
             step: WHATWG.HTML.Step.Attribute? = nil,
             list: WHATWG.HTML.List.Attribute? = nil
         ) {
             self.value = value
-            self.min = min
-            self.max = max
+            self.minimum = minimum
+            self.maximum = maximum
             self.step = step
             self.list = list
         }
@@ -35,8 +35,8 @@ extension WHATWG.HTML.Input.Element {
     public static func range(
         name: WHATWG.HTML.Name.Attribute? = nil,
         value: WHATWG.HTML.Value.Attribute<String>? = nil,
-        min: WHATWG.HTML.Min.Attribute? = nil,
-        max: WHATWG.HTML.Max.Attribute? = nil,
+        minimum: WHATWG.HTML.Min.Attribute? = nil,
+        maximum: WHATWG.HTML.Max.Attribute? = nil,
         step: WHATWG.HTML.Step.Attribute? = nil,
         list: WHATWG.HTML.List.Attribute? = nil,
         disabled: WHATWG.HTML.Disabled.Attribute? = nil,
@@ -46,7 +46,7 @@ extension WHATWG.HTML.Input.Element {
             name: name,
             disabled: disabled,
             form: form,
-            type: .range(.init(value: value, min: min, max: max, step: step, list: list))
+            type: .range(.init(value: value, minimum: minimum, maximum: maximum, step: step, list: list))
         )
     }
 }

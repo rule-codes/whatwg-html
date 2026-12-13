@@ -1,8 +1,5 @@
 public import Geometry
 
-@available(*, deprecated, message: "rewrite: Geometry::Geometry")
-public typealias GeometryTypeAlias = Geometry
-
 extension WHATWG.HTML {
 
     public enum Space {}

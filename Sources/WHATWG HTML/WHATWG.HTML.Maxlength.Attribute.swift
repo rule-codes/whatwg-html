@@ -10,13 +10,6 @@ extension WHATWG.HTML.Maxlength {
 
             self.value = Int(clamping: value)
         }
-
-        @_disfavoredOverload
-        @available(*, deprecated, message: "rewrite: Attribute.init(Cardinal(UInt(clamping: $0)))")
-        public init(_ value: some BinaryInteger) {
-
-            self.value = max(0, Int(clamping: value))
-        }
     }
 }
 
@@ -29,12 +22,6 @@ extension WHATWG.HTML.Maxlength.Attribute {
 
     public static func characters(_ count: Cardinal) -> WHATWG.HTML.Maxlength.Attribute {
         return WHATWG.HTML.Maxlength.Attribute(count)
-    }
-
-    @_disfavoredOverload
-    @available(*, deprecated, message: "rewrite: characters(Cardinal(UInt(clamping: $0)))")
-    public static func characters(_ count: some BinaryInteger) -> WHATWG.HTML.Maxlength.Attribute {
-        return WHATWG.HTML.Maxlength.Attribute(Cardinal(UInt(clamping: count)))
     }
 }
 

@@ -5,9 +5,9 @@ extension WHATWG.HTML.Meter {
 
         public var value: WHATWG.HTML.Value.Attribute<Double>
 
-        public var min: WHATWG.HTML.Min.Attribute?
+        public var minimum: WHATWG.HTML.Min.Attribute?
 
-        public var max: WHATWG.HTML.Max.Attribute?
+        public var maximum: WHATWG.HTML.Max.Attribute?
 
         public var low: WHATWG.HTML.Low.Attribute?
 
@@ -19,16 +19,16 @@ extension WHATWG.HTML.Meter {
 
         public init(
             value: WHATWG.HTML.Value.Attribute<Double>,
-            min: WHATWG.HTML.Min.Attribute? = nil,
-            max: WHATWG.HTML.Max.Attribute? = nil,
+            minimum: WHATWG.HTML.Min.Attribute? = nil,
+            maximum: WHATWG.HTML.Max.Attribute? = nil,
             low: WHATWG.HTML.Low.Attribute? = nil,
             high: WHATWG.HTML.High.Attribute? = nil,
             optimum: WHATWG.HTML.Optimum.Attribute? = nil,
             form: WHATWG.HTML.Id.Attribute? = nil
         ) {
             self.value = value
-            self.min = min
-            self.max = max
+            self.minimum = minimum
+            self.maximum = maximum
             self.low = low
             self.high = high
             self.optimum = optimum

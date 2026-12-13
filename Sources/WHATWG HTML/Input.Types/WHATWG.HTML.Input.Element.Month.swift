@@ -6,9 +6,9 @@ extension WHATWG.HTML.Input.Element {
 
         public var list: WHATWG.HTML.List.Attribute?
 
-        public var min: WHATWG.HTML.Min.Attribute?
+        public var minimum: WHATWG.HTML.Min.Attribute?
 
-        public var max: WHATWG.HTML.Max.Attribute?
+        public var maximum: WHATWG.HTML.Max.Attribute?
 
         public var readonly: WHATWG.HTML.Readonly.Attribute?
 
@@ -19,16 +19,16 @@ extension WHATWG.HTML.Input.Element {
         public init(
             value: WHATWG.HTML.Value.Attribute<String>? = nil,
             list: WHATWG.HTML.List.Attribute? = nil,
-            min: WHATWG.HTML.Min.Attribute? = nil,
-            max: WHATWG.HTML.Max.Attribute? = nil,
+            minimum: WHATWG.HTML.Min.Attribute? = nil,
+            maximum: WHATWG.HTML.Max.Attribute? = nil,
             readonly: WHATWG.HTML.Readonly.Attribute? = nil,
             step: WHATWG.HTML.Step.Attribute? = nil,
             required: WHATWG.HTML.Required.Attribute? = nil
         ) {
             self.value = value
             self.list = list
-            self.max = max
-            self.min = min
+            self.maximum = maximum
+            self.minimum = minimum
             self.readonly = readonly
             self.step = step
             self.required = required
@@ -44,8 +44,8 @@ extension WHATWG.HTML.Input.Element {
         name: WHATWG.HTML.Name.Attribute? = nil,
         value: WHATWG.HTML.Value.Attribute<String>? = nil,
         list: WHATWG.HTML.List.Attribute? = nil,
-        min: WHATWG.HTML.Min.Attribute? = nil,
-        max: WHATWG.HTML.Max.Attribute? = nil,
+        minimum: WHATWG.HTML.Min.Attribute? = nil,
+        maximum: WHATWG.HTML.Max.Attribute? = nil,
         readonly: WHATWG.HTML.Readonly.Attribute? = nil,
         step: WHATWG.HTML.Step.Attribute? = nil,
         required: WHATWG.HTML.Required.Attribute? = nil,
@@ -60,8 +60,8 @@ extension WHATWG.HTML.Input.Element {
                 .init(
                     value: value,
                     list: list,
-                    min: min,
-                    max: max,
+                    minimum: minimum,
+                    maximum: maximum,
                     readonly: readonly,
                     step: step,
                     required: required

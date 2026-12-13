@@ -3,15 +3,15 @@ extension WHATWG.HTML.ProgressIndicator {
     // UNFROZEN: an element's attributes; the standard adds attributes
     public struct Element: WHATWG.HTML.Element {
 
-        public var max: WHATWG.HTML.Max.Attribute?
+        public var maximum: WHATWG.HTML.Max.Attribute?
 
         public var value: WHATWG.HTML.Value.Attribute<Float>?
 
         public init(
-            max: WHATWG.HTML.Max.Attribute? = nil,
+            maximum: WHATWG.HTML.Max.Attribute? = nil,
             value: WHATWG.HTML.Value.Attribute<Float>? = nil
         ) {
-            self.max = max
+            self.maximum = maximum
             self.value = value
 
         }

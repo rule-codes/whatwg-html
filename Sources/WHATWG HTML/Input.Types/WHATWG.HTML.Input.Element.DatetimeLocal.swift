@@ -4,9 +4,9 @@ extension WHATWG.HTML.Input.Element {
 
         public var value: WHATWG.HTML.Value.Attribute<String>?
 
-        public var max: WHATWG.HTML.Max.Attribute?
+        public var maximum: WHATWG.HTML.Max.Attribute?
 
-        public var min: WHATWG.HTML.Min.Attribute?
+        public var minimum: WHATWG.HTML.Min.Attribute?
 
         public var step: WHATWG.HTML.Step.Attribute?
 
@@ -14,14 +14,14 @@ extension WHATWG.HTML.Input.Element {
 
         public init(
             value: WHATWG.HTML.Value.Attribute<String>? = nil,
-            min: WHATWG.HTML.Min.Attribute? = nil,
-            max: WHATWG.HTML.Max.Attribute? = nil,
+            minimum: WHATWG.HTML.Min.Attribute? = nil,
+            maximum: WHATWG.HTML.Max.Attribute? = nil,
             step: WHATWG.HTML.Step.Attribute? = nil,
             required: WHATWG.HTML.Required.Attribute? = nil
         ) {
             self.value = value
-            self.min = min
-            self.max = max
+            self.minimum = minimum
+            self.maximum = maximum
             self.step = step
             self.required = required
         }
@@ -35,8 +35,8 @@ extension WHATWG.HTML.Input.Element {
     public static func datetimeLocal(
         name: WHATWG.HTML.Name.Attribute? = nil,
         value: WHATWG.HTML.Value.Attribute<String>? = nil,
-        min: WHATWG.HTML.Min.Attribute? = nil,
-        max: WHATWG.HTML.Max.Attribute? = nil,
+        minimum: WHATWG.HTML.Min.Attribute? = nil,
+        maximum: WHATWG.HTML.Max.Attribute? = nil,
         step: WHATWG.HTML.Step.Attribute? = nil,
         disabled: WHATWG.HTML.Disabled.Attribute? = nil,
         required: WHATWG.HTML.Required.Attribute? = nil,
@@ -46,7 +46,7 @@ extension WHATWG.HTML.Input.Element {
             name: name,
             disabled: disabled,
             form: form,
-            type: .datetimeLocal(.init(value: value, min: min, max: max, step: step, required: required))
+            type: .datetimeLocal(.init(value: value, minimum: minimum, maximum: maximum, step: step, required: required))
         )
     }
 }

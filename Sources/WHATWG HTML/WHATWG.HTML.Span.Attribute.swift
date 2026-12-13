@@ -18,13 +18,6 @@ extension WHATWG.HTML.Span {
             self.width = count
         }
 
-        @_disfavoredOverload
-        @available(*, deprecated, message: "rewrite: Attribute.init(Cardinal(UInt(clamping: $0)))")
-        public init?(_ value: some BinaryInteger) {
-            guard let count = Int(exactly: value), Self.range.contains(count) else { return nil }
-            self.width = count
-        }
-
         public init(integerLiteral value: Int) {
             precondition(Self.range.contains(value), "A span is from 1 to 1000")
             self.width = value

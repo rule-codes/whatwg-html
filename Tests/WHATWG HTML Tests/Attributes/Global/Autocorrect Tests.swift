@@ -20,7 +20,7 @@ extension `Autocorrect Tests` {
         func `Autocorrect cases description should match the spec`(autocorrect: WHATWG.HTML.Autocorrect.Attribute) {
             switch autocorrect {
             case .on: #expect(autocorrect.description == "on")
-            case .empty: #expect(autocorrect.description == "")
+            case .empty: #expect(autocorrect.description.isEmpty)
             case .off: #expect(autocorrect.description == "off")
             default: ()
             }
@@ -54,7 +54,7 @@ extension `Autocorrect Tests` {
         }
 
         @Test func `Autocorrect empty case is the empty string`() {
-            #expect(WHATWG.HTML.Autocorrect.Attribute.empty.rawValue == "")
+            #expect(WHATWG.HTML.Autocorrect.Attribute.empty.description.isEmpty)
         }
     }
 }

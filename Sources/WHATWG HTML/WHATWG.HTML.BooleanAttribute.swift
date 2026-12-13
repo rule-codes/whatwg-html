@@ -11,11 +11,8 @@ extension WHATWG.HTML {
 }
 
 extension WHATWG.HTML.BooleanAttribute {
-    @available(*, deprecated, renamed: "init(rawValue:)")
-    public init(value: Bool) { self.init(rawValue: value) }
-}
-
-extension WHATWG.HTML.BooleanAttribute {
+    // swift-linter:disable:next bool public parameter
+    // REASON: the witness of ExpressibleByBooleanLiteral.init(booleanLiteral:), which BooleanAttribute refines; Swift fixes its Bool parameter.
     public init(booleanLiteral value: Bool) { self.init(rawValue: value) }
 }
 

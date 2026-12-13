@@ -307,7 +307,7 @@ import WHATWG_HTML_Server_Sent_Events
 
     func read(_ event: Event) -> Event {
         var copy = event
-        if copy.type == nil || copy.type == "" { copy.type = .message }
+        if copy.type?.description.isEmpty ?? true { copy.type = .message }
         copy.data = copy.data.map {
             $0.replacing("\r\n", with: "\n").replacing("\r", with: "\n")
         }

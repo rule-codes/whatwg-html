@@ -27,10 +27,4 @@ extension String {
         let padding = max(0, Int(clamping: width) - self.count)
         return String(repeating: character, count: padding) + self
     }
-
-    @_disfavoredOverload
-    @available(*, deprecated, message: "rewrite: padded(to: Cardinal(UInt(clamping: $0)), with: $1)")
-    public func padded(to width: some BinaryInteger, with character: Character) -> String {
-        padded(to: Cardinal(UInt(clamping: width)), with: character)
-    }
 }

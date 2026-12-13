@@ -4,9 +4,9 @@ extension WHATWG.HTML.Input.Element {
 
         public var value: WHATWG.HTML.Value.Attribute<String>?
 
-        public var max: WHATWG.HTML.Max.Attribute?
+        public var maximum: WHATWG.HTML.Max.Attribute?
 
-        public var min: WHATWG.HTML.Min.Attribute?
+        public var minimum: WHATWG.HTML.Min.Attribute?
 
         public var placeholder: WHATWG.HTML.Placeholder.Attribute?
 
@@ -18,16 +18,16 @@ extension WHATWG.HTML.Input.Element {
 
         public init(
             value: WHATWG.HTML.Value.Attribute<String>? = nil,
-            min: WHATWG.HTML.Min.Attribute? = nil,
-            max: WHATWG.HTML.Max.Attribute? = nil,
+            minimum: WHATWG.HTML.Min.Attribute? = nil,
+            maximum: WHATWG.HTML.Max.Attribute? = nil,
             placeholder: WHATWG.HTML.Placeholder.Attribute? = nil,
             readonly: WHATWG.HTML.Readonly.Attribute? = nil,
             required: WHATWG.HTML.Required.Attribute? = nil,
             step: WHATWG.HTML.Step.Attribute? = nil
         ) {
             self.value = value
-            self.min = min
-            self.max = max
+            self.minimum = minimum
+            self.maximum = maximum
             self.placeholder = placeholder
             self.readonly = readonly
             self.required = required
@@ -43,8 +43,8 @@ extension WHATWG.HTML.Input.Element {
     public static func number(
         name: WHATWG.HTML.Name.Attribute? = nil,
         value: WHATWG.HTML.Value.Attribute<String>? = nil,
-        min: WHATWG.HTML.Min.Attribute? = nil,
-        max: WHATWG.HTML.Max.Attribute? = nil,
+        minimum: WHATWG.HTML.Min.Attribute? = nil,
+        maximum: WHATWG.HTML.Max.Attribute? = nil,
         placeholder: WHATWG.HTML.Placeholder.Attribute? = nil,
         readonly: WHATWG.HTML.Readonly.Attribute? = nil,
         required: WHATWG.HTML.Required.Attribute? = nil,
@@ -59,8 +59,8 @@ extension WHATWG.HTML.Input.Element {
             type: .number(
                 .init(
                     value: value,
-                    min: min,
-                    max: max,
+                    minimum: minimum,
+                    maximum: maximum,
                     placeholder: placeholder,
                     readonly: readonly,
                     required: required,

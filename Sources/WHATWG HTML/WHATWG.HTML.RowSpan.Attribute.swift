@@ -18,13 +18,6 @@ extension WHATWG.HTML.RowSpan {
             self.height = count
         }
 
-        @_disfavoredOverload
-        @available(*, deprecated, message: "rewrite: Attribute.init(Cardinal(UInt(clamping: $0)))")
-        public init?(_ value: some BinaryInteger) {
-            guard let count = Int(exactly: value), Self.range.contains(count) else { return nil }
-            self.height = count
-        }
-
         public init(integerLiteral value: Int) {
             precondition(Self.range.contains(value), "A row span is from 0 to 65534")
             self.height = value
