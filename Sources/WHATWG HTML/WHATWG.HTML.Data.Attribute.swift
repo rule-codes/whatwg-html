@@ -30,3 +30,8 @@ extension WHATWG.HTML.Data.Attribute: CustomStringConvertible {
 
     public var description: String { return self.value }
 }
+
+extension WHATWG.HTML.Data.Attribute {
+
+    public var serialized: String? { self.value }
+}

@@ -27,3 +27,8 @@ extension WHATWG.HTML.Exportparts.Attribute: CustomStringConvertible {
         return self.partMappings.map { $0.description }.joined(separator: ", ")
     }
 }
+
+extension WHATWG.HTML.Exportparts.Attribute {
+
+    public var serialized: String? { self.description }
+}

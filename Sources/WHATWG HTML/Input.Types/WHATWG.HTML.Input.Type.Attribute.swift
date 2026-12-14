@@ -55,3 +55,10 @@ extension WHATWG.HTML.Input.`Type`.Attribute {
 
     public var description: String { self.rawValue }
 }
+
+extension WHATWG.HTML.Input.`Type`.Attribute: WHATWG.HTML.Attribute {
+
+    @inlinable public static var attribute: String { "type" }
+
+    public var serialized: String? { self.rawValue }
+}

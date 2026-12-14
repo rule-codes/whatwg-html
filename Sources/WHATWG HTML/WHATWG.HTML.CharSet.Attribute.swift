@@ -117,3 +117,10 @@ extension WHATWG.HTML.CharSet.Attribute {
     @available(*, deprecated, message: "EUC-KR is a legacy Korean encoding. Use utf8 instead.")
     @inlinable public static var eucKr: Self { "euc-kr" }
 }
+
+extension WHATWG.HTML.CharSet.Attribute: WHATWG.HTML.Attribute {
+
+    @inlinable public static var attribute: String { "charset" }
+
+    public var serialized: String? { self.value }
+}

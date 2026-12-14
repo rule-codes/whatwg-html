@@ -14,6 +14,8 @@ private struct TestAttribute: WHATWG.HTML.Attribute {
 
 extension TestAttribute {
     static var attribute: String { "test-attribute" }
+
+    var serialized: String? { value }
 }
 
 private struct NumericTestAttribute: WHATWG.HTML.Attribute {
@@ -24,6 +26,8 @@ private struct NumericTestAttribute: WHATWG.HTML.Attribute {
 
 extension NumericTestAttribute {
     static var attribute: String { "numeric-test" }
+
+    var serialized: String? { String(value) }
 }
 
 enum `Attribute Tests` {}

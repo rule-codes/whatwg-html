@@ -61,3 +61,8 @@ extension WHATWG.HTML.Value.Attribute: CustomStringConvertible
 where Element: CustomStringConvertible {
     public var description: String { value.description }
 }
+
+extension WHATWG.HTML.Value.Attribute {
+
+    public var serialized: String? { String(describing: value) }
+}

@@ -25,3 +25,8 @@ extension WHATWG.HTML.Optimum.Attribute {
 
     public var description: String { return String(self.value) }
 }
+
+extension WHATWG.HTML.Optimum.Attribute {
+
+    public var serialized: String? { String(self.value) }
+}

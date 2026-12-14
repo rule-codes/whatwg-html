@@ -40,3 +40,13 @@ extension WHATWG.HTML.AttributionSrc.Attribute: ExpressibleByStringLiteral {
 
     public init(stringLiteral value: String) { self.init(value) }
 }
+
+extension WHATWG.HTML.AttributionSrc.Attribute {
+
+    public var serialized: String? {
+        switch value {
+        case .boolean(let include): include ? "" : nil
+        case .urls(let urls): urls
+        }
+    }
+}

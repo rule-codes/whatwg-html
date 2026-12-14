@@ -32,3 +32,8 @@ extension WHATWG.HTML.Minlength.Attribute: CustomStringConvertible {
 
     public var description: String { return String(self.value) }
 }
+
+extension WHATWG.HTML.Minlength.Attribute {
+
+    public var serialized: String? { String(self.value) }
+}

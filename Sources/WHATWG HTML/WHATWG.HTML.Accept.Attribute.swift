@@ -38,3 +38,8 @@ extension WHATWG.HTML.Accept.Attribute {
 
     public static let audio: Self = "audio/*"
 }
+
+extension WHATWG.HTML.Accept.Attribute {
+
+    public var serialized: String? { self.description }
+}

@@ -27,6 +27,11 @@ extension WHATWG.HTML.StringAttribute {
 }
 
 extension WHATWG.HTML.StringAttribute {
+
+    public var serialized: String? { rawValue }
+}
+
+extension WHATWG.HTML.StringAttribute {
     public subscript<T>(dynamicMember keyPath: KeyPath<String, T>) -> T {
         self.rawValue[keyPath: keyPath]
     }

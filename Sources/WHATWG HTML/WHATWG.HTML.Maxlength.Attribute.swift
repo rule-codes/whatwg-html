@@ -33,3 +33,8 @@ extension WHATWG.HTML.Maxlength.Attribute: CustomStringConvertible {
 
     public var description: String { return String(self.value) }
 }
+
+extension WHATWG.HTML.Maxlength.Attribute {
+
+    public var serialized: String? { String(self.value) }
+}

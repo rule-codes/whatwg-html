@@ -24,3 +24,8 @@ extension WHATWG.HTML.Tabindex.Attribute: CustomStringConvertible {
 
     public var description: String { return String(self.value) }
 }
+
+extension WHATWG.HTML.Tabindex.Attribute {
+
+    public var serialized: String? { String(self.value) }
+}

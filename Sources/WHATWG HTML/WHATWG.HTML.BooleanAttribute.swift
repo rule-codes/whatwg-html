@@ -22,6 +22,11 @@ extension WHATWG.HTML.BooleanAttribute {
 }
 
 extension WHATWG.HTML.BooleanAttribute {
+
+    public var serialized: String? { rawValue ? "" : nil }
+}
+
+extension WHATWG.HTML.BooleanAttribute {
     @inlinable public static var allCases: [Self] { [true, false] }
 }
 
