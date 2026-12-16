@@ -1,3 +1,4 @@
+public import Stream
 public import WHATWG_HTML
 
 extension WHATWG.HTML.Event.Stream {
@@ -15,6 +16,8 @@ extension WHATWG.HTML.Event.Stream {
 
         var afterCarriageReturn: Bool
 
+        var open: Bool
+
         var data: [UInt8]
 
         var hasData: Bool
@@ -31,6 +34,7 @@ extension WHATWG.HTML.Event.Stream {
             self.prefix = 0
             self.line = []
             self.afterCarriageReturn = false
+            self.open = false
             self.data = []
             self.hasData = false
             self.type = []
@@ -47,56 +51,107 @@ extension WHATWG.HTML.Event.Stream.Parser {
     public mutating func parse(
         _ bytes: some Swift.Sequence<UInt8>
     ) -> [WHATWG.HTML.Event.Stream.Event] {
+        Array(bytes).span.bytes { (input: borrowing Span<Byte>) in parse(input) }
+    }
+
+    mutating func parse(_ input: borrowing Span<Byte>) -> [WHATWG.HTML.Event.Stream.Event] {
         var events: [WHATWG.HTML.Event.Stream.Event] = []
-        for byte in bytes {
+        var start = 0
+        while start < input.count {
+            switch decode(input.extracting(start...)) {
+            case .message(let event, let consumed):
+                events.append(event)
+                start += consumed
+
+            case .more(let consumed), .skipped(let consumed):
+                start += consumed
+            }
+        }
+        return events
+    }
+}
+
+extension WHATWG.HTML.Event.Stream.Parser: Stream::Stream.Decoder {
+
+    public typealias Message = WHATWG.HTML.Event.Stream.Event
+
+    public typealias Failure = Never
+
+    public mutating func decode(
+        _ input: Span<Byte>
+    ) -> sending Stream::Stream.Decoded<WHATWG.HTML.Event.Stream.Event> {
+        var index = 0
+        while index < input.count {
+            let byte = input[index].bitPattern
+            index += 1
             if prefix < Self.mark.count {
                 if byte == Self.mark[prefix] {
                     prefix += 1
                     continue
                 }
-                let held = Self.mark[..<prefix]
+                line.append(contentsOf: Self.mark[..<prefix])
                 prefix = Self.mark.count
-                for byte in held {
-                    read(byte, into: &events)
+            }
+            if afterCarriageReturn {
+                afterCarriageReturn = false
+                if byte == 0x0A {
+                    if open { continue }
+                    return .skipped(consumed: index)
                 }
             }
-            read(byte, into: &events)
+            switch byte {
+            case 0x0A:
+                if let answer = close(consumed: index) { return answer }
+
+            case 0x0D:
+                if index < input.count, input[index].bitPattern == 0x0A {
+                    index += 1
+                } else {
+                    afterCarriageReturn = true
+                }
+                if let answer = close(consumed: index) { return answer }
+
+            default:
+                line.append(byte)
+            }
         }
-        return events
+        return .more(consumed: index)
     }
 
-    mutating func read(_ byte: UInt8, into events: inout [WHATWG.HTML.Event.Stream.Event]) {
-        if afterCarriageReturn {
-            afterCarriageReturn = false
-            if byte == 0x0A { return }
-        }
-        switch byte {
-        case 0x0A:
-            end(into: &events)
-
-        case 0x0D:
-            afterCarriageReturn = true
-            end(into: &events)
-
-        default:
-            line.append(byte)
-        }
+    public mutating func end(_ rest: Span<Byte>) -> sending WHATWG.HTML.Event.Stream.Event? {
+        line.removeAll(keepingCapacity: true)
+        afterCarriageReturn = false
+        open = false
+        data.removeAll(keepingCapacity: true)
+        hasData = false
+        type.removeAll(keepingCapacity: true)
+        retry = nil
+        return nil
     }
+}
 
-    mutating func end(into events: inout [WHATWG.HTML.Event.Stream.Event]) {
+extension WHATWG.HTML.Event.Stream.Parser {
+
+    mutating func close(
+        consumed: Int
+    ) -> Stream::Stream.Decoded<WHATWG.HTML.Event.Stream.Event>? {
         defer { line.removeAll(keepingCapacity: true) }
         if line.isEmpty {
-            if let event = dispatch() { events.append(event) }
-            return
+            open = false
+            guard let event = dispatch() else { return .skipped(consumed: consumed) }
+            return .message(event, consumed: consumed)
         }
         guard let colon = line.firstIndex(of: 0x3A) else {
             process(field: line[...], value: [])
-            return
+            open = true
+            return nil
         }
-        if colon == line.startIndex { return }
+        if colon == line.startIndex { return open ? nil : .skipped(consumed: consumed) }
         var value = line[(colon + 1)...]
         if value.first == 0x20 { value = value.dropFirst() }
         process(field: line[..<colon], value: value)
+        open = true
+        return nil
     }
 
     mutating func process(field: ArraySlice<UInt8>, value: ArraySlice<UInt8>) {

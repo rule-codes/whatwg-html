@@ -56,6 +56,7 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Radix"]),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/stream", branch: "main"),
     ],
     targets: [
         .target(
@@ -89,6 +90,7 @@ let package = Package(
             dependencies: [
                 .target(name: "WHATWG HTML"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "Stream", package: "stream"),
             ]
         ),
         .target(
@@ -119,6 +121,7 @@ let package = Package(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
                 ),
+                .product(name: "Stream Test Support", package: "stream"),
             ]
         ),
     ],
