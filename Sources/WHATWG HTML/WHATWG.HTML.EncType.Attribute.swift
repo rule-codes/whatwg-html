@@ -1,4 +1,5 @@
 public import IETF_RFC_2045
+import IETF_RFC_6838
 
 extension WHATWG.HTML.EncType {
 
@@ -32,22 +33,14 @@ extension WHATWG.HTML.EncType.Attribute {
 
 extension IETF.RFC.`2045`.ContentType {
 
-    public static let applicationXWWWFormURLEncoded = IETF.RFC.`2045`.ContentType(
-        __unchecked: (),
-        type: "application",
-        subtype: "x-www-form-urlencoded"
-    )
-
     public static func multipartFormData(boundary: String? = nil) -> IETF.RFC.`2045`.ContentType {
-        guard let boundary else {
-
-            return IETF.RFC.`2045`.ContentType(__unchecked: (), type: "multipart", subtype: "form-data")
-        }
-        return IETF.RFC.`2045`.ContentType(
+        IETF.RFC.`2045`.ContentType(
             __unchecked: (),
-            type: "multipart",
-            subtype: "form-data",
-            parameters: [.init(__unchecked: (), rawValue: "boundary"): boundary]
+            mediaType: IETF.RFC.`6838`.MediaType(
+                type: .init(__unchecked: (), rawValue: "multipart"),
+                subtype: .init(__unchecked: (), rawValue: "form-data")
+            ),
+            parameters: boundary.map { [.init(__unchecked: (), rawValue: "boundary"): $0] } ?? [:]
         )
     }
 }

@@ -32,12 +32,3 @@ extension WHATWG.HTML.Script.`Type`.Attribute {
 
     public static let textPlain = Self(contentType: .textPlain)
 }
-
-extension IETF.RFC.`2045`.ContentType {
-
-    public static let applicationJSON = IETF.RFC.`2045`.ContentType(
-        __unchecked: (),
-        type: "application",
-        subtype: "json"
-    )
-}
