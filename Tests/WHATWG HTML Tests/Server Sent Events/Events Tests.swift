@@ -17,7 +17,7 @@ import WHATWG_HTML_Server_Sent_Events
         }
     }
 
-    @Test func `An event split over chunks is read as one event`() async {
+    @Test(.timeLimit(.minutes(1))) func `An event split over chunks is read as one event`() async {
         var data: [String?] = []
         for await event in Events(chunks(["data: fir", "st\n", "\ndata: second\n\n"])) {
             data.append(event.data)
@@ -25,14 +25,14 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(data == ["first", "second"])
     }
 
-    @Test func `Several events in one chunk are read one by one`() async {
+    @Test(.timeLimit(.minutes(1))) func `Several events in one chunk are read one by one`() async {
         var iterator = Events(chunks(["data: a\n\ndata: b\n\n"])).makeAsyncIterator()
         #expect(await iterator.next()?.data == "a")
         #expect(await iterator.next()?.data == "b")
         #expect(await iterator.next() == nil)
     }
 
-    @Test func `An event is read before a later chunk is asked for`() async {
+    @Test(.timeLimit(.minutes(1))) func `An event is read before a later chunk is asked for`() async {
         let (stream, continuation) = AsyncStream<[UInt8]>.makeStream()
         var iterator = Events(stream).makeAsyncIterator()
         continuation.yield(Array("data: early\n\n".utf8))
@@ -43,13 +43,13 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(await iterator.next() == nil)
     }
 
-    @Test func `An event with no blank line after it is not read`() async {
+    @Test(.timeLimit(.minutes(1))) func `An event with no blank line after it is not read`() async {
         var iterator = Events(chunks(["data: whole\n\ndata: cut"])).makeAsyncIterator()
         #expect(await iterator.next()?.data == "whole")
         #expect(await iterator.next() == nil)
     }
 
-    @Test func `An error of the chunks ends the events with that error`() async throws {
+    @Test(.timeLimit(.minutes(1))) func `An error of the chunks ends the events with that error`() async throws {
         let failing = AsyncThrowingStream<[UInt8], any Swift.Error> { continuation in
             continuation.yield(Array("data: one\n\n".utf8))
             continuation.finish(throwing: Broken())
@@ -59,7 +59,7 @@ import WHATWG_HTML_Server_Sent_Events
         await #expect(throws: Broken.self) { _ = try await iterator.next() }
     }
 
-    @Test func `An error of the chunks is mapped to the failure of the events`() async throws {
+    @Test(.timeLimit(.minutes(1))) func `An error of the chunks is mapped to the failure of the events`() async throws {
         let failing = AsyncThrowingStream<[UInt8], any Swift.Error> { continuation in
             continuation.finish(throwing: Broken())
         }
