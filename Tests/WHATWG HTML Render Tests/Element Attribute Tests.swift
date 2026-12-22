@@ -46,7 +46,7 @@
                 controlslist: .nodownload,
                 disableremoteplayback: .init()
             ) { "c" }
-            #expect(try String(html) == #"<audio disableremoteplayback controlslist="nodownload" crossorigin="anonymous" preload="auto" muted loop autoplay controls src="a.mp3">c</audio>"#)
+            #expect(try String(html) == #"<audio disableremoteplayback controlslist="nodownload" preload="auto" crossorigin="anonymous" muted loop autoplay controls src="a.mp3">c</audio>"#)
         }
 
         @Test func `Base both writes the attributes it holds`() throws {

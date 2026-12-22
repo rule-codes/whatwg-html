@@ -1,64 +1,37 @@
 #if Render
     import WHATWG_HTML_Render
+    import WHATWG_HTML_Render_Test_Support
     import Ownership
     import Renderer
     import Renderer_Document
     import Testing
+    import WHATWG_HTML
 
-    @Suite
-    struct `HTML.__DocumentProtocol._render Tests` {
-
-        @Test
-        func `_render emits head children before body children`() {
+    @Suite struct `HTML.Document.Protocol Tests` {
+        @Test func `rendering into a context writes the head before the body`() {
             let document = WHATWG.HTML.Document {
-                tag("div") {
-                    WHATWG.HTML.Text("BODY_MARKER")
-                }
+                tag("div") { "BODY" }
             } head: {
-                tag("title") {
-                    WHATWG.HTML.Text("HEAD_MARKER")
-                }
+                tag("title") { "HEAD" }
             }
-
             let state = Ownership.Mutable(WHATWG.HTML.Context(.default))
-            var renderCtx = Renderer.Document.Context.html(state: state)
-            renderCtx.render(document)
-
-            let output = String(decoding: state.value.bytes, as: UTF8.self)
-
-            #expect(output.contains("HEAD_MARKER"), "head children must render through _render")
-            #expect(output.contains("BODY_MARKER"), "body children must render through _render")
-
-            if let headIdx = output.firstRange(of: "HEAD_MARKER")?.lowerBound,
-                let bodyIdx = output.firstRange(of: "BODY_MARKER")?.lowerBound
-            {
-                #expect(headIdx < bodyIdx, "head must render before body in document order")
-            }
+            var context = Renderer.Document.Context.html(state: state)
+            context.render(document)
+            let html = String(decoding: state.value.bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(html == "<title>HEAD</title><div>BODY</div>")
         }
-    }
 
-    extension `HTML.__DocumentProtocol._render Tests` {
-
-        @Test
-        func `styles registered while rendering the head are written to the stylesheet`() throws {
+        @Test func `styles of the head and of the body reach one stylesheet`() throws {
             let document = WHATWG.HTML.Document {
-                tag("div") {
-                    WHATWG.HTML.Text("BODY_MARKER")
-                }
-                .inline(style: "color", "red")
+                tag("div") { "BODY" }.inline(style: "color", "red")
             } head: {
-                tag("title") {
-                    WHATWG.HTML.Text("HEAD_MARKER")
-                }
-                .inline(style: "color", "blue")
+                tag("title") { "HEAD" }.inline(style: "color", "blue")
             }
-
-            let rendered = try String(document)
-
-            #expect(rendered.contains("color:red"), "\(rendered)")
-            #expect(rendered.contains("color:blue"), "\(rendered)")
-            #expect(rendered.contains("color-0"), "\(rendered)")
-            #expect(rendered.contains("color-1"), "\(rendered)")
+            let html = try String(document)
+            #expect(
+                html
+                    == #"<!doctype html><html><head><title class="color-1">HEAD</title><style>.color-0{color:red}.color-1{color:blue}</style></head><body><div class="color-0">BODY</div></body></html>"#
+            )
         }
     }
 #endif

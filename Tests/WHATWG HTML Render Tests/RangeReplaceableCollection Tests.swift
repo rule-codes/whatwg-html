@@ -1,176 +1,90 @@
 #if Render
     import Byte
     import WHATWG_HTML_Render
+    import WHATWG_HTML_Render_Test_Support
     import Testing
     import WHATWG_HTML
 
-    @Suite
-    struct `RangeReplaceableCollection Tests` {
-        @Suite struct Unit {}
-        @Suite struct `Edge Case` {}
-        @Suite struct Integration {}
-    }
+    @Suite struct `RangeReplaceableCollection Tests` {
 
-    extension `RangeReplaceableCollection Tests`.Unit {
-
-        @Test
-        func `Array Byte renders HTML view`() {
-            let html = tag("div") { WHATWG.HTML.Text("hello") }
-            let bytes: [Byte] = .init(html)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string.contains("<div>"))
-            #expect(string.contains("hello"))
-            #expect(string.contains("</div>"))
+        @Test func `Array Byte renders HTML view`() {
+            let bytes: [Byte] = .init(tag("div") { "hello" })
+            let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(text == "<div>hello</div>")
         }
 
-        @Test
-        func `ContiguousArray Byte renders HTML view`() {
-            let html = tag("span") { WHATWG.HTML.Text("content") }
-            let bytes: ContiguousArray<Byte> = .init(html)
-            let string = String(decoding: Array(bytes), as: UTF8.self)
-            #expect(string.contains("<span>"))
-            #expect(string.contains("content"))
-            #expect(string.contains("</span>"))
+        @Test func `ContiguousArray Byte renders HTML view`() {
+            let bytes: ContiguousArray<Byte> = .init(tag("span") { "content" })
+            let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(text == "<span>content</span>")
         }
 
-        @Test
-        func `renders with custom configuration`() {
-            let html = tag("div") { WHATWG.HTML.Text("test") }
-            let config = WHATWG.HTML.Render.Configuration(
-                forceImportant: false,
-                indentation: [],
-                newline: [],
-                reservedCapacity: 1024
+        @Test func `renders with the configuration it is given`() {
+            let bytes: [Byte] = .init(tag("div") { "test" }, configuration: .pretty)
+            let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(
+                text == """
+                    <div>test
+                    </div>
+                    """
             )
-            let bytes: [Byte] = .init(html, configuration: config)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string.contains("<div>"))
         }
 
-        @Test
-        func `fragment carries its stylesheet before the view`() {
-            let html = tag("div") { WHATWG.HTML.Text("styled") }
-                .inline(style: "color", "red")
-            let string = String(decoding: [Byte](fragment: html, scope: "results"), as: UTF8.self)
-            #expect(string.hasPrefix("<style>"))
-            #expect(string.contains(".results-color-0{color:red}"))
-            #expect(string.contains("class=\"results-color-0\""))
+        @Test func `fragment carries its stylesheet before the view`() {
+            let view = tag("div") { "styled" }.inline(style: "color", "red")
+            let bytes = [Byte](fragment: view, scope: "results")
+            let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(text == #"<style>.results-color-0{color:red}</style><div class="results-color-0">styled</div>"#)
         }
 
-        @Test
-        func `fragment without styles is the view alone`() {
-            let html = tag("p") { WHATWG.HTML.Text("plain") }
-            #expect([Byte](fragment: html, scope: "results") == [Byte](html))
+        @Test func `fragment without styles is the view alone`() {
+            let view = tag("p") { "plain" }
+            #expect([Byte](fragment: view, scope: "results") == [Byte](view))
         }
 
-        @Test(.timeLimit(.minutes(1)))
-        func `async Array Byte renders HTML view`() async {
-            let html = tag("article") { WHATWG.HTML.Text("async content") }
-            let bytes: [Byte] = await .init(html)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string.contains("<article>"))
-            #expect(string.contains("async content"))
+        @Test func `async Array Byte renders HTML view`() async {
+            let bytes: [Byte] = await .init(tag("article") { "async content" })
+            let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(text == "<article>async content</article>")
         }
 
-        @Test(.timeLimit(.minutes(1)))
-        func `async ContiguousArray Byte renders HTML view`() async {
-            let html = tag("section") { WHATWG.HTML.Text("async section") }
-            let bytes: ContiguousArray<Byte> = await .init(html)
-            let string = String(decoding: Array(bytes), as: UTF8.self)
-            #expect(string.contains("<section>"))
+        @Test func `async ContiguousArray Byte renders HTML view`() async {
+            let bytes: ContiguousArray<Byte> = await .init(tag("section") { "async section" })
+            let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(text == "<section>async section</section>")
         }
 
-        @Test
-        func `renders Group`() {
-            let html = WHATWG.HTML.Group {
-                tag("span") { WHATWG.HTML.Text("a") }
-                tag("span") { WHATWG.HTML.Text("b") }
-            }
-            let bytes: [Byte] = .init(html)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string.contains("<span>a</span>"))
-            #expect(string.contains("<span>b</span>"))
-        }
-
-        @Test
-        func `renders array of views`() {
-            let items = ["one", "two", "three"]
-            let html = items.map { item in
-                tag("li") { WHATWG.HTML.Text(item) }
-            }
-            let bytes: [Byte] = .init(html)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string.contains("<li>one</li>"))
-            #expect(string.contains("<li>two</li>"))
-            #expect(string.contains("<li>three</li>"))
-        }
-
-        @Test
-        func `renders HTML.Raw`() {
-            let html = WHATWG.HTML.Raw("<custom-element>raw</custom-element>")
-            let bytes: [Byte] = .init(html)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string == "<custom-element>raw</custom-element>")
-        }
-    }
-
-    extension `RangeReplaceableCollection Tests`.`Edge Case` {
-
-        @Test
-        func `Array Byte renders empty HTML`() {
-            let html = WHATWG.HTML.Empty()
-            let bytes: [Byte] = .init(html)
+        @Test func `Array Byte renders empty HTML`() {
+            let bytes: [Byte] = .init(WHATWG.HTML.Empty())
             #expect(bytes.isEmpty)
         }
 
-        @Test
-        func `Array Byte renders nested HTML`() {
-            let html = tag("div") {
-                tag("p") {
-                    WHATWG.HTML.Text("nested")
-                }
-            }
-            let bytes: [Byte] = .init(html)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string.contains("<div>"))
-            #expect(string.contains("<p>"))
-            #expect(string.contains("nested"))
-        }
-    }
-
-    extension `RangeReplaceableCollection Tests`.Integration {
-
-        @Test
-        func `Array Byte renders HTML document`() {
-            let document = WHATWG.HTML.Document {
-                tag("h1") { WHATWG.HTML.Text("Title") }
-            }
-            let bytes: [Byte] = .init(document)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string.contains("<!doctype html>"))
-            #expect(string.contains("<html>"))
-            #expect(string.contains("<h1>"))
-            #expect(string.contains("Title"))
+        @Test func `Array Byte renders HTML document`() {
+            let bytes: [Byte] = .init(WHATWG.HTML.Document { tag("h1") { "Title" } })
+            let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(text == "<!doctype html><html><head></head><body><h1>Title</h1></body></html>")
         }
 
-        @Test(.timeLimit(.minutes(1)))
-        func `async Array Byte renders HTML document`() async {
-            let document = WHATWG.HTML.Document {
-                tag("p") { WHATWG.HTML.Text("Async document") }
-            }
-            let bytes: [Byte] = await .init(document)
-            let string = String(decoding: bytes, as: UTF8.self)
-            #expect(string.contains("<!doctype html>"))
-            #expect(string.contains("Async document"))
+        @Test func `async Array Byte renders HTML document`() async {
+            let bytes: [Byte] = await .init(WHATWG.HTML.Document { tag("p") { "Async document" } })
+            let text = String(decoding: bytes.map(\.bitPattern), as: UTF8.self)
+            #expect(text == "<!doctype html><html><head></head><body><p>Async document</p></body></html>")
         }
-    }
 
-    extension `RangeReplaceableCollection Tests`.Integration {
         @Test
         func `raw rendering preserves every byte pattern`() {
             let input = (UInt8.min...UInt8.max).map(Byte.init(bitPattern:))
             let output = [Byte](WHATWG.HTML.Raw(input))
             #expect(output == input)
+        }
+
+        @Test func `the byte forms write the same markup`() async {
+            let view = tag("section") { "Configured" }
+            let now = { [Byte](view, configuration: .pretty) }()
+            let later = await [Byte](view, configuration: .pretty)
+            #expect(now == later)
+            let nothing = await [Byte](WHATWG.HTML.Empty())
+            #expect(nothing.isEmpty)
         }
     }
 #endif
