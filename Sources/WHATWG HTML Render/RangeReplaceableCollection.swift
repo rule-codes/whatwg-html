@@ -71,7 +71,7 @@
             var context = Renderer.Document.Context.html(state: state)
             context.render(view)
             var bytes = ContiguousArray<Byte>()
-            if !state.value.styles.isEmpty {
+            if let styles = state.value.registered, !styles.isEmpty {
                 bytes.append(contentsOf: [Byte].html.tag.open("style"))
                 bytes.append(contentsOf: state.value.stylesheet())
                 bytes.append(contentsOf: state.value.configuration.newline)

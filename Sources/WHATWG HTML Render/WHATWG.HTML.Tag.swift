@@ -54,12 +54,23 @@
 
         @inlinable
         public static func open(_ name: String) -> [Byte] {
-            [.ascii.lessThanSign] + name.utf8.map(Byte.init(bitPattern:)) + [.ascii.greaterThanSign]
+            var bytes: [Byte] = []
+            bytes.reserveCapacity(name.utf8.count + 2)
+            bytes.append(.ascii.lessThanSign)
+            bytes.append(contentsOf: name.utf8.lazy.map(Byte.init(bitPattern:)))
+            bytes.append(.ascii.greaterThanSign)
+            return bytes
         }
 
         @inlinable
         public static func close(_ name: String) -> [Byte] {
-            [.ascii.lessThanSign, .ascii.slant] + name.utf8.map(Byte.init(bitPattern:)) + [.ascii.greaterThanSign]
+            var bytes: [Byte] = []
+            bytes.reserveCapacity(name.utf8.count + 3)
+            bytes.append(.ascii.lessThanSign)
+            bytes.append(.ascii.slant)
+            bytes.append(contentsOf: name.utf8.lazy.map(Byte.init(bitPattern:)))
+            bytes.append(.ascii.greaterThanSign)
+            return bytes
         }
     }
 #endif

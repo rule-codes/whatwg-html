@@ -640,14 +640,7 @@
         public func exportparts(
             _ mappings: [WHATWG.HTML.Exportparts.Attribute.PartMapping]
         ) -> WHATWG.HTML._Attributes<Self> {
-            let value = mappings.map { mapping in
-                guard mapping.originalName == mapping.exposedName else {
-                    return "\(mapping.originalName):\(mapping.exposedName)"
-                }
-                return mapping.originalName
-            }.joined(separator: ", ")
-
-            return self.attribute(WHATWG.HTML.Exportparts.Attribute.attribute, value)
+            self.exportparts(WHATWG.HTML.Exportparts.Attribute(mappings))
         }
 
         @discardableResult

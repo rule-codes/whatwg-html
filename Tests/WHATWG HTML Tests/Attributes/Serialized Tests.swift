@@ -77,6 +77,10 @@ extension `Serialized Tests` {
         @Test func `lists, data, value, charset and input type`() {
             #expect(WHATWG.HTML.Accept.Attribute.images.serialized == "image/*")
             #expect(WHATWG.HTML.Exportparts.Attribute("a", "b").serialized == "a, b")
+            #expect(
+                WHATWG.HTML.Exportparts.Attribute([.init(originalName: "a", exposedName: "c"), .init(originalName: "b", exposedName: "b")])
+                    .serialized == "a:c, b"
+            )
             #expect(WHATWG.HTML.Data.Attribute(name: "id", value: "7").serialized == "7")
             #expect(WHATWG.HTML.Value.Attribute<String>("x").serialized == "x")
             #expect(WHATWG.HTML.Value.Attribute<Int>(4).serialized == "4")

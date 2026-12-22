@@ -22,7 +22,7 @@
 
             public var attributes: Attributes
 
-            public var styles: Styles
+            var registered: Styles?
 
             public let configuration: WHATWG.HTML.Render.Configuration
 
@@ -41,13 +41,25 @@
         public init(_ configuration: WHATWG.HTML.Render.Configuration = .current) {
             self.bytes = ContiguousArray<Byte>()
             self.attributes = Self.Attributes()
-            self.styles = Self.Styles()
+            self.registered = nil
             self.configuration = configuration
             self.currentIndentation = []
             self.styleCounter = 0
             self.scope = ""
             self.stateStack = []
             self.bytes.reserveCapacity(configuration.reservedCapacity)
+        }
+    }
+
+    extension WHATWG.HTML.Context {
+
+        public var styles: Styles {
+            get { registered ?? Styles() }
+            _modify {
+                var styles = registered.take() ?? Styles()
+                defer { registered = styles }
+                yield &styles
+            }
         }
     }
 
@@ -526,7 +538,7 @@
         public mutating func register(
             _ style: WHATWG.HTML.Style.Rule
         ) -> String {
-            if let existing = styles[style] {
+            if let existing = registered?[style] {
                 return existing
             }
             let className = "\(scope)\(style.propertyName)-\(styleCounter)"
@@ -542,7 +554,7 @@
 
             var grouped: [WHATWG.HTML.Style.Rule.At?: [(style: WHATWG.HTML.Style.Rule, className: String)]] = [:]
             var groupOrder: [WHATWG.HTML.Style.Rule.At?] = []
-            styles.forEach { style, className in
+            registered?.forEach { style, className in
                 if grouped[style.enclosing] == nil {
                     groupOrder.append(style.enclosing)
                 }
