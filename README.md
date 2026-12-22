@@ -14,6 +14,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "WHATWG HTML Server Sent Events", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Cross Origin Opener Policy", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Tokenizer", package: "whatwg-html")`
+- `.product(name: "WHATWG HTML Render", package: "whatwg-html")`
+- `.product(name: "WHATWG HTML Render SwiftUI WebKit", package: "whatwg-html")`
+- `.product(name: "WHATWG HTML Render Test Support", package: "whatwg-html")`
 
 ## Products
 
@@ -22,6 +25,13 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG HTML Server Sent Events` (library)
 - `WHATWG HTML Cross Origin Opener Policy` (library)
 - `WHATWG HTML Tokenizer` (library)
+- `WHATWG HTML Render` (library)
+- `WHATWG HTML Render SwiftUI WebKit` (library)
+- `WHATWG HTML Render Test Support` (library)
+
+## Traits
+
+- `Render`
 
 ## Platforms
 

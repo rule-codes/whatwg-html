@@ -7,3 +7,4 @@ builder:
     - WHATWG HTML Server Sent Events
     - WHATWG HTML Cross Origin Opener Policy
     - WHATWG HTML Tokenizer
+    - WHATWG HTML Render
