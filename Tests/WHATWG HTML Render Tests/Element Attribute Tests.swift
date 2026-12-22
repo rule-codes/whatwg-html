@@ -260,7 +260,7 @@
 
         @Test func `Input hidden writes the attributes it holds`() throws {
             let html = WHATWG.HTML.Input.Element(name: "n", disabled: .init(), form: "f", type: .hidden(.init(value: "v")))
-            #expect(try String(html) == #"<input value="v" form="f" type="hidden" disabled name="n">"#)
+            #expect(try String(html) == #"<input value="v" form="f" disabled type="hidden" name="n">"#)
         }
 
         @Test func `Input image writes the attributes it holds`() throws {

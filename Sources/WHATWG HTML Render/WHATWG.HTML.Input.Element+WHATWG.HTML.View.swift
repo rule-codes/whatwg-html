@@ -9,8 +9,8 @@
             let input = WHATWG.HTML.Tag.Element(for: Self.self) { WHATWG.HTML.Empty() }
                 .name(name)
                 .disabled(self.disabled)
-                .form(self.form)
                 .attribute("type", self.type.label)
+                .form(self.form)
 
             switch type {
             case .button(let button):
