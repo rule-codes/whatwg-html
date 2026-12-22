@@ -64,10 +64,6 @@ let package = Package(
             name: "WHATWG HTML",
             dependencies: [
                 .product(name: "WHATWG", package: "whatwg"),
-                .product(
-                    name: "Standard Library Extensions",
-                    package: "standard-library-extensions"
-                ),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Cardinal", package: "cardinal"),
