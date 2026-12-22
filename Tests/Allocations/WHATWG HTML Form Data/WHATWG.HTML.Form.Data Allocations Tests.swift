@@ -16,9 +16,18 @@
 
         @Test
         func `appending a named value to an empty entry list grows its array once`() {
-            Self.record("WHATWG.HTML.Form.Data.Entry.List.append(name:value:)", expected: 1) {
+            Self.record("WHATWG.HTML.Form.Data.Entry.List.append(name: String, value: String)", expected: 1) {
                 var list = WHATWG.HTML.Form.Data.Entry.List()
                 list.append(name: "a", value: "a")
+                Benchmark.consume(list)
+            }
+        }
+
+        @Test
+        func `appending a named form value to an empty entry list grows its array once`() {
+            Self.record("WHATWG.HTML.Form.Data.Entry.List.append(name: String, value: WHATWG.HTML.Form.Data.Value)", expected: 1) {
+                var list = WHATWG.HTML.Form.Data.Entry.List()
+                list.append(name: "a", value: .string("a"))
                 Benchmark.consume(list)
             }
         }

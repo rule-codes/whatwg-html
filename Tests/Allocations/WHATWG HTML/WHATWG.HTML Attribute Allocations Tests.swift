@@ -6,7 +6,7 @@
     extension Allocations {
         @Test
         func `an accept attribute keeps its file types in one array`() {
-            Self.record("WHATWG.HTML.Accept.Attribute.init(_:)", expected: 1) {
+            Self.record("WHATWG.HTML.Accept.Attribute.init(_: FileType)", expected: 1) {
                 Benchmark.consume(WHATWG.HTML.Accept.Attribute(WHATWG.HTML.Accept.Attribute.FileType.image))
             }
         }
@@ -62,14 +62,28 @@
 
         @Test
         func `an exportparts attribute keeps its mappings in one array`() {
-            Self.record("WHATWG.HTML.Exportparts.Attribute.init(_:)", expected: 1) {
+            Self.record("WHATWG.HTML.Exportparts.Attribute.init(_: [String])", expected: 1) {
                 Benchmark.consume(WHATWG.HTML.Exportparts.Attribute(["a", "b"]))
             }
         }
 
         @Test
+        func `an exportparts attribute from listed names keeps its mappings in one array`() {
+            Self.record("WHATWG.HTML.Exportparts.Attribute.init(_: String)", expected: 1) {
+                Benchmark.consume(WHATWG.HTML.Exportparts.Attribute("a", "b"))
+            }
+        }
+
+        @Test
+        func `a present boolean attribute serializes into one byte array`() {
+            Self.record("[UInt8].init(_: T) where T: WHATWG.HTML.BooleanAttribute", expected: 1) {
+                Benchmark.consume([UInt8](WHATWG.HTML.Disabled.Attribute(rawValue: true)))
+            }
+        }
+
+        @Test
         func `an attribute serializes into one byte array`() {
-            Self.record("[UInt8].init(_:)", expected: 1) {
+            Self.record("[UInt8].init(_: T) where T: WHATWG.HTML.StringAttribute", expected: 1) {
                 Benchmark.consume([UInt8](WHATWG.HTML.Abbr.Attribute(value: "a")))
             }
         }
