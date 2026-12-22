@@ -57,19 +57,6 @@
             self.attribute(serialized: value)
         }
 
-        @discardableResult
-        package func accept(
-            _ fileTypes: WHATWG.HTML.Accept.Attribute.FileType?...
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.accept(WHATWG.HTML.Accept.Attribute(fileTypes.compactMap { $0 }))
-        }
-
-        @discardableResult
-        package func accept(
-            _ fileTypes: [WHATWG.HTML.Accept.Attribute.FileType?]
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.accept(WHATWG.HTML.Accept.Attribute(fileTypes.compactMap { $0 }))
-        }
     }
 
     extension WHATWG.HTML.View {
@@ -224,10 +211,6 @@
     }
 
     extension WHATWG.HTML.View {
-
-        package var checked: WHATWG.HTML._Attributes<Self> {
-            self.attribute(WHATWG.HTML.Checked.Attribute.attribute)
-        }
 
         @WHATWG.HTML.Builder
         package func checked(_ value: WHATWG.HTML.Checked.Attribute?) -> WHATWG.HTML._Attributes<Self> {
@@ -396,10 +379,6 @@
     }
 
     extension WHATWG.HTML.View {
-
-        package var disabled: WHATWG.HTML._Attributes<Self> {
-            self.attribute(WHATWG.HTML.Disabled.Attribute.attribute)
-        }
 
         @WHATWG.HTML.Builder
         package func disabled(_ value: WHATWG.HTML.Disabled.Attribute?) -> WHATWG.HTML._Attributes<Self> {
@@ -685,7 +664,7 @@
         public func hidden(
             _ hidden: WHATWG.HTML.Hidden.Attribute
         ) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(WHATWG.HTML.Hidden.Attribute.attribute)
+            self.attribute(WHATWG.HTML.Hidden.Attribute.attribute, hidden == .hidden ? "" : hidden.rawValue)
         }
 
         @discardableResult
@@ -1418,10 +1397,6 @@
 
     extension WHATWG.HTML.View {
 
-        package var multiple: WHATWG.HTML._Attributes<Self> {
-            self.attribute(WHATWG.HTML.Multiple.Attribute.attribute)
-        }
-
         @WHATWG.HTML.Builder
         package func multiple(_ value: WHATWG.HTML.Multiple.Attribute?) -> WHATWG.HTML._Attributes<Self> {
             self.attribute(boolean: value)
@@ -1489,10 +1464,6 @@
     }
 
     extension WHATWG.HTML.View {
-
-        package var novalidate: WHATWG.HTML._Attributes<Self> {
-            self.attribute(WHATWG.HTML.Novalidate.Attribute.attribute)
-        }
 
         @WHATWG.HTML.Builder
         package func novalidate(
@@ -1635,10 +1606,6 @@
 
     extension WHATWG.HTML.View {
 
-        package var readonly: WHATWG.HTML._Attributes<Self> {
-            self.attribute(WHATWG.HTML.Readonly.Attribute.attribute)
-        }
-
         @WHATWG.HTML.Builder
         package func readonly(
             _ value: WHATWG.HTML.Readonly.Attribute?
@@ -1668,10 +1635,6 @@
     }
 
     extension WHATWG.HTML.View {
-
-        package var required: WHATWG.HTML._Attributes<Self> {
-            self.attribute(WHATWG.HTML.Required.Attribute.attribute)
-        }
 
         @WHATWG.HTML.Builder
         package func required(
@@ -1876,26 +1839,6 @@
     extension WHATWG.HTML.View {
 
         @discardableResult
-        package func target(
-            _ value: WHATWG.HTML.FormTarget.Attribute?
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(serialized: value)
-        }
-    }
-
-    extension WHATWG.HTML.View {
-
-        @discardableResult
-        package func target(
-            form value: WHATWG.HTML.Target.Attribute?
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(serialized: value)
-        }
-    }
-
-    extension WHATWG.HTML.View {
-
-        @discardableResult
         public func target(
             anchor value: WHATWG.HTML.Target.Attribute?
         ) -> WHATWG.HTML._Attributes<Self> {
@@ -1905,25 +1848,6 @@
         @discardableResult
         public func openInNewTab() -> some WHATWG.HTML.View {
             self.target(anchor: .blank).rel(.noopener)
-        }
-
-        @available(
-            *,
-            deprecated,
-            message: "Use openInNewTab() for a new tab without the opener, or target(anchor: .blank) for one with it."
-        )
-        @discardableResult
-        @WHATWG.HTML.Builder
-        public func openInNewTab(
-            withOpener: Bool
-        ) -> some WHATWG.HTML.View {
-            let result = self.target(anchor: .blank)
-
-            if withOpener {
-                result
-            } else {
-                result.rel(.noopener)
-            }
         }
 
         @discardableResult
@@ -1988,12 +1912,6 @@
     }
 
     extension WHATWG.HTML.View {
-        package func attribute(
-            _ value: String,
-            _ condition: @autoclosure () -> Bool?
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(value, condition() == true ? "" : String?.none)
-        }
 
         package func attribute<Attribute: WHATWG.HTML.BooleanAttribute>(
             boolean value: Attribute?
