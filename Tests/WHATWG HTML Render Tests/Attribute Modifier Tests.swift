@@ -46,7 +46,7 @@
             #expect(try String(WHATWG.HTML.ContentDivision.Element { "x" }.itemtype("u", "v")) == #"<div itemtype="u v">x</div>"#)
             #expect(try String(WHATWG.HTML.ContentDivision.Element { "x" }.itemtype(.init(value: "u"))) == #"<div itemtype="u">x</div>"#)
             #expect(try String(WHATWG.HTML.ContentDivision.Element { "x" }.itemtype(schemaOrg: "Person")) == #"<div itemtype="https://schema.org/Person">x</div>"#)
-            #expect(try String(WHATWG.HTML.ContentDivision.Element { "x" }.lang(try! IETF.RFC.`5646`.Tag("nl-NL"))) == #"<div lang="nl-NL">x</div>"#)
+            #expect(try String(WHATWG.HTML.ContentDivision.Element { "x" }.lang(IETF.RFC.`5646`.Tag("nl-NL"))) == #"<div lang="nl-NL">x</div>"#)
             #expect(try String(WHATWG.HTML.ContentDivision.Element { "x" }.lang(.init(value: "nl"))) == #"<div lang="nl">x</div>"#)
             #expect(try String(WHATWG.HTML.ContentDivision.Element { "x" }.part("a")) == #"<div part="a">x</div>"#)
             #expect(try String(WHATWG.HTML.ContentDivision.Element { "x" }.part(["a", "b"])) == #"<div part="a b">x</div>"#)
