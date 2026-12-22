@@ -62,7 +62,6 @@
             style: Renderer.Document.Style
         ) {
             let tag = tagName(forBlock: role)
-            let isVoid = isVoidTag(tag)
             let isPreElement = tag == "pre"
             let isPrettyPrinting = !context.configuration.newline.isEmpty
 
@@ -74,11 +73,6 @@
             }
 
             context.writeOpeningTag(tag)
-
-            if isVoid {
-                context.attributes.removeAll()
-                return
-            }
 
             let savedAttributes = context.attributes
             let savedIndentation = context.currentIndentation
@@ -380,17 +374,6 @@
             case .strong: "strong"
             case .code: "code"
             case nil: "span"
-            }
-        }
-
-        static func isVoidTag(_ tag: String) -> Bool {
-            switch tag {
-            case "area", "base", "br", "col", "embed", "hr", "img",
-                "input", "link", "meta", "param", "source", "track", "wbr":
-                true
-
-            default:
-                false
             }
         }
     }

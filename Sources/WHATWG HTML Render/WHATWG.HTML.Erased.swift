@@ -9,10 +9,6 @@
         public struct Erased: WHATWG.HTML.View, @unchecked Sendable {
             let renderInto: (inout Renderer.Document.Context) -> Void
 
-            private init(renderInto: @escaping (inout Renderer.Document.Context) -> Void) {
-                self.renderInto = renderInto
-            }
-
             public init<T: WHATWG.HTML.View>(_ base: T) {
                 if let erased = base as? WHATWG.HTML.Erased {
                     self = erased

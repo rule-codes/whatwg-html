@@ -63,3 +63,25 @@ extension `Attribute Tests` {
         }
     }
 }
+
+extension `Attribute Tests`.`Attribute Protocol Tests` {
+    @Test func `numbers and text held in variables are taken as they are`() {
+        let number = 2.5
+        let text = "t"
+        #expect(WHATWG.HTML.High.Attribute(number).value == 2.5)
+        #expect(WHATWG.HTML.Low.Attribute(number).value == 2.5)
+        #expect(WHATWG.HTML.Optimum.Attribute(number).value == 2.5)
+        #expect(WHATWG.HTML.For.Attribute(text).rawValue == "t")
+        #expect(WHATWG.HTML.Wrap.Attribute(text).rawValue == "t")
+        #expect(WHATWG.HTML.Xmlns.Attribute(text).rawValue == "t")
+        #expect(WHATWG.HTML.Elementtiming.Attribute.Category(text).value == "t")
+    }
+
+    @Test func `a form's attributes are set one at a time`() {
+        var form = WHATWG.HTML.Form.Attribute()
+        form.enctype("text/plain")
+        form.novalidate(.init())
+        form.target(.blank)
+        #expect(form == .init(enctype: "text/plain", novalidate: .init(), target: .blank))
+    }
+}

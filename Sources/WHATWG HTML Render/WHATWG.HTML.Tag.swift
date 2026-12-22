@@ -14,10 +14,6 @@
         public struct Tag {
 
             public let rawValue: String
-
-            internal init(_ rawValue: String) {
-                self.rawValue = rawValue
-            }
         }
     }
 

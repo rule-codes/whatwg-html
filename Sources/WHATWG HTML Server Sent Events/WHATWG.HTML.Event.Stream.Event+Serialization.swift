@@ -10,13 +10,13 @@ extension WHATWG.HTML.Event.Stream.Event {
             }
         }
         if let type {
-            Self.write(field: Array("event".utf8), value: Array(type.description.utf8)[...], to: &result)
+            Self.write(field: Array("event".utf8), value: ArraySlice(type.description.utf8), to: &result)
         }
         if let id {
-            Self.write(field: Array("id".utf8), value: Array(id.description.utf8)[...], to: &result)
+            Self.write(field: Array("id".utf8), value: ArraySlice(id.description.utf8), to: &result)
         }
         if let retry {
-            Self.write(field: Array("retry".utf8), value: Array(String(retry).utf8)[...], to: &result)
+            Self.write(field: Array("retry".utf8), value: ArraySlice(String(retry).utf8), to: &result)
         }
         if let data {
             for line in Self.lines(data) {

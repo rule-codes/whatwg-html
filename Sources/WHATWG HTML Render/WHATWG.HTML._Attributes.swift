@@ -39,13 +39,4 @@
     }
 
     extension WHATWG.HTML._Attributes: Sendable where Content: Sendable {}
-
-    extension WHATWG.HTML._Attributes {
-        package func attribute(
-            _ name: String,
-            _ value: (some CustomStringConvertible)? = ""
-        ) -> WHATWG.HTML._Attributes<Content> {
-            self.attribute(name, value?.description)
-        }
-    }
 #endif

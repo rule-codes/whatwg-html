@@ -1567,26 +1567,6 @@
     extension WHATWG.HTML.View {
 
         @discardableResult
-        func popoverTarget(
-            _ value: WHATWG.HTML.PopoverTarget.Attribute?
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(serialized: value)
-        }
-    }
-
-    extension WHATWG.HTML.View {
-
-        @discardableResult
-        func popoverTargetAction(
-            _ value: WHATWG.HTML.PopoverTargetAction.Attribute?
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(serialized: value)
-        }
-    }
-
-    extension WHATWG.HTML.View {
-
-        @discardableResult
         package func poster(
             _ value: WHATWG.HTML.Poster.Attribute?
         ) -> WHATWG.HTML._Attributes<Self> {

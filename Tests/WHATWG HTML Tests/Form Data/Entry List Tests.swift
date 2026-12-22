@@ -281,3 +281,10 @@ import WHATWG_HTML
         acceptSendable(list)
     }
 }
+
+extension `EntryList Tests` {
+    @Test func `an empty list ends where it starts`() {
+        let list = WHATWG.HTML.Form.Data.Entry.List()
+        #expect(list.startIndex == list.endIndex)
+    }
+}

@@ -9,7 +9,7 @@ extension WHATWG.HTML.Tokenizer.Reference {
 
     public static func characters(named name: some Swift.StringProtocol) -> String? {
         let bytes = Array(name.utf8)
-        return index(of: bytes[...]).map { replacements[$0] }
+        return index(of: ArraySlice(bytes)).map { replacements[$0] }
     }
 
     static func index(of name: ArraySlice<UInt8>) -> Int? {

@@ -58,13 +58,6 @@ extension WHATWG.HTML.Form.Data.Entry.List {
         return Cardinal(UInt(initialCount - entries.count))
     }
 
-    @_disfavoredOverload
-    @available(*, deprecated, message: "the count of removed entries is a Cardinal")
-    @discardableResult
-    public mutating func remove(name: String) -> Int {
-        Int(clamping: remove(name: name) as Cardinal)
-    }
-
     @inlinable public var count: Int { entries.count }
 
     @inlinable public var isEmpty: Bool { entries.isEmpty }

@@ -40,9 +40,8 @@ extension WHATWG.HTML.Script.Text: ExpressibleByStringInterpolation {}
 extension WHATWG.HTML.Script.Text {
 
     static func check(_ text: String) throws(Error) {
-        let failure =
-            text.utf8.withContiguousStorageIfAvailable { bytes in unsafe Self.failure(in: bytes) }
-            ?? Self.failure(in: Array(text.utf8))
+        var text = text
+        let failure = text.withUTF8 { bytes in unsafe Self.failure(in: bytes) }
         if let failure { throw failure }
     }
 

@@ -27,7 +27,7 @@ extension WHATWG.HTML.Event.Stream.Events.Iterator: AsyncIteratorProtocol {
         while true {
             if let event = pending.popFirst() { return event }
             guard let chunk = try await advance() else { return nil }
-            pending = parser.parse(chunk)[...]
+            pending = ArraySlice(parser.parse(chunk))
         }
     }
 }

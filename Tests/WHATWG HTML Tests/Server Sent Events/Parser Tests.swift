@@ -359,3 +359,15 @@ import WHATWG_HTML_Server_Sent_Events
         }
     }
 }
+
+extension `Parser Tests` {
+    @Test func `an event writes each field it holds`() {
+        let event = Event(type: "a", data: "d", id: "1", retry: 5)
+        #expect(String(decoding: event.bytes, as: UTF8.self) == "event: a\nid: 1\nretry: 5\ndata: d\n\n")
+    }
+
+    @Test func `a line without a colon at the end of a chunk is a field with an empty value`() {
+        var parser = WHATWG.HTML.Event.Stream.Parser()
+        #expect(parser.parse(Array("data\n\n".utf8)).map(\.data) == [""])
+    }
+}

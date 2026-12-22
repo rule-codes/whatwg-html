@@ -142,7 +142,7 @@ extension WHATWG.HTML.Event.Stream.Parser {
             return .message(event, consumed: consumed)
         }
         guard let colon = line.firstIndex(of: 0x3A) else {
-            process(field: line[...], value: [])
+            process(field: ArraySlice(line), value: [])
             open = true
             return nil
         }

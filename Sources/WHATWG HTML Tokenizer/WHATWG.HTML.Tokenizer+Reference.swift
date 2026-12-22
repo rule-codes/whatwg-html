@@ -43,8 +43,8 @@ extension WHATWG.HTML.Tokenizer {
 
         case .numericCharacterReference:
             code = 0
-            if character == UInt8(ascii: "x") || character == UInt8(ascii: "X") {
-                buffer.append(character ?? 0)
+            if let character, character == UInt8(ascii: "x") || character == UInt8(ascii: "X") {
+                buffer.append(character)
                 state = .hexadecimalCharacterReferenceStart
             } else {
                 reconsume(in: .decimalCharacterReferenceStart)
@@ -115,7 +115,7 @@ extension WHATWG.HTML.Tokenizer {
         default:
             break
         }
-        let scalar = Unicode.Scalar(value) ?? "\u{FFFD}"
+        guard let scalar = Unicode.Scalar(value) else { preconditionFailure() }
         buffer = Array(String(Character(scalar)).utf8)
         flushReference()
         state = returnState

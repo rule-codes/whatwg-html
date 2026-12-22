@@ -50,7 +50,7 @@ extension WHATWG.HTML.Class.Attribute {
 
     public var names: [WHATWG.HTML.Class.Name] {
         var names: [WHATWG.HTML.Class.Name] = []
-        var bytes = rawValue.utf8[...]
+        var bytes = Substring(rawValue).utf8
         while true {
             bytes = bytes.drop(while: WHATWG.HTML.Class.Name.isWhitespace)
             guard !bytes.isEmpty else { return names }

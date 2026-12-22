@@ -82,3 +82,11 @@ import WHATWG_HTML_Cross_Origin_Opener_Policy
         #expect(throws: Policy.Error.character(at: 0)) { try Policy.Endpoint(validating: "\n") }
     }
 }
+
+extension `Policy Tests` {
+    @Test(arguments: ["same-origin; a=:aZ09+/=:", "same-origin; a=*t:/", "same-origin; a=:AAAA:"])
+    func `parameters of every item type are skipped`(text: String) throws {
+        let policy = try WHATWG.HTML.Opener.Policy(parsing: text.utf8)
+        #expect(policy.description == "same-origin")
+    }
+}
