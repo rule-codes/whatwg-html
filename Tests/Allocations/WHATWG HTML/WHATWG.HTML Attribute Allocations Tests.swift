@@ -75,6 +75,14 @@
         }
 
         @Test
+        func `WHATWG.HTML.Exportparts.Attribute writes its text into one string`() {
+            let value = WHATWG.HTML.Exportparts.Attribute("navigation", "footer")
+            Self.record("WHATWG.HTML.Exportparts.Attribute.description", expected: 1) {
+                Benchmark.consume(value.description)
+            }
+        }
+
+        @Test
         func `a present boolean attribute serializes into one byte array`() {
             Self.record("[UInt8].init(_: T) where T: WHATWG.HTML.BooleanAttribute", expected: 1) {
                 Benchmark.consume([UInt8](WHATWG.HTML.Disabled.Attribute(rawValue: true)))
