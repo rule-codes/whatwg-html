@@ -1,5 +1,5 @@
 extension WHATWG.HTML.Value {
-    @frozen public struct Attribute<Element: Sendable & Hashable>: WHATWG.HTML.Attribute {
+    @frozen public struct Attribute<Element: Sendable & Hashable & CustomStringConvertible>: WHATWG.HTML.Attribute {
         public var value: Element
 
         public init(_ value: Element) { self.value = value }
@@ -57,12 +57,11 @@ where Element: ExpressibleByFloatLiteral {
     public init(floatLiteral value: FloatLiteralType) { self.value = Element(floatLiteral: value) }
 }
 
-extension WHATWG.HTML.Value.Attribute: CustomStringConvertible
-where Element: CustomStringConvertible {
+extension WHATWG.HTML.Value.Attribute: CustomStringConvertible {
     public var description: String { value.description }
 }
 
 extension WHATWG.HTML.Value.Attribute {
 
-    public var serialized: String? { String(describing: value) }
+    public var serialized: String? { value.description }
 }

@@ -80,6 +80,8 @@ extension `Serialized Tests` {
             #expect(WHATWG.HTML.Data.Attribute(name: "id", value: "7").serialized == "7")
             #expect(WHATWG.HTML.Value.Attribute<String>("x").serialized == "x")
             #expect(WHATWG.HTML.Value.Attribute<Int>(4).serialized == "4")
+            #expect(WHATWG.HTML.Value.Attribute<Double>(0.1).serialized == "0.1")
+            #expect(WHATWG.HTML.Value.Attribute<Float>(1e20).serialized == "1e+20")
             #expect(WHATWG.HTML.CharSet.Attribute.utf8.serialized == "utf-8")
             #expect(WHATWG.HTML.CharSet.Attribute.attribute == "charset")
             #expect(InputTypeAttribute.datetimeLocal.serialized == "datetime-local")
