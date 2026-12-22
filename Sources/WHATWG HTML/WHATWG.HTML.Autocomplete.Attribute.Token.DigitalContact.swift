@@ -23,3 +23,5 @@ extension WHATWG.HTML.Autocomplete.Attribute.Token {
         case impp
     }
 }
+
+extension WHATWG.HTML.Autocomplete.Attribute.Token.DigitalContact: Swift.Sendable {}

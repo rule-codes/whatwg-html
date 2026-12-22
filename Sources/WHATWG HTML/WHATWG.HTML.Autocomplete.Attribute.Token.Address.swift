@@ -25,3 +25,5 @@ extension WHATWG.HTML.Autocomplete.Attribute.Token {
         case postalCode = "postal-code"
     }
 }
+
+extension WHATWG.HTML.Autocomplete.Attribute.Token.Address: Swift.Sendable {}

@@ -21,3 +21,7 @@ extension WHATWG.HTML.Autocomplete.Attribute {
         case webauthn
     }
 }
+
+extension WHATWG.HTML.Autocomplete.Attribute.Token: Swift.Sendable {}
+extension WHATWG.HTML.Autocomplete.Attribute.Token: Swift.Equatable {}
+extension WHATWG.HTML.Autocomplete.Attribute.Token: Swift.Hashable {}

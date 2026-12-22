@@ -15,3 +15,5 @@ extension WHATWG.HTML.Max.Attribute {
         case dateTimeLocal
     }
 }
+
+extension WHATWG.HTML.Max.Attribute.DateFormat: Swift.Sendable {}

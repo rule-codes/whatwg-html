@@ -27,3 +27,5 @@ extension WHATWG.HTML.Autocomplete.Attribute.Token {
         case transactionAmount = "transaction-amount"
     }
 }
+
+extension WHATWG.HTML.Autocomplete.Attribute.Token.Payment: Swift.Sendable {}

@@ -7,3 +7,5 @@ extension WHATWG.HTML.Autocomplete.Attribute {
         case billing
     }
 }
+
+extension WHATWG.HTML.Autocomplete.Attribute.GroupingIdentifier: Swift.Sendable {}

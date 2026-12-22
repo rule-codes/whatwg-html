@@ -203,3 +203,6 @@ extension WHATWG.HTML.Event.Stream.Parser {
         )
     }
 }
+
+extension WHATWG.HTML.Event.Stream.Parser: Swift.Equatable {}
+extension WHATWG.HTML.Event.Stream.Parser: Swift.Hashable {}

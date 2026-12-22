@@ -25,3 +25,5 @@ extension WHATWG.HTML.Autocomplete.Attribute.Token {
         case photo
     }
 }
+
+extension WHATWG.HTML.Autocomplete.Attribute.Token.Other: Swift.Sendable {}

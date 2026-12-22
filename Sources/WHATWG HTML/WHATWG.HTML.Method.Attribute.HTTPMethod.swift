@@ -9,3 +9,5 @@ extension WHATWG.HTML.Method.Attribute {
         case dialog
     }
 }
+
+extension WHATWG.HTML.Method.Attribute.HTTPMethod: Swift.Sendable {}

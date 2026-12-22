@@ -13,3 +13,5 @@ extension WHATWG.HTML.Autocomplete.Attribute {
         case page
     }
 }
+
+extension WHATWG.HTML.Autocomplete.Attribute.RecipientType: Swift.Sendable {}

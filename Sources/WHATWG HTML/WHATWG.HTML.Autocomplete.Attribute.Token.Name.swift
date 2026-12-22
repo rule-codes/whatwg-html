@@ -23,3 +23,5 @@ extension WHATWG.HTML.Autocomplete.Attribute.Token {
         case organization
     }
 }
+
+extension WHATWG.HTML.Autocomplete.Attribute.Token.Name: Swift.Sendable {}

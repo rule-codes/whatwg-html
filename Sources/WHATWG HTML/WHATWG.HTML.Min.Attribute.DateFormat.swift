@@ -15,3 +15,5 @@ extension WHATWG.HTML.Min.Attribute {
         case dateTimeLocal
     }
 }
+
+extension WHATWG.HTML.Min.Attribute.DateFormat: Swift.Sendable {}
