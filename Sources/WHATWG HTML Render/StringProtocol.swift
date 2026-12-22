@@ -21,7 +21,7 @@
             _ view: T,
             configuration: WHATWG.HTML.Render.Configuration? = nil
         ) async {
-            let bytes = await [Byte](view, configuration: configuration)
+            let bytes = await ContiguousArray<Byte>(view, configuration: configuration)
             self = Self(decoding: bytes.lazy.map({ $0.bitPattern }), as: UTF8.self)
         }
     }
@@ -44,7 +44,7 @@
             _ document: T,
             configuration: WHATWG.HTML.Render.Configuration? = nil
         ) async {
-            let bytes = await [Byte](document, configuration: configuration)
+            let bytes = await ContiguousArray<Byte>(document, configuration: configuration)
             self = Self(decoding: bytes.lazy.map({ $0.bitPattern }), as: UTF8.self)
         }
     }

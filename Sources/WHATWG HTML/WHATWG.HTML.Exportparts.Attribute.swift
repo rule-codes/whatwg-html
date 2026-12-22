@@ -24,7 +24,18 @@ extension WHATWG.HTML.Exportparts.Attribute {
 extension WHATWG.HTML.Exportparts.Attribute: CustomStringConvertible {
 
     public var description: String {
-        return self.partMappings.map { $0.description }.joined(separator: ", ")
+        var text = ""
+        text.reserveCapacity(
+            self.partMappings.reduce(0) { $0 + $1.originalName.utf8.count + $1.exposedName.utf8.count + 3 }
+        )
+        for (index, mapping) in self.partMappings.enumerated() {
+            if index > 0 { text.append(", ") }
+            text.append(mapping.originalName)
+            guard mapping.originalName != mapping.exposedName else { continue }
+            text.append(":")
+            text.append(mapping.exposedName)
+        }
+        return text
     }
 }
 
