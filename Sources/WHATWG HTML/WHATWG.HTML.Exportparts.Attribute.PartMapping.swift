@@ -12,13 +12,3 @@ extension WHATWG.HTML.Exportparts.Attribute {
         }
     }
 }
-
-extension WHATWG.HTML.Exportparts.Attribute.PartMapping {
-
-    public var description: String {
-        guard originalName == exposedName else {
-            return "\(originalName):\(exposedName)"
-        }
-        return originalName
-    }
-}
