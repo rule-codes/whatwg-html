@@ -17,4 +17,8 @@
             WHATWG.HTML.Raw([Byte].html.tag.doctype)
         }
     }
+
+    extension WHATWG.HTML.Doctype: Swift.Sendable {}
+    extension WHATWG.HTML.Doctype: Swift.Equatable {}
+    extension WHATWG.HTML.Doctype: Swift.Hashable {}
 #endif

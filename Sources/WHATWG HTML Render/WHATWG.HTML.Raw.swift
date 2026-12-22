@@ -32,4 +32,7 @@
             context.write(raw: view.bytes)
         }
     }
+
+    extension WHATWG.HTML.Raw: Swift.Equatable {}
+    extension WHATWG.HTML.Raw: Swift.Hashable {}
 #endif

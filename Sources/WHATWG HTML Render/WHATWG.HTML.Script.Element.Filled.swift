@@ -83,4 +83,8 @@
             callAsFunction()
         }
     }
+
+    extension WHATWG.HTML.Script.Element.Filled: Swift.Sendable {}
+    extension WHATWG.HTML.Script.Element.Filled: Swift.Equatable {}
+    extension WHATWG.HTML.Script.Element.Filled: Swift.Hashable {}
 #endif

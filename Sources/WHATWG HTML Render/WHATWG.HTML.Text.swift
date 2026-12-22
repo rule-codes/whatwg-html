@@ -39,4 +39,7 @@
     }
 
     extension WHATWG.HTML.Text: ExpressibleByStringInterpolation {}
+
+    extension WHATWG.HTML.Text: Swift.Equatable {}
+    extension WHATWG.HTML.Text: Swift.Hashable {}
 #endif

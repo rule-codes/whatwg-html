@@ -69,4 +69,8 @@
             return bytes
         }
     }
+
+    extension WHATWG.HTML.Tag: Swift.Sendable {}
+    extension WHATWG.HTML.Tag: Swift.Equatable {}
+    extension WHATWG.HTML.Tag: Swift.Hashable {}
 #endif

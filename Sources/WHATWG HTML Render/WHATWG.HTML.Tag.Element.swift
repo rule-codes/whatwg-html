@@ -215,4 +215,7 @@
     extension WHATWG.HTML.Tag.Element: WHATWG.HTML.View where Content: WHATWG.HTML.View {}
 
     extension WHATWG.HTML.Tag.Element: Sendable where Content: Sendable {}
+
+    extension WHATWG.HTML.Tag.Element: Swift.Equatable where Content: Swift.Equatable {}
+    extension WHATWG.HTML.Tag.Element: Swift.Hashable where Content: Swift.Hashable {}
 #endif

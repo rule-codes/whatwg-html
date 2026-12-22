@@ -14,4 +14,7 @@
             }
         }
     }
+
+    extension WHATWG.HTML.Render.Configuration.Error: Swift.Equatable {}
+    extension WHATWG.HTML.Render.Configuration.Error: Swift.Hashable {}
 #endif

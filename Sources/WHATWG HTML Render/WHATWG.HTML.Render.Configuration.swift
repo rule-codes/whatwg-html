@@ -66,4 +66,7 @@
 
         @TaskLocal public static var current: Self = .default
     }
+
+    extension WHATWG.HTML.Render.Configuration: Swift.Equatable {}
+    extension WHATWG.HTML.Render.Configuration: Swift.Hashable {}
 #endif
