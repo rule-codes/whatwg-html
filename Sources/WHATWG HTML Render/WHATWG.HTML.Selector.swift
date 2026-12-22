@@ -136,7 +136,12 @@
     extension WHATWG.HTML.Selector {
 
         public static func input(type: String) -> Self {
-            "input[type=\"\(type)\"]"
+            var text = ""
+            text.reserveCapacity(type.utf8.count + 14)
+            text.append("input[type=\"")
+            text.append(type)
+            text.append("\"]")
+            return Self(rawValue: text)
         }
 
         public static func input(_ type: WHATWG.HTML.Input.`Type`.Attribute) -> Self {

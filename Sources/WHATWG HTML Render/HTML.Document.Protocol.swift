@@ -68,13 +68,13 @@
                 context.bytes.append(contentsOf: newline)
             }
             context.bytes.append(contentsOf: headBytes)
-            bodyState.value.registered?.forEach { key, value in
+            bodyState.value.styles.forEach { key, value in
                 context.styles[key] = value
             }
 
             let styleContentIndent = indent + indent + indent
             let stylesheetBytes = bodyState.value.stylesheet(baseIndentation: styleContentIndent)
-            if let styles = bodyState.value.registered, !styles.isEmpty {
+            if !bodyState.value.styles.isEmpty {
                 context.bytes.append(contentsOf: newline)
                 context.bytes.append(contentsOf: indent)
                 context.bytes.append(contentsOf: indent)

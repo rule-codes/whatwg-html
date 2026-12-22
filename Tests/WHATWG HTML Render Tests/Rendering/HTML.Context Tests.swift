@@ -43,6 +43,15 @@
         }
 
         @Test
+        func `A style registered in one context is in no other`() {
+            var context = WHATWG.HTML.Context()
+            _ = context.register(WHATWG.HTML.Style.Rule(declaration: "color:red"))
+
+            #expect(!context.styles.isEmpty)
+            #expect(WHATWG.HTML.Context().styles.isEmpty)
+        }
+
+        @Test
         func `HTML.Context stylesheet with media query`() {
             var context = WHATWG.HTML.Context()
             let atRule = WHATWG.HTML.Style.Rule.At(rawValue: "@media (max-width: 768px)")
