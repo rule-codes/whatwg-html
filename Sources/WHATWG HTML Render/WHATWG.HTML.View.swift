@@ -420,27 +420,6 @@
     extension WHATWG.HTML.View {
 
         @discardableResult
-        package func elementtiming(
-            _ value: WHATWG.HTML.Elementtiming.Attribute?
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(serialized: value)
-        }
-
-        @discardableResult
-        package func elementtiming(
-            category: WHATWG.HTML.Elementtiming.Attribute.Category,
-            name: String,
-            separator: String = "-"
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.elementtiming(
-                WHATWG.HTML.Elementtiming.Attribute(category: category, name: name, separator: separator)
-            )
-        }
-    }
-
-    extension WHATWG.HTML.View {
-
-        @discardableResult
         package func EncType(
             _ value: WHATWG.HTML.EncType.Attribute?
         ) -> WHATWG.HTML._Attributes<Self> {
@@ -738,10 +717,6 @@
             self.attribute(WHATWG.HTML.Inert.Attribute.attribute)
         }
 
-        @WHATWG.HTML.Builder
-        package func inert(_ value: WHATWG.HTML.Inert.Attribute?) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(boolean: value)
-        }
     }
 
     extension WHATWG.HTML.View {
@@ -1959,20 +1934,6 @@
         @discardableResult
         public func openInTop() -> WHATWG.HTML._Attributes<Self> {
             self.target(anchor: .top)
-        }
-    }
-
-    extension WHATWG.HTML.View {
-
-        package var truespeed: WHATWG.HTML._Attributes<Self> {
-            self.attribute(WHATWG.HTML.Truespeed.Attribute.attribute)
-        }
-
-        @WHATWG.HTML.Builder
-        package func truespeed(
-            _ value: WHATWG.HTML.Truespeed.Attribute?
-        ) -> WHATWG.HTML._Attributes<Self> {
-            self.attribute(boolean: value)
         }
     }
 

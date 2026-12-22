@@ -11,9 +11,9 @@
                 .autoplay(self.autoplay)
                 .loop(self.loop)
                 .muted(self.muted)
-
+                .preload(self.preload)
                 .crossorigin(self.crossorigin)
-
+                .controlsList(self.controlslist)
                 .disableRemotePlayback(self.disableremoteplayback)
         }
     }
