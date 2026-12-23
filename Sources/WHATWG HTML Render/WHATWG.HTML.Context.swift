@@ -358,7 +358,7 @@
 
     extension WHATWG.HTML.Context {
 
-        static func tagName(forBlock role: Renderer.Document.Semantic.Block?) -> String {
+        public static func tagName(forBlock role: Renderer.Document.Semantic.Block?) -> String {
             switch role {
             case .heading(let level): "h\(level)"
             case .paragraph: "p"
@@ -373,7 +373,7 @@
             }
         }
 
-        static func tagName(forInline role: Renderer.Document.Semantic.Inline?) -> String {
+        public static func tagName(forInline role: Renderer.Document.Semantic.Inline?) -> String {
             switch role {
             case .emphasis: "em"
             case .strong: "strong"
