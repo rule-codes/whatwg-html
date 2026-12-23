@@ -1,4 +1,4 @@
-public import ISO_8601
+public import ISO_8601_1
 
 extension WHATWG.HTML.Max {
 
@@ -8,8 +8,8 @@ extension WHATWG.HTML.Max {
 
         public init(value: String) { self.rawValue = value }
 
-        public init(dateTime: ISO.`8601`.DateTime) {
-            self.rawValue = ISO.`8601`.DateTime.Formatter.format(dateTime)
+        public init(dateTime: ISO.`8601`.`1`.DateTime) {
+            self.rawValue = ISO.`8601`.`1`.DateTime.Formatter.format(dateTime)
         }
     }
 }

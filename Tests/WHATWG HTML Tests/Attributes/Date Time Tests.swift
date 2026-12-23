@@ -1,4 +1,4 @@
-import ISO_8601
+import ISO_8601_1
 import Testing
 import WHATWG_HTML
 
@@ -26,7 +26,7 @@ extension `DateTime Tests` {
                 day: 29,
                 hour: 9,
                 minute: 30,
-                offset: try ISO.`8601`.Timezone.Offset(seconds: 7_200)
+                offset: try ISO.`8601`.`1`.Timezone.Offset(seconds: 7_200)
             )
             #expect(attribute.rawValue == "2026-11-29T09:30:00+02:00")
         }

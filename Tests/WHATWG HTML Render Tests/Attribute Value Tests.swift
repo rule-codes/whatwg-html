@@ -2,7 +2,7 @@
     import IETF_RFC_2045
     import IETF_RFC_5646
     import IETF_RFC_6531
-    import ISO_8601
+    import ISO_8601_1
     import WHATWG_HTML
     import WHATWG_HTML_Render
     import Testing
@@ -93,13 +93,13 @@
             #expect(WHATWG.HTML.Min.Attribute.week(2026, week: 4).rawValue == "2026-W04")
             #expect(WHATWG.HTML.Min.Attribute.time(5, minute: 6).rawValue == "05:06")
             #expect(WHATWG.HTML.Min.Attribute.dateTimeLocal(2026, month: 1, day: 2, hour: 3, minute: 4).rawValue == "2026-01-02T03:04")
-            #expect(try WHATWG.HTML.Min.Attribute(dateTime: ISO.`8601`.DateTime(year: 2026, month: 1, day: 2)).rawValue == "2026-01-02T00:00:00Z")
+            #expect(try WHATWG.HTML.Min.Attribute(dateTime: ISO.`8601`.`1`.DateTime(year: 2026, month: 1, day: 2)).rawValue == "2026-01-02T00:00:00Z")
             #expect(WHATWG.HTML.Max.Attribute.date(2026, month: 1, day: 2).rawValue == "2026-01-02")
             #expect(WHATWG.HTML.Max.Attribute.month(2026, month: 3).rawValue == "2026-03")
             #expect(WHATWG.HTML.Max.Attribute.week(2026, week: 4).rawValue == "2026-W04")
             #expect(WHATWG.HTML.Max.Attribute.time(5, minute: 6).rawValue == "05:06")
             #expect(WHATWG.HTML.Max.Attribute.dateTimeLocal(2026, month: 1, day: 2, hour: 3, minute: 4).rawValue == "2026-01-02T03:04")
-            #expect(try WHATWG.HTML.Max.Attribute(dateTime: ISO.`8601`.DateTime(year: 2026, month: 1, day: 2)).rawValue == "2026-01-02T00:00:00Z")
+            #expect(try WHATWG.HTML.Max.Attribute(dateTime: ISO.`8601`.`1`.DateTime(year: 2026, month: 1, day: 2)).rawValue == "2026-01-02T00:00:00Z")
             #expect(WHATWG.HTML.DateTime.Attribute.yearMonth(year: 2026, month: 3).rawValue == "2026-03")
             #expect(WHATWG.HTML.DateTime.Attribute.year(26).rawValue == "0026")
             #expect(WHATWG.HTML.DateTime.Attribute.time(hour: 5, minute: 6).rawValue == "05:06")

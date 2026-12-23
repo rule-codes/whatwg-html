@@ -1,5 +1,5 @@
 import Formatter
-public import ISO_8601
+public import ISO_8601_1
 
 extension WHATWG.HTML.DateTime {
 
@@ -9,8 +9,8 @@ extension WHATWG.HTML.DateTime {
 
         public init(value: String) { self.rawValue = value }
 
-        public init(dateTime: ISO.`8601`.DateTime) {
-            self.rawValue = ISO.`8601`.DateTime.Formatter.format(dateTime)
+        public init(dateTime: ISO.`8601`.`1`.DateTime) {
+            self.rawValue = ISO.`8601`.`1`.DateTime.Formatter.format(dateTime)
         }
     }
 }
@@ -26,9 +26,9 @@ extension WHATWG.HTML.DateTime.Attribute {
         year: some BinaryInteger,
         month: some BinaryInteger,
         day: some BinaryInteger
-    ) throws(ISO.`8601`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
-        let dt = try ISO.`8601`.DateTime(year: Int(year), month: Int(month), day: Int(day))
-        return WHATWG.HTML.DateTime.Attribute(ISO.`8601`.DateTime.Formatter.format(dt, time: .none))
+    ) throws(ISO.`8601`.`1`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
+        let dt = try ISO.`8601`.`1`.DateTime(year: Int(year), month: Int(month), day: Int(day))
+        return WHATWG.HTML.DateTime.Attribute(ISO.`8601`.`1`.DateTime.Formatter.format(dt, time: .none))
     }
 
     public static func dateTime(
@@ -38,8 +38,8 @@ extension WHATWG.HTML.DateTime.Attribute {
         hour: some BinaryInteger,
         minute: some BinaryInteger,
         second: some BinaryInteger = 0 as Int
-    ) throws(ISO.`8601`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
-        let dt = try ISO.`8601`.DateTime(
+    ) throws(ISO.`8601`.`1`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
+        let dt = try ISO.`8601`.`1`.DateTime(
             year: Int(year),
             month: Int(month),
             day: Int(day),
@@ -47,7 +47,7 @@ extension WHATWG.HTML.DateTime.Attribute {
             minute: Int(minute),
             second: Int(second)
         )
-        return WHATWG.HTML.DateTime.Attribute(ISO.`8601`.DateTime.Formatter.format(dt, timezone: .none))
+        return WHATWG.HTML.DateTime.Attribute(ISO.`8601`.`1`.DateTime.Formatter.format(dt, timezone: .none))
     }
 
     public static func dateTimeWithOffset(
@@ -57,9 +57,9 @@ extension WHATWG.HTML.DateTime.Attribute {
         hour: some BinaryInteger,
         minute: some BinaryInteger,
         second: some BinaryInteger = 0 as Int,
-        offset: ISO.`8601`.Timezone.Offset
-    ) throws(ISO.`8601`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
-        let dt = try ISO.`8601`.DateTime(
+        offset: ISO.`8601`.`1`.Timezone.Offset
+    ) throws(ISO.`8601`.`1`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
+        let dt = try ISO.`8601`.`1`.DateTime(
             year: Int(year),
             month: Int(month),
             day: Int(day),
@@ -69,7 +69,7 @@ extension WHATWG.HTML.DateTime.Attribute {
             offset: offset
         )
         return WHATWG.HTML.DateTime.Attribute(
-            ISO.`8601`.DateTime.Formatter.format(dt, timezone: .offset(extended: true))
+            ISO.`8601`.`1`.DateTime.Formatter.format(dt, timezone: .offset(extended: true))
         )
     }
 
@@ -80,8 +80,8 @@ extension WHATWG.HTML.DateTime.Attribute {
         hour: some BinaryInteger,
         minute: some BinaryInteger,
         second: some BinaryInteger = 0 as Int
-    ) throws(ISO.`8601`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
-        let dt = try ISO.`8601`.DateTime(
+    ) throws(ISO.`8601`.`1`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
+        let dt = try ISO.`8601`.`1`.DateTime(
             year: Int(year),
             month: Int(month),
             day: Int(day),

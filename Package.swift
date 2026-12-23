@@ -54,7 +54,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/whatwg", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-2045", branch: "main", traits: ["Coder"]),
-        .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
+        .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-6531", branch: "main"),
@@ -103,7 +103,7 @@ let package = Package(
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
                 .product(name: "IETF RFC 6838", package: "ietf-rfc-6838"),
-                .product(name: "ISO 8601", package: "iso-8601"),
+                .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "Formatter", package: "formatter"),
             ]
         ),
@@ -186,7 +186,7 @@ let package = Package(
                 .target(name: "WHATWG HTML Tokenizer"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
-                .product(name: "ISO 8601", package: "iso-8601"),
+                .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
                 .product(
                     name: "Standard Library Extensions",
@@ -204,7 +204,7 @@ let package = Package(
                 .product(name: "Byte", package: "byte", condition: .when(traits: ["Render"])),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045", condition: .when(traits: ["Render"])),
                 .product(name: "IETF RFC 6531", package: "ietf-rfc-6531", condition: .when(traits: ["Render"])),
-                .product(name: "ISO 8601", package: "iso-8601", condition: .when(traits: ["Render"])),
+                .product(name: "ISO 8601-1", package: "iso-8601-1", condition: .when(traits: ["Render"])),
                 .product(name: "W3C CSS", package: "w3c-css", condition: .when(traits: ["Render"])),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259", condition: .when(traits: ["Render"])),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["Render"])),

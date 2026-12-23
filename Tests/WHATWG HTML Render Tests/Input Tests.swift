@@ -2,7 +2,7 @@
     import IETF_RFC_2045
     import IETF_RFC_5646
     import IETF_RFC_6531
-    import ISO_8601
+    import ISO_8601_1
     import WHATWG_HTML
     import WHATWG_HTML_Render
     import Testing
