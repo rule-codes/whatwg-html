@@ -1,4 +1,5 @@
 #if Render
+    import Buffer_Sharing
     public import Byte
     import Dictionary_Ordered
     import Ownership
