@@ -167,15 +167,15 @@ extension WHATWG.HTML.Tokenizer {
             comment.append(character)
 
         case (.commentEnd, _):
-            comment.append(contentsOf: Array("--".utf8))
+            comment.append(contentsOf: "--".utf8)
             reconsume(in: .comment)
 
         case (.commentEndBang, UInt8(ascii: "-")):
-            comment.append(contentsOf: Array("--!".utf8))
+            comment.append(contentsOf: "--!".utf8)
             state = .commentEndDash
 
         default:
-            comment.append(contentsOf: Array("--!".utf8))
+            comment.append(contentsOf: "--!".utf8)
             reconsume(in: .comment)
         }
     }

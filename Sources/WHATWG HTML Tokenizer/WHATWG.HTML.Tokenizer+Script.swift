@@ -73,7 +73,7 @@ extension WHATWG.HTML.Tokenizer {
                 return
             }
             if Self.isWhitespace(character) || character == UInt8(ascii: "/") || character == UInt8(ascii: ">") {
-                let isScript = buffer == Array("script".utf8)
+                let isScript = buffer.elementsEqual("script".utf8)
                 state =
                     switch (starting, isScript) {
                     case (true, true), (false, false): .scriptDataDoubleEscaped

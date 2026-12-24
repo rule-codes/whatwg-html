@@ -54,7 +54,7 @@ extension WHATWG.HTML.Tokenizer {
     mutating func instructionTarget(_ character: UInt8) {
         if Self.isWhitespace(character) || character == UInt8(ascii: "?") || character == UInt8(ascii: ">") {
             let target = buffer.map(Self.lowercased)
-            if target == Array("xml".utf8) || target == Array("xml-stylesheet".utf8) {
+            if target.elementsEqual("xml".utf8) || target.elementsEqual("xml-stylesheet".utf8) {
                 report(.disallowedProcessingInstructionTarget)
                 bufferToComment()
             } else {
