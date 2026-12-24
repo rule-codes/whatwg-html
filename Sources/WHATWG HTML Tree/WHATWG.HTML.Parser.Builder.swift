@@ -51,11 +51,11 @@
 
             var tableText: String
 
-            var tablePieces: [Range<Int>]
+            var tablePieces: [WHATWG.HTML.Position.Piece]
 
-            var pending: (location: Location, data: String, pieces: [Range<Int>])?
+            var pending: (location: Location, data: String, pieces: [WHATWG.HTML.Position.Piece])?
 
-            var pieces: [Range<Int>]
+            var pieces: [WHATWG.HTML.Position.Piece]
 
             var positions: [WHATWG.DOM.Node: WHATWG.HTML.Position]?
 

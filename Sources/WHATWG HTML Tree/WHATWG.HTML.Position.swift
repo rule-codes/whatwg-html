@@ -6,7 +6,7 @@
 
         public enum Position: Sendable, Hashable {
             case tags(Tags)
-            case text([Range<Int>])
+            case text([Piece])
             case whole(Range<Int>)
         }
     }
@@ -42,19 +42,25 @@
             )
         }
 
-        mutating func extend(with others: [Range<Int>]) {
+        mutating func extend(with others: [Piece]) {
             guard case .text(var pieces) = self else { return }
             pieces.join(others)
             self = .text(pieces)
         }
     }
 
-    extension [Range<Int>] {
+    extension [WHATWG.HTML.Position.Piece] {
 
-        mutating func join(_ others: [Range<Int>]) {
+        mutating func join(_ others: Self) {
             for other in others {
-                if let last, last.upperBound == other.lowerBound {
-                    self[count - 1] = last.lowerBound..<other.upperBound
+                if let last, last.range.upperBound == other.range.lowerBound {
+                    removeLast()
+                    append(
+                        Element(
+                            range: last.range.lowerBound..<other.range.upperBound,
+                            count: last.count + other.count
+                        )
+                    )
                 } else {
                     append(other)
                 }

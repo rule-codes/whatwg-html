@@ -20,9 +20,11 @@
 
         mutating func cover(from offset: Int, _ run: Substring, isLast: Bool) -> Int {
             guard positions != nil else { return offset }
-            let end = offset + run.utf8.count
+            let count = run.utf8.count
+            let end = offset + count
             let start = offset == 0 ? tokenizer.range.lowerBound : tokenizer.position(of: offset)
-            pieces = [start..<(isLast ? tokenizer.range.upperBound : tokenizer.position(of: end))]
+            let place = start..<(isLast ? tokenizer.range.upperBound : tokenizer.position(of: end))
+            pieces = [WHATWG.HTML.Position.Piece(range: place, count: count)]
             return end
         }
     }

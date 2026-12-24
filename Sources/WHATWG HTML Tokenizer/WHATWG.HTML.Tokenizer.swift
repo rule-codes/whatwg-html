@@ -27,7 +27,7 @@ extension WHATWG.HTML {
 
         var returnState: State
 
-        var tokens: [(token: WHATWG.HTML.Token, range: Range<Int>, start: Int, seams: [Seam])]
+        var tokens: [Emitted]
 
         var start: Int
 
@@ -152,11 +152,13 @@ extension WHATWG.HTML.Tokenizer {
 extension WHATWG.HTML.Tokenizer {
 
     static func normalized(_ bytes: some Swift.Sequence<UInt8>) -> (input: [UInt8], dropped: [Int]) {
-        var input: [UInt8] = []
+        let given = Array(bytes)
+        guard let first = given.firstIndex(of: 0x0D) else { return (given, []) }
+        var input = Array(given[..<first])
         var dropped: [Int] = []
-        input.reserveCapacity(bytes.underestimatedCount)
+        input.reserveCapacity(given.count)
         var afterCarriageReturn = false
-        for byte in bytes {
+        for byte in given[first...] {
             if byte == 0x0D {
                 input.append(0x0A)
                 afterCarriageReturn = true

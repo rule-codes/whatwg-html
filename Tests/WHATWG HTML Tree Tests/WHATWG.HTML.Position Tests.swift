@@ -15,7 +15,7 @@
             return document.tree.forest.descendants(of: document.node).map { node in
                 switch document.positions[node] {
                 case .tags(let tags)?: "\(read(tags.opening)) \(tags.closing.map(read) ?? "-")"
-                case .text(let pieces)?: pieces.map(read).joined(separator: "|")
+                case .text(let pieces)?: pieces.map { read($0.range) }.joined(separator: "|")
                 case .whole(let range)?: read(range)
                 case nil: "-"
                 }
@@ -50,6 +50,19 @@
             #expect(parts("<p>a</b>b") == ["-", "-", "-", "<p> -", "a|b"])
             #expect(
                 parts("<table>a<tr>b") == ["-", "-", "-", "a|b", "<table> -", "-", "<tr> -"]
+            )
+        }
+
+        @Test func `each piece of text counts the bytes it gave`() throws {
+            let document = WHATWG.HTML.Parser(positions: .recorded).document("<p>&eacute;1</b>\r\n2")
+            let node = try #require(
+                document.tree.forest.descendants(of: document.node).first { node in
+                    if case .text = document.tree.forest[node] { true } else { false }
+                }
+            )
+            #expect(
+                document.positions[node]
+                    == .text([.init(range: 3..<12, count: 3), .init(range: 16..<19, count: 2)])
             )
         }
 
@@ -122,7 +135,7 @@
             let context = tree.forest.create(WHATWG.DOM.Name(local: "div", namespace: .html), in: document)
             let fragment = try WHATWG.HTML.Parser(positions: .recorded).fragment("a<b>c</b>", in: context, of: &tree)
             let first = try #require(tree.forest.first(in: fragment.node))
-            #expect(fragment.positions[first] == .text([0..<1]))
+            #expect(fragment.positions[first] == .text([.init(range: 0..<1, count: 1)]))
             #expect(fragment.positions.count == 3)
         }
     }

@@ -57,7 +57,7 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func emit(_ token: WHATWG.HTML.Token) {
         flushText(before: mark)
-        tokens.append((token, original(mark)..<original(index), mark, []))
+        tokens.append(Emitted(token: token, range: original(mark)..<original(index), start: mark, seams: []))
     }
 
     mutating func extendText() {
@@ -74,7 +74,9 @@ extension WHATWG.HTML.Tokenizer {
     mutating func flushText(before end: Int) {
         guard !text.isEmpty else { return }
         let range = original(textStart)..<original(Swift.min(textEnd, end))
-        tokens.append((.text(String(decoding: text, as: UTF8.self)), range, textStart, seams))
+        tokens.append(
+            Emitted(token: .text(String(decoding: text, as: UTF8.self)), range: range, start: textStart, seams: seams)
+        )
         text.removeAll(keepingCapacity: true)
         seams = []
     }

@@ -10,6 +10,7 @@
             switch event {
             case .null:
                 report()
+                pieces = pieces.map { WHATWG.HTML.Position.Piece(range: $0.range, count: 3) }
                 insert("\u{FFFD}")
 
             case .characters:
