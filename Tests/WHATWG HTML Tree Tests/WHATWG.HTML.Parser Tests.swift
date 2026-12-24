@@ -170,6 +170,25 @@
             )
         }
 
+        @Test func `a control belongs to the form that was open, also where the form does not hold it`() throws {
+            let text = "<table><form><tr><td><input><input form=x><p></table><template><input></template><button>"
+            let document = WHATWG.HTML.Parser().document(text)
+            let forest = document.tree.forest
+            let form = try #require(forest.elements(tagged: "form", in: document.node).first)
+            let inputs = Array(forest.elements(tagged: "input", in: document.node))
+            let button = try #require(forest.elements(tagged: "button", in: document.node).first)
+            #expect(forest.first(in: form) == nil)
+            #expect(document.forms == [inputs[0]: form, button: form])
+        }
+
+        @Test func `a control in a fragment does not belong to a form outside it`() throws {
+            var tree = WHATWG.HTML.Tree()
+            let document = tree.forest.create(WHATWG.DOM.Document(.html))
+            let form = tree.forest.create(WHATWG.DOM.Name(local: "form", namespace: .html), in: document)
+            let fragment = try WHATWG.HTML.Parser().fragment("<input><form><input>", in: form, of: &tree)
+            #expect(fragment.forms.isEmpty)
+        }
+
         @Test func `a very deep document is parsed and written`() throws {
             let depth = 20_000
             for name in ["div", "b", "span", "svg"] {

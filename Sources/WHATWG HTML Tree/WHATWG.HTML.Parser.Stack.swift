@@ -7,6 +7,10 @@
 
         struct Stack {
 
+            var closing: String?
+
+            var closed: WHATWG.DOM.Node?
+
             private(set) var elements: [Opened]
 
             private var floors: [Floors]
@@ -16,6 +20,8 @@
             private var nodes: Set<WHATWG.DOM.Node>
 
             init() {
+                self.closing = nil
+                self.closed = nil
                 self.elements = []
                 self.floors = []
                 self.positions = [:]
@@ -40,6 +46,18 @@
 
         @discardableResult
         mutating func pop() -> WHATWG.HTML.Parser.Opened? {
+            close(at: elements.endIndex - 1)
+            return drop()
+        }
+
+        mutating func close(at position: Int) {
+            guard let closing, position >= 0, elements[position].name.matches(closing) else { return }
+            closed = elements[position].node
+            self.closing = nil
+        }
+
+        @discardableResult
+        private mutating func drop() -> WHATWG.HTML.Parser.Opened? {
             guard let element = elements.popLast() else { return nil }
             floors.removeLast()
             nodes.remove(element.node)
@@ -54,12 +72,13 @@
         }
 
         mutating func replace(from position: Int, with others: [WHATWG.HTML.Parser.Opened]) {
-            pop(through: position)
+            while elements.count > position { drop() }
             for other in others { push(other) }
         }
 
         mutating func remove(_ node: WHATWG.DOM.Node) {
             guard let position = position(of: node) else { return }
+            close(at: position)
             replace(from: position, with: Array(elements[(position + 1)...]))
         }
     }

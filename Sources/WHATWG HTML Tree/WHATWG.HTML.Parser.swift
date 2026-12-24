@@ -4,7 +4,7 @@
     public import WHATWG_HTML
     import Byte
     public import WHATWG_Encoding
-    public import WHATWG_HTML_Tokenizer
+    import WHATWG_HTML_Tokenizer
 
     extension WHATWG.HTML {
 
@@ -12,11 +12,18 @@
 
             public var scripting: Scripting
 
-            public var faults: Fault.Recording
+            public var faults: Recording
 
-            public init(scripting: Scripting = .disabled, faults: Fault.Recording = .ignored) {
+            public var positions: Recording
+
+            public init(
+                scripting: Scripting = .disabled,
+                faults: Recording = .ignored,
+                positions: Recording = .ignored
+            ) {
                 self.scripting = scripting
                 self.faults = faults
+                self.positions = positions
             }
         }
     }
@@ -48,6 +55,7 @@
             let opened = Opened(context, element)
             var tokenizer = WHATWG.HTML.Tokenizer(text, in: opened.content(scripting))
             tokenizer.faults = faults == .recorded ? [] : nil
+            tokenizer.positions = positions == .recorded ? [] : nil
             let document = tree.forest.document(of: context)
             let fragment = tree.forest.create(fragmentIn: document)
             var taken = WHATWG.HTML.Tree()
@@ -56,7 +64,12 @@
             builder.prepare(for: opened)
             builder.run()
             swap(&builder.tree, &tree)
-            return WHATWG.HTML.Fragment(node: fragment, faults: builder.tokenizer.faults ?? [])
+            return WHATWG.HTML.Fragment(
+                node: fragment,
+                forms: builder.forms,
+                faults: builder.tokenizer.faults ?? [],
+                positions: builder.positions ?? [:]
+            )
         }
 
         private func document(
@@ -65,6 +78,7 @@
         ) -> (document: WHATWG.HTML.Document, change: WHATWG.Encoding.Encoding?) {
             var tokenizer = WHATWG.HTML.Tokenizer(text, in: .data)
             tokenizer.faults = faults == .recorded ? [] : nil
+            tokenizer.positions = positions == .recorded ? [] : nil
             var tree = WHATWG.HTML.Tree()
             let node = tree.forest.create(WHATWG.DOM.Document(.html))
             var builder = Builder(tree, tokenizer, into: node, scripting)
@@ -74,7 +88,9 @@
                 tree: builder.tree,
                 node: node,
                 encoding: sniffed?.encoding,
-                faults: builder.tokenizer.faults ?? []
+                forms: builder.forms,
+                faults: builder.tokenizer.faults ?? [],
+                positions: builder.positions ?? [:]
             )
             return (document, builder.change)
         }

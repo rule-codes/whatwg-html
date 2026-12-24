@@ -122,7 +122,7 @@ extension WHATWG.HTML.Tokenizer {
             switch character {
             case UInt8(ascii: "="):
                 nameAttribute()
-                state = .beforeAttributeValue
+                enterValue()
 
             case 0x00:
                 report(.unexpectedNullCharacter)
@@ -148,7 +148,7 @@ extension WHATWG.HTML.Tokenizer {
                 state = .selfClosingStartTag
 
             case UInt8(ascii: "="):
-                state = .beforeAttributeValue
+                enterValue()
 
             case UInt8(ascii: ">"):
                 emitTag()
@@ -163,9 +163,11 @@ extension WHATWG.HTML.Tokenizer {
             switch character {
             case UInt8(ascii: "\""):
                 state = .attributeValueDoubleQuoted
+                valuePlace = index..<index
 
             case UInt8(ascii: "'"):
                 state = .attributeValueSingleQuoted
+                valuePlace = index..<index
 
             case UInt8(ascii: ">"):
                 report(.missingAttributeValue)
@@ -173,6 +175,7 @@ extension WHATWG.HTML.Tokenizer {
 
             default:
                 reconsume(in: .attributeValueUnquoted)
+                valuePlace = index..<index
             }
 
         case .afterAttributeValueQuoted:
@@ -206,15 +209,18 @@ extension WHATWG.HTML.Tokenizer {
         switch (state, character) {
         case (.attributeValueDoubleQuoted, UInt8(ascii: "\"")), (.attributeValueSingleQuoted, UInt8(ascii: "'")):
             state = .afterAttributeValueQuoted
+            leaveValue()
 
         case (_, UInt8(ascii: "&")):
             returnState = state
             state = .characterReference
 
         case (.attributeValueUnquoted, UInt8(ascii: ">")):
+            leaveValue()
             emitTag()
 
         case (.attributeValueUnquoted, _) where Self.isWhitespace(character):
+            leaveValue()
             state = .beforeAttributeName
 
         case (_, 0x00):

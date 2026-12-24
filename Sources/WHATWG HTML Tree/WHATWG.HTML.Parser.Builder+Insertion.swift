@@ -37,9 +37,14 @@
             }
         }
 
+        mutating func insert(whole node: WHATWG.DOM.Node, at location: WHATWG.HTML.Parser.Location) {
+            positions?[node] = .whole(tokenizer.range)
+            insert(node, at: location)
+        }
+
         mutating func insert(comment: String, at location: WHATWG.HTML.Parser.Location? = nil) {
             let location = location ?? place
-            insert(tree.forest.create(comment: comment, in: location.parent), at: location)
+            insert(whole: tree.forest.create(comment: comment, in: location.parent), at: location)
         }
 
         mutating func insert(
@@ -49,7 +54,7 @@
             let location = location ?? place
             do throws(WHATWG.DOM.Error) {
                 let content = try WHATWG.DOM.Instruction(instruction.target, instruction.data)
-                insert(tree.forest.create(content, in: location.parent), at: location)
+                insert(whole: tree.forest.create(content, in: location.parent), at: location)
             } catch {
                 return
             }
@@ -60,14 +65,15 @@
             if location != pending?.location {
                 flush()
                 guard location.parent != root || context != nil else { return }
-                pending = (location, String(text))
+                pending = (location, String(text), pieces)
             } else {
                 pending?.data += text
+                pending?.pieces.join(pieces)
             }
         }
 
         mutating func flush() {
-            guard let (location, data) = pending else { return }
+            guard let (location, data, pieces) = pending else { return }
             pending = nil
             let previous =
                 if let reference = location.reference {
@@ -77,8 +83,11 @@
                 }
             if let previous, case .text(let text) = tree.forest[previous] {
                 tree.forest.set(text: text + data, of: previous)
+                positions?[previous]?.extend(with: pieces)
             } else {
-                insert(tree.forest.create(text: data, in: location.parent), at: location)
+                let node = tree.forest.create(text: data, in: location.parent)
+                positions?[node] = .text(pieces)
+                insert(node, at: location)
             }
         }
     }
@@ -108,16 +117,30 @@
 
         @discardableResult
         mutating func open(_ tag: WHATWG.HTML.Token.Tag) -> WHATWG.DOM.Node {
+            let node = push(tag)
+            placeTag(node)
+            return node
+        }
+
+        mutating func push(_ tag: WHATWG.HTML.Token.Tag) -> WHATWG.DOM.Node {
             let location = place
             let node = create(tag, in: location.parent)
             insert(node, at: location)
+            associate(node, tag)
             stack.push(WHATWG.HTML.Parser.Opened(node, tag.name, .html, integration: nil))
             return node
         }
 
+        private mutating func associate(_ node: WHATWG.DOM.Node, _ tag: WHATWG.HTML.Token.Tag) {
+            guard let form, form != outer, Self.associated.contains(tag.name), !isInTemplate,
+                tag.name == "img" || tag[attribute: "form"] == nil
+            else { return }
+            forms[node] = form
+        }
+
         @discardableResult
         mutating func open(_ name: String) -> WHATWG.DOM.Node {
-            open(WHATWG.HTML.Token.Tag(name: name))
+            push(WHATWG.HTML.Token.Tag(name: name))
         }
 
         mutating func openForeign(_ tag: WHATWG.HTML.Token.Tag, _ namespace: WHATWG.DOM.Namespace?) {
@@ -126,6 +149,7 @@
             let location = place
             let node = create(name, attributes, namespace, in: location.parent)
             insert(node, at: location)
+            placeTag(node)
             stack.push(WHATWG.HTML.Parser.Opened(node, name, namespace, encoding: tag[attribute: "encoding"]))
         }
 
@@ -143,10 +167,14 @@
         }
 
         mutating func merge(_ tag: WHATWG.HTML.Token.Tag, into node: WHATWG.DOM.Node) {
-            for attribute in tag.attributes where tree.forest.attribute(attribute.name, in: nil, of: node) == nil {
+            var added: [WHATWG.HTML.Token.Attribute.Position] = []
+            defer { positions?[node]?.repeats(at: tokenizer.range, adding: added) }
+            for (index, attribute) in tag.attributes.enumerated()
+            where tree.forest.attribute(attribute.name, in: nil, of: node) == nil {
                 do throws(WHATWG.DOM.Error) {
                     let name = WHATWG.DOM.Name(local: attribute.name)
                     try tree.forest.set(WHATWG.DOM.Attribute(name, attribute.value), of: node)
+                    if let positions = tokenizer.positions { added.append(positions[index]) }
                 } catch {
                     return
                 }
@@ -201,6 +229,10 @@
                 report()
             }
         }
+
+        static let associated: Set<String> = [
+            "button", "fieldset", "img", "input", "object", "output", "select", "textarea",
+        ]
 
         static let implied: Set<String> = [
             "dd", "dt", "li", "optgroup", "option", "p", "rb", "rp", "rt", "rtc",

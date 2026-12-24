@@ -10,7 +10,11 @@
 
             public let node: WHATWG.DOM.Node
 
+            public let forms: [WHATWG.DOM.Node: WHATWG.DOM.Node]
+
             public let faults: [Fault]
+
+            public let positions: [WHATWG.DOM.Node: Position]
         }
     }
 #endif

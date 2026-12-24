@@ -15,7 +15,11 @@
 
             public let encoding: WHATWG.Encoding.Encoding?
 
+            public let forms: [WHATWG.DOM.Node: WHATWG.DOM.Node]
+
             public let faults: [Fault]
+
+            public let positions: [WHATWG.DOM.Node: Position]
         }
     }
 #endif

@@ -12,6 +12,8 @@ extension WHATWG.HTML.Tokenizer: Swift.Sequence, Swift.IteratorProtocol {
         }
         let next = tokens.removeFirst()
         range = next.range
+        start = next.start
+        passed = next.seams
         return next.token
     }
 }

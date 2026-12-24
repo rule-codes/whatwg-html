@@ -57,21 +57,26 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func emit(_ token: WHATWG.HTML.Token) {
         flushText(before: mark)
-        tokens.append((token, original(mark)..<original(index)))
+        tokens.append((token, original(mark)..<original(index), mark, []))
     }
 
     mutating func extendText() {
         if text.isEmpty {
             textStart = mark
+            seamed = mark
         }
         textEnd = index
+        if mark != seamed {
+            markSeam()
+        }
     }
 
     mutating func flushText(before end: Int) {
         guard !text.isEmpty else { return }
         let range = original(textStart)..<original(Swift.min(textEnd, end))
-        tokens.append((.text(String(decoding: text, as: UTF8.self)), range))
+        tokens.append((.text(String(decoding: text, as: UTF8.self)), range, textStart, seams))
         text.removeAll(keepingCapacity: true)
+        seams = []
     }
 
     mutating func endOfFile() {
@@ -85,6 +90,7 @@ extension WHATWG.HTML.Tokenizer {
         tagIsEnd = end
         tagSelfClosing = false
         attributes = []
+        places = []
         attributeNames = []
         attribute = nil
     }
@@ -92,9 +98,12 @@ extension WHATWG.HTML.Tokenizer {
     mutating func startAttribute(name: [UInt8] = []) {
         commitAttribute()
         attribute = (name: name, value: [])
+        namePlace = (index - 1)..<index
+        valuePlace = nil
     }
 
     mutating func nameAttribute() {
+        namePlace = namePlace.lowerBound..<(index - 1)
         guard let name = attribute?.name, !attributeNames.insert(name).inserted else { return }
         report(.duplicateAttribute)
         isDuplicate = true
@@ -103,6 +112,9 @@ extension WHATWG.HTML.Tokenizer {
     mutating func commitAttribute() {
         if let attribute, !isDuplicate {
             attributes.append(attribute)
+            if positions != nil {
+                places.append(place)
+            }
         }
         isDuplicate = false
         attribute = nil
@@ -130,6 +142,9 @@ extension WHATWG.HTML.Tokenizer {
             return
         }
         emit(.start(tag))
+        if positions != nil {
+            positions = places
+        }
         lastStartTagName = tagName
         guard switching == .automatic else { return }
         switch name {

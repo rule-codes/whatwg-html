@@ -43,7 +43,7 @@
                     publicID: doctype.publicIdentifier ?? "",
                     systemID: system ?? ""
                 )
-                insert(tree.forest.create(content, in: root), at: WHATWG.HTML.Parser.Location(root))
+                insert(whole: tree.forest.create(content, in: root), at: WHATWG.HTML.Parser.Location(root))
             } catch {
                 report()
             }

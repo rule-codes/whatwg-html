@@ -1,8 +1,7 @@
 #if Tree
     public import WHATWG_HTML
-    public import WHATWG_HTML_Tokenizer
 
-    extension WHATWG.HTML.Fault {
+    extension WHATWG.HTML.Parser {
 
         public enum Recording: Sendable, Hashable {
             case recorded

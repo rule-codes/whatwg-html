@@ -27,7 +27,9 @@
             while position > 0, let entry = formatting[position - 1], !stack.contains(entry.node) { position -= 1 }
             while position < formatting.count {
                 if let entry = formatting[position] {
-                    formatting[position] = WHATWG.HTML.Parser.Formatting(node: open(entry.tag), tag: entry.tag)
+                    let node = push(entry.tag)
+                    place(node, as: entry.node)
+                    formatting[position] = WHATWG.HTML.Parser.Formatting(node: node, tag: entry.tag)
                 }
                 position += 1
             }
@@ -99,6 +101,7 @@
                     continue
                 }
                 let node = create(formatted.tag, in: elements[opened - 1].node)
+                place(node, as: formatted.node)
                 formatting[position] = WHATWG.HTML.Parser.Formatting(node: node, tag: formatted.tag)
                 kept.append(WHATWG.HTML.Parser.Opened(node, formatted.tag.name, .html, integration: nil))
                 bookmark = bookmark ?? node
@@ -107,6 +110,7 @@
             }
             move(last, to: place(in: elements[opened - 1]))
             let node = create(entry.tag, in: furthest.node)
+            place(node, as: entry.node)
             while let child = tree.forest.first(in: furthest.node) {
                 move(child, to: WHATWG.HTML.Parser.Location(node))
             }

@@ -32,6 +32,7 @@
             case .null, .space, .characters:
                 guard isCurrent(oneOf: Self.fostering) else { return foster(event) }
                 tableText = ""
+                tablePieces = []
                 original = mode
                 mode = .inTableText
                 return .again
@@ -144,11 +145,13 @@
 
             case .space(let text), .characters(let text):
                 tableText += text
+                tablePieces.join(pieces)
                 return .done
 
             default:
                 let text = tableText[...]
                 tableText = ""
+                pieces = tablePieces
                 if text.utf8.allSatisfy(\.isHTMLWhitespace) {
                     insert(text)
                 } else {

@@ -65,6 +65,7 @@
 
             case .end(let tag) where tag.name == "html":
                 guard context == nil else { return reported() }
+                stack.close(at: 0)
                 mode = .afterAfterBody
                 return .done
 
@@ -122,6 +123,7 @@
                 return inBody(event)
 
             case .end(let tag) where tag.name == "html":
+                stack.close(at: 0)
                 mode = .afterAfterFrameset
                 return .done
 

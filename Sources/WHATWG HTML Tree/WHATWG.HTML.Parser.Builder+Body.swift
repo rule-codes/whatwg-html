@@ -315,6 +315,7 @@
             case "body", "html":
                 guard stack.last("body", in: .element) != nil else { return reported() }
                 reportUnclosed()
+                stack.close(at: 1)
                 mode = .afterBody
                 return tag.name == "html" ? .again : .done
 

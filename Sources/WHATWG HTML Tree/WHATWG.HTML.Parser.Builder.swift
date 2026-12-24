@@ -37,6 +37,10 @@
 
             var form: WHATWG.DOM.Node?
 
+            var outer: WHATWG.DOM.Node?
+
+            var forms: [WHATWG.DOM.Node: WHATWG.DOM.Node]
+
             var isFramesetAllowed: Bool
 
             var isFostering: Bool
@@ -47,7 +51,13 @@
 
             var tableText: String
 
-            var pending: (location: Location, data: String)?
+            var tablePieces: [Range<Int>]
+
+            var pending: (location: Location, data: String, pieces: [Range<Int>])?
+
+            var pieces: [Range<Int>]
+
+            var positions: [WHATWG.DOM.Node: WHATWG.HTML.Position]?
 
             init(
                 _ tree: WHATWG.HTML.Tree,
@@ -69,12 +79,17 @@
                 self.formatting = []
                 self.head = nil
                 self.form = nil
+                self.outer = nil
+                self.forms = [:]
                 self.isFramesetAllowed = true
                 self.isFostering = false
                 self.skipsNewline = false
                 self.isAcknowledged = false
                 self.tableText = ""
+                self.tablePieces = []
                 self.pending = nil
+                self.pieces = []
+                self.positions = tokenizer.positions == nil ? nil : [:]
             }
         }
     }
@@ -93,6 +108,7 @@
                 guard case .element(let element) = tree.forest[node] else { return false }
                 return element.name.namespace == .html && element.name.local == "form"
             }
+            outer = form
         }
 
         mutating func run() {
@@ -118,7 +134,7 @@
             case .doctype(let doctype): process(.doctype(doctype))
             case .comment(let data): process(.comment(data))
             case .instruction(let instruction): process(.instruction(instruction))
-            case .end(let tag): process(.end(tag))
+            case .end(let tag): receive(end: tag)
 
             case .start(let tag):
                 isAcknowledged = false
@@ -128,17 +144,33 @@
                 }
 
             case .text(let text):
+                var offset = 0
                 var rest = text[...]
                 if skipsNewline, rest.utf8.first == 0x0A {
                     rest = rest[rest.utf8.index(after: rest.startIndex)...]
+                    offset = 1
                 }
                 while let first = rest.utf8.first {
                     let end = end(ofRun: rest, first)
                     let run = rest[..<end]
                     rest = rest[end...]
+                    offset = cover(from: offset, run, isLast: rest.isEmpty)
                     process(first == 0 ? .null : first.isHTMLWhitespace ? .space(run) : .characters(run))
                 }
             }
+        }
+
+        private mutating func receive(end tag: WHATWG.HTML.Token.Tag) {
+            guard positions != nil else {
+                process(.end(tag))
+                return
+            }
+            stack.closing = tag.name
+            process(.end(tag))
+            stack.closing = nil
+            guard let node = stack.closed else { return }
+            stack.closed = nil
+            positions?[node]?.close(tokenizer.range)
         }
 
         private func end(ofRun text: Substring, _ first: UInt8) -> Substring.Index {

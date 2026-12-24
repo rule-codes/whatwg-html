@@ -7,6 +7,8 @@ extension WHATWG.HTML {
 
         public var faults: [WHATWG.HTML.Fault]?
 
+        public var positions: [WHATWG.HTML.Token.Attribute.Position]?
+
         public var sections: Sections
 
         public internal(set) var range: Range<Int>
@@ -25,7 +27,15 @@ extension WHATWG.HTML {
 
         var returnState: State
 
-        var tokens: [(token: WHATWG.HTML.Token, range: Range<Int>)]
+        var tokens: [(token: WHATWG.HTML.Token, range: Range<Int>, start: Int, seams: [Seam])]
+
+        var start: Int
+
+        var passed: [Seam]
+
+        var seams: [Seam]
+
+        var seamed: Int
 
         var text: [UInt8]
 
@@ -42,6 +52,12 @@ extension WHATWG.HTML {
         var tagSelfClosing: Bool
 
         var attributes: [(name: [UInt8], value: [UInt8])]
+
+        var places: [WHATWG.HTML.Token.Attribute.Position]
+
+        var namePlace: Range<Int>
+
+        var valuePlace: Range<Int>?
 
         var attributeNames: Set<[UInt8]>
 
@@ -70,6 +86,7 @@ extension WHATWG.HTML {
         init(_ bytes: some Swift.Sequence<UInt8>, _ switching: Switching, in content: Content, after tag: String) {
             (self.input, self.dropped) = Self.normalized(bytes)
             self.faults = nil
+            self.positions = nil
             self.sections = .forbidden
             self.range = 0..<0
             self.switching = switching
@@ -78,6 +95,10 @@ extension WHATWG.HTML {
             self.state = State(content)
             self.returnState = .data
             self.tokens = []
+            self.start = 0
+            self.passed = []
+            self.seams = []
+            self.seamed = 0
             self.text = []
             self.textStart = 0
             self.textEnd = 0
@@ -86,6 +107,9 @@ extension WHATWG.HTML {
             self.tagIsEnd = false
             self.tagSelfClosing = false
             self.attributes = []
+            self.places = []
+            self.namePlace = 0..<0
+            self.valuePlace = nil
             self.attributeNames = []
             self.attribute = nil
             self.isDuplicate = false
@@ -150,16 +174,20 @@ extension WHATWG.HTML.Tokenizer {
 
     func original(_ position: Int) -> Int {
         let position = Swift.min(position, input.count)
+        return position + Self.count(of: dropped) { $0 <= position }
+    }
+
+    static func count<Element>(of sorted: [Element], leading belongs: (Element) -> Bool) -> Int {
         var low = 0
-        var high = dropped.count
+        var high = sorted.count
         while low < high {
             let middle = (low + high) / 2
-            if dropped[middle] <= position {
+            if belongs(sorted[middle]) {
                 low = middle + 1
             } else {
                 high = middle
             }
         }
-        return position + low
+        return low
     }
 }
