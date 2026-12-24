@@ -1,6 +1,6 @@
 # whatwg-html
 
-Use this package when you need the HTML elements and attributes of the WHATWG Living Standard as Swift types, for example to build an HTML renderer, a validator or form handling on top of them.
+Use this package when you need the HTML elements and attributes of the WHATWG Living Standard as Swift types, for example for a validator or form handling. It holds the standard only; rendering is in rule-codes/html.
 
 Class: standard.
 
