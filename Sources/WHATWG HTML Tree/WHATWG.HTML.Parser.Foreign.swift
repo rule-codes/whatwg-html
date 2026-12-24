@@ -1,22 +1,26 @@
 #if Tree
-    import WHATWG_DOM
-    import WHATWG_DOM_Forest
-    import WHATWG_HTML
-    import WHATWG_HTML_Tokenizer
+    public import WHATWG_DOM
+    public import WHATWG_DOM_Forest
+    public import WHATWG_HTML
+    public import WHATWG_HTML_Tokenizer
 
     extension WHATWG.HTML.Parser {
 
-        enum Foreign {}
+        public enum Foreign {}
     }
 
     extension WHATWG.HTML.Parser.Foreign {
 
-        static func attribute(
+        public static func element(_ name: String, in namespace: WHATWG.DOM.Namespace?) -> String {
+            namespace == .svg ? elements[name] ?? name : name
+        }
+
+        public static func attribute(
             _ attribute: WHATWG.HTML.Token.Attribute,
-            in space: WHATWG.HTML.Parser.Space
+            in namespace: WHATWG.DOM.Namespace?
         ) -> WHATWG.DOM.Attribute {
             let name =
-                switch (space, attribute.name) {
+                switch (namespace, attribute.name) {
                 case (_, "xmlns"): WHATWG.DOM.Name(local: "xmlns", namespace: .xmlns)
                 case (_, "xmlns:xlink"): WHATWG.DOM.Name(local: "xlink", prefix: "xmlns", namespace: .xmlns)
                 case (_, "xml:lang"): WHATWG.DOM.Name(local: "lang", prefix: "xml", namespace: .xml)

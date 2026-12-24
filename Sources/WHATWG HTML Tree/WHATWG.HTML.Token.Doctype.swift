@@ -1,21 +1,20 @@
 #if Tree
-    import WHATWG_DOM
-    import WHATWG_DOM_Forest
-    import WHATWG_HTML
-    import WHATWG_HTML_Tokenizer
+    public import WHATWG_DOM
+    public import WHATWG_DOM_Forest
+    public import WHATWG_HTML
+    public import WHATWG_HTML_Tokenizer
 
     extension WHATWG.HTML.Token.Doctype {
 
-        var mode: WHATWG.DOM.Document.Mode {
+        public var mode: WHATWG.DOM.Document.Mode {
             let identifier = publicIdentifier ?? ""
-            let hasSystem = !(systemIdentifier ?? "").isEmpty
             if forceQuirks || name != "html" { return .quirks }
             if Self.quirks.contains(where: identifier.matches) { return .quirks }
             if systemIdentifier?.matches("http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd") ?? false {
                 return .quirks
             }
             if Self.quirksPrefixes.contains(where: identifier.begins) { return .quirks }
-            if Self.dependentPrefixes.contains(where: identifier.begins) { return hasSystem ? .limited : .quirks }
+            if Self.dependentPrefixes.contains(where: identifier.begins) { return systemIdentifier == nil ? .quirks : .limited }
             return Self.limitedPrefixes.contains(where: identifier.begins) ? .limited : .standard
         }
 

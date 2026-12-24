@@ -1,8 +1,8 @@
-import WHATWG_HTML
+public import WHATWG_HTML
 
 extension WHATWG.HTML.Tokenizer.Reference {
 
-    static let names: [String] = [
+    public static let names: [String] = [
         "AElig",
         "AElig;",
         "AMP",

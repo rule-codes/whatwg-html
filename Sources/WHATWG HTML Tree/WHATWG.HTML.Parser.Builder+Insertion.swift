@@ -121,9 +121,8 @@
         }
 
         mutating func openForeign(_ tag: WHATWG.HTML.Token.Tag, _ namespace: WHATWG.DOM.Namespace?) {
-            let space = WHATWG.HTML.Parser.Space(namespace)
-            let name = space == .svg ? WHATWG.HTML.Parser.Foreign.elements[tag.name] ?? tag.name : tag.name
-            let attributes = tag.attributes.map { WHATWG.HTML.Parser.Foreign.attribute($0, in: space) }
+            let name = WHATWG.HTML.Parser.Foreign.element(tag.name, in: namespace)
+            let attributes = tag.attributes.map { WHATWG.HTML.Parser.Foreign.attribute($0, in: namespace) }
             let location = place
             let node = create(name, attributes, namespace, in: location.parent)
             insert(node, at: location)

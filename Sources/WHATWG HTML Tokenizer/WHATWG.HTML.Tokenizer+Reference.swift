@@ -112,41 +112,16 @@ extension WHATWG.HTML.Tokenizer {
     }
 
     mutating func numericCharacterReferenceEnd() {
-        var value = code
-        switch value {
-        case 0:
-            report(.nullCharacterReference, at: index)
-            value = 0xFFFD
-
-        case 0xD800...0xDFFF:
-            report(.surrogateCharacterReference, at: index)
-            value = 0xFFFD
-
-        case 0x11_0000...:
-            report(.characterReferenceOutsideUnicodeRange, at: index)
-            value = 0xFFFD
-
-        case _ where Self.isNoncharacter(value):
-            report(.noncharacterCharacterReference, at: index)
-
-        case _ where value == 0x0D || Self.isControl(value):
-            report(.controlCharacterReference, at: index)
-            guard 0x80...0x9F ~= value else { break }
-            value = Self.windows1252[Int(value - 0x80)] ?? value
-
-        default:
-            break
+        switch code {
+        case 0: report(.nullCharacterReference, at: index)
+        case 0xD800...0xDFFF: report(.surrogateCharacterReference, at: index)
+        case 0x11_0000...: report(.characterReferenceOutsideUnicodeRange, at: index)
+        case _ where Self.isNoncharacter(code): report(.noncharacterCharacterReference, at: index)
+        case _ where code == 0x0D || Self.isControl(code): report(.controlCharacterReference, at: index)
+        default: break
         }
-        guard let scalar = Unicode.Scalar(value) else { preconditionFailure() }
-        buffer = Array(String(Character(scalar)).utf8)
+        buffer = Array(String(Character(Reference.character(numbered: code))).utf8)
         flushReference()
         state = returnState
     }
-
-    static let windows1252: [UInt32?] = [
-        0x20AC, nil, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021,
-        0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, nil, 0x017D, nil,
-        nil, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014,
-        0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, nil, 0x017E, 0x0178,
-    ]
 }

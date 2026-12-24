@@ -37,6 +37,15 @@ import WHATWG_HTML
         #expect(Reference.characters(named: "bogus;") == nil)
     }
 
+    @Test func `A number gives the character the standard maps it to`() {
+        #expect(Reference.character(numbered: 0x41) == "A")
+        #expect(Reference.character(numbered: 0) == "\u{FFFD}")
+        #expect(Reference.character(numbered: 0x80) == "€")
+        #expect(Reference.character(numbered: 0x81) == "\u{81}")
+        #expect(Reference.character(numbered: 0xD800) == "\u{FFFD}")
+        #expect(Reference.character(numbered: 0x11_0000) == "\u{FFFD}")
+    }
+
     @Test func `Named references with a semicolon are decoded in text`() {
         #expect(tokens("&lt;&gt;&amp;&quot;&apos;&nbsp;&copy;&hellip;&rarr;") == [.text("<>&\"'\u{A0}©…→")])
     }

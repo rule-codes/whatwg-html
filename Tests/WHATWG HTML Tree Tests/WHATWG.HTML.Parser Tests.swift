@@ -66,6 +66,25 @@
             #expect(html("x<frameset>") == "<html><head></head><body>x</body></html>")
         }
 
+        @Test func `names in foreign content get the spelling of their vocabulary`() {
+            typealias Foreign = WHATWG.HTML.Parser.Foreign
+            #expect(Foreign.element("foreignobject", in: .svg) == "foreignObject")
+            #expect(Foreign.element("foreignobject", in: .mathml) == "foreignobject")
+            #expect(Foreign.element("circle", in: .svg) == "circle")
+            let box = Foreign.attribute(WHATWG.HTML.Token.Attribute(name: "viewbox", value: "0 0 1 1"), in: .svg)
+            #expect(box == WHATWG.DOM.Attribute(WHATWG.DOM.Name(local: "viewBox"), "0 0 1 1"))
+            let definition = Foreign.attribute(WHATWG.HTML.Token.Attribute(name: "definitionurl"), in: .mathml)
+            #expect(definition.name.qualified == "definitionURL")
+            let link = Foreign.attribute(WHATWG.HTML.Token.Attribute(name: "xlink:href"), in: .svg)
+            #expect(link.name.namespace == .xlink)
+        }
+
+        @Test func `a doctype token gives the mode without a tree`() {
+            typealias Doctype = WHATWG.HTML.Token.Doctype
+            #expect(Doctype(name: "html").mode == .standard)
+            #expect(Doctype(name: "html", forceQuirks: true).mode == .quirks)
+        }
+
         @Test(arguments: [
             ("", WHATWG.DOM.Document.Mode.quirks),
             ("<!DOCTYPE html>", .standard),
@@ -75,6 +94,7 @@
                 #"<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.01 transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">"#,
                 .limited
             ),
+            (#"<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "">"#, .limited),
             (#"<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "x">"#, .limited),
             (#"<!DOCTYPE html PUBLIC "html">"#, .quirks),
             ("<!DOCTYPE svg>", .quirks),
