@@ -14,7 +14,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "WHATWG HTML Server Sent Events", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Cross Origin Opener Policy", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Tokenizer", package: "whatwg-html")`
-- `.product(name: "WHATWG HTML Render", package: "whatwg-html")`
+- `.product(name: "WHATWG HTML Render", package: "whatwg-html")`, which needs `traits: ["Render"]` on the `.package` line
 - `.product(name: "WHATWG HTML Render SwiftUI WebKit", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Render Test Support", package: "whatwg-html")`
 
@@ -709,6 +709,47 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG.HTML.Form.Data.File` (struct)
 - `WHATWG.HTML.Form.Data.File.MIMEType` (enum)
 - `WHATWG.HTML.Form.Data.Value` (enum)
+
+### WHATWG_HTML_Render
+
+- `WHATWG.HTML.Builder` (typealias)
+- `WHATWG.HTML.Context` (struct)
+- `WHATWG.HTML.Context.Attributes` (struct)
+- `WHATWG.HTML.Context.Styles` (typealias)
+- `WHATWG.HTML.Doctype` (struct)
+- `WHATWG.HTML.Document` (struct)
+- `WHATWG.HTML.Document.Protocol` (typealias)
+- `WHATWG.HTML.Empty` (typealias)
+- `WHATWG.HTML.Erased` (struct)
+- `WHATWG.HTML.Erased.Body` (typealias)
+- `WHATWG.HTML.ForEach` (typealias)
+- `WHATWG.HTML.Group` (typealias)
+- `WHATWG.HTML.Listening` (struct)
+- `WHATWG.HTML.Listening.Body` (typealias)
+- `WHATWG.HTML.Pseudo` (struct)
+- `WHATWG.HTML.Raw` (struct)
+- `WHATWG.HTML.Raw.Body` (typealias)
+- `WHATWG.HTML.Render` (enum)
+- `WHATWG.HTML.Render.Configuration` (struct)
+- `WHATWG.HTML.Render.Configuration.Error` (struct)
+- `WHATWG.HTML.Script.Element.Filled` (struct)
+- `WHATWG.HTML.Selector` (struct)
+- `WHATWG.HTML.Style.Rule` (struct)
+- `WHATWG.HTML.Style.Rule.At` (struct)
+- `WHATWG.HTML.Style.Rule.At.Media` (typealias)
+- `WHATWG.HTML.Style.Rule.Context` (struct)
+- `WHATWG.HTML.Styled` (struct)
+- `WHATWG.HTML.Styled.Body` (typealias)
+- `WHATWG.HTML.Tag` (struct)
+- `WHATWG.HTML.Tag.Element` (struct)
+- `WHATWG.HTML.Tag.Element.Body` (typealias)
+- `WHATWG.HTML.Text` (struct)
+- `WHATWG.HTML.Text.Body` (typealias)
+- `WHATWG.HTML.View` (protocol)
+
+### WHATWG_HTML_Render_Test_Support
+
+- `Declared` (struct)
 
 ### WHATWG_HTML_Server_Sent_Events
 
