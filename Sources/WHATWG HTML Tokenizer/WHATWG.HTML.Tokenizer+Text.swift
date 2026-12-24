@@ -4,6 +4,9 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func textState(_ character: UInt8?) {
         guard let character else {
+            if state == .section {
+                report(.eofInCDATA)
+            }
             endOfFile()
             return
         }
@@ -24,14 +27,43 @@ extension WHATWG.HTML.Tokenizer {
         case (.scriptData, UInt8(ascii: "<")):
             state = .scriptDataLessThanSign
 
+        case (.section, UInt8(ascii: "]")):
+            state = .sectionBracket
+
+        case (.section, 0x00):
+            emit(character)
+
         case (.data, 0x00):
+            report(.unexpectedNullCharacter)
             emit(character)
 
         case (_, 0x00):
+            report(.unexpectedNullCharacter)
             emit(Self.replacement)
 
         default:
             emit(character)
+        }
+    }
+
+    mutating func sectionState(_ character: UInt8?) {
+        switch (state, character) {
+        case (.sectionBracket, UInt8(ascii: "]")):
+            state = .sectionEnd
+
+        case (.sectionBracket, _):
+            emit(UInt8(ascii: "]"))
+            reconsume(in: .section)
+
+        case (_, UInt8(ascii: "]")):
+            emit(UInt8(ascii: "]"))
+
+        case (_, UInt8(ascii: ">")):
+            state = .data
+
+        default:
+            emit(Array("]]".utf8))
+            reconsume(in: .section)
         }
     }
 

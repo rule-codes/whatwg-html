@@ -1,0 +1,71 @@
+#if Tree
+    import WHATWG_DOM
+    import WHATWG_DOM_Forest
+    import WHATWG_HTML
+    import WHATWG_HTML_Tokenizer
+
+    extension WHATWG.HTML.Parser.Builder {
+
+        mutating func foreign(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
+            switch event {
+            case .null:
+                report()
+                insert("\u{FFFD}")
+
+            case .characters:
+                isFramesetAllowed = false
+                return annotate(event)
+
+            case .space, .comment, .instruction:
+                return annotate(event)
+
+            case .doctype:
+                report()
+
+            case .start(let tag) where tag.breaksOut:
+                return breakOut()
+
+            case .end(let tag) where tag.name == "br" || tag.name == "p":
+                return breakOut()
+
+            case .start(let tag):
+                openForeign(tag, adjusted?.namespace)
+                if tag.selfClosing {
+                    stack.pop()
+                    isAcknowledged = true
+                }
+
+            case .end(let tag):
+                return endForeign(tag)
+
+            case .finish:
+                break
+            }
+            return .done
+        }
+
+        private mutating func breakOut() -> WHATWG.HTML.Parser.Step {
+            report()
+            stack.pop(through: stack.island + 1)
+            return .direct
+        }
+
+        private mutating func endForeign(_ tag: WHATWG.HTML.Token.Tag) -> WHATWG.HTML.Parser.Step {
+            if let current = stack.current, !current.name.matches(tag.name) {
+                report()
+            }
+            var position = stack.elements.count
+            guard position > 1 else { return .done }
+            while position > 0 {
+                position -= 1
+                let element = stack.elements[position]
+                if element.space == .html { return .direct }
+                if element.name.matches(tag.name) {
+                    stack.pop(through: position)
+                    return .done
+                }
+            }
+            return .done
+        }
+    }
+#endif

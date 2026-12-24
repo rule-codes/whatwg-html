@@ -32,9 +32,22 @@ let package = Package(
             name: "WHATWG HTML Tokenizer",
             targets: ["WHATWG HTML Tokenizer"]
         ),
+        .library(
+            name: "WHATWG HTML Tree",
+            targets: ["WHATWG HTML Tree"]
+        ),
+    ],
+    traits: [
+        .trait(
+            name: "Tree",
+            description: "WHATWG HTML Tree: a document or fragment parsed into nodes, and nodes written as HTML"
+        )
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/whatwg", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-dom", branch: "main", traits: ["Forest"]),
+        .package(url: "https://github.com/rule-codes/whatwg-encoding", branch: "main", traits: ["Multibyte"]),
+        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-2045", branch: "main", traits: ["Coder"]),
         .package(url: "https://github.com/rule-codes/iso-8601-1", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
@@ -103,6 +116,57 @@ let package = Package(
                 .target(name: "WHATWG HTML")
             ]
         ),
+        .target(
+            name: "WHATWG HTML Tree",
+            dependencies: [
+                .target(name: "WHATWG HTML"),
+                .target(name: "WHATWG HTML Tokenizer"),
+                .product(
+                    name: "Byte",
+                    package: "byte",
+                    condition: .when(traits: ["Tree"])
+                ),
+                .product(
+                    name: "WHATWG DOM",
+                    package: "whatwg-dom",
+                    condition: .when(traits: ["Tree"])
+                ),
+                .product(
+                    name: "WHATWG DOM Forest",
+                    package: "whatwg-dom",
+                    condition: .when(traits: ["Tree"])
+                ),
+                .product(
+                    name: "WHATWG Encoding",
+                    package: "whatwg-encoding",
+                    condition: .when(traits: ["Tree"])
+                ),
+            ]
+        ),
+        .testTarget(
+            name: "WHATWG HTML Tree Tests",
+            dependencies: [
+                .target(name: "WHATWG HTML"),
+                .target(name: "WHATWG HTML Tokenizer"),
+                .target(name: "WHATWG HTML Tree"),
+                .product(
+                    name: "WHATWG DOM",
+                    package: "whatwg-dom",
+                    condition: .when(traits: ["Tree"])
+                ),
+                .product(
+                    name: "WHATWG DOM Forest",
+                    package: "whatwg-dom",
+                    condition: .when(traits: ["Tree"])
+                ),
+                .product(
+                    name: "WHATWG Encoding",
+                    package: "whatwg-encoding",
+                    condition: .when(traits: ["Tree"])
+                ),
+            ],
+            resources: [.copy("Fixtures")]
+        ),
         .testTarget(
             name: "WHATWG HTML Tests",
             dependencies: [
@@ -120,7 +184,8 @@ let package = Package(
                     package: "standard-library-extensions"
                 ),
                 .product(name: "Stream Test Support", package: "stream"),
-            ]
+            ],
+            resources: [.copy("Fixtures")]
         ),
     ],
     swiftLanguageModes: [.v6]

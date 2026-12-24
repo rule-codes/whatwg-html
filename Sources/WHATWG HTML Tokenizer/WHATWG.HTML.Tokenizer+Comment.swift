@@ -10,11 +10,17 @@ extension WHATWG.HTML.Tokenizer {
         } else if lookahead("doctype") {
             index += 7
             state = .doctype
-        } else if lookahead("[CDATA[") && input[index..<(index + 7)].elementsEqual("[CDATA[".utf8) {
+        } else if input[index...].starts(with: "[CDATA[".utf8) {
             index += 7
+            guard sections == .forbidden else {
+                state = .section
+                return
+            }
+            report(.cdataInHTMLContent)
             comment = Array("[CDATA[".utf8)
             state = .bogusComment
         } else {
+            report(.incorrectlyOpenedComment, at: index)
             state = .bogusComment
         }
     }
@@ -35,6 +41,9 @@ extension WHATWG.HTML.Tokenizer {
                 reconsume(in: .comment)
 
             default:
+                if state != .bogusComment {
+                    report(.eofInComment)
+                }
                 emitComment()
                 endOfFile()
             }
@@ -64,6 +73,7 @@ extension WHATWG.HTML.Tokenizer {
                 state = .commentEndDash
 
             case 0x00:
+                report(.unexpectedNullCharacter)
                 comment.append(contentsOf: Self.replacement)
 
             default:
@@ -79,6 +89,7 @@ extension WHATWG.HTML.Tokenizer {
             state = .data
 
         case 0x00:
+            report(.unexpectedNullCharacter)
             comment.append(contentsOf: Self.replacement)
 
         default:
@@ -92,6 +103,7 @@ extension WHATWG.HTML.Tokenizer {
             state = state == .commentStart ? .commentStartDash : .commentEnd
 
         case UInt8(ascii: ">"):
+            report(.abruptClosingOfEmptyComment)
             emitComment()
             state = .data
 
@@ -122,6 +134,9 @@ extension WHATWG.HTML.Tokenizer {
             reconsume(in: .commentEndDash)
 
         case (.commentLessThanSignBangDashDash, _):
+            if character != UInt8(ascii: ">") {
+                report(.nestedComment)
+            }
             reconsume(in: .commentEnd)
 
         default:
@@ -139,6 +154,9 @@ extension WHATWG.HTML.Tokenizer {
             reconsume(in: .comment)
 
         case (.commentEnd, UInt8(ascii: ">")), (.commentEndBang, UInt8(ascii: ">")):
+            if state == .commentEndBang {
+                report(.incorrectlyClosedComment)
+            }
             emitComment()
             state = .data
 

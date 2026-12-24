@@ -6,13 +6,22 @@ extension WHATWG.HTML.Tokenizer: Swift.Sequence, Swift.IteratorProtocol {
         while tokens.isEmpty, !finished {
             step()
         }
-        return tokens.isEmpty ? nil : tokens.removeFirst()
+        guard !tokens.isEmpty else {
+            range = original(input.count)..<original(input.count)
+            return nil
+        }
+        let next = tokens.removeFirst()
+        range = next.range
+        return next.token
     }
 }
 
 extension WHATWG.HTML.Tokenizer {
 
     mutating func step() {
+        if state.startsConstruct {
+            mark = index
+        }
         switch state {
         case .markupDeclarationOpen:
             markupDeclarationOpen()
@@ -32,8 +41,11 @@ extension WHATWG.HTML.Tokenizer {
         let character: UInt8? = index < input.count ? input[index] : nil
         index += 1
         switch state {
-        case .data, .rcdata, .rawtext, .scriptData, .plaintext:
+        case .data, .rcdata, .rawtext, .scriptData, .plaintext, .section:
             textState(character)
+
+        case .sectionBracket, .sectionEnd:
+            sectionState(character)
 
         case .rcdataLessThanSign, .rawtextLessThanSign, .scriptDataLessThanSign:
             lessThanSignState(character)

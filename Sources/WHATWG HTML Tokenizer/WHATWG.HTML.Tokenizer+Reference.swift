@@ -38,6 +38,9 @@ extension WHATWG.HTML.Tokenizer {
                     emit(character)
                 }
             } else {
+                if character == UInt8(ascii: ";") {
+                    report(.unknownNamedCharacterReference)
+                }
                 reconsume(in: returnState)
             }
 
@@ -55,6 +58,7 @@ extension WHATWG.HTML.Tokenizer {
             if let character, Self.digit(character, hexadecimal: hexadecimal) != nil {
                 reconsume(in: hexadecimal ? .hexadecimalCharacterReference : .decimalCharacterReference)
             } else {
+                report(.absenceOfDigitsInNumericCharacterReference)
                 flushReference()
                 reconsume(in: returnState)
             }
@@ -67,6 +71,7 @@ extension WHATWG.HTML.Tokenizer {
             } else if character == UInt8(ascii: ";") {
                 state = .numericCharacterReferenceEnd
             } else {
+                report(.missingSemicolonAfterCharacterReference)
                 reconsume(in: .numericCharacterReferenceEnd)
             }
         }
@@ -97,6 +102,9 @@ extension WHATWG.HTML.Tokenizer {
         {
             flushReference()
         } else {
+            if matched.last != UInt8(ascii: ";") {
+                report(.missingSemicolonAfterCharacterReference, at: index)
+            }
             buffer = Array(match.characters.utf8)
             flushReference()
         }
@@ -106,10 +114,24 @@ extension WHATWG.HTML.Tokenizer {
     mutating func numericCharacterReferenceEnd() {
         var value = code
         switch value {
-        case 0, 0xD800...0xDFFF, 0x11_0000...:
+        case 0:
+            report(.nullCharacterReference, at: index)
             value = 0xFFFD
 
-        case 0x80...0x9F:
+        case 0xD800...0xDFFF:
+            report(.surrogateCharacterReference, at: index)
+            value = 0xFFFD
+
+        case 0x11_0000...:
+            report(.characterReferenceOutsideUnicodeRange, at: index)
+            value = 0xFFFD
+
+        case _ where Self.isNoncharacter(value):
+            report(.noncharacterCharacterReference, at: index)
+
+        case _ where value == 0x0D || Self.isControl(value):
+            report(.controlCharacterReference, at: index)
+            guard 0x80...0x9F ~= value else { break }
             value = Self.windows1252[Int(value - 0x80)] ?? value
 
         default:

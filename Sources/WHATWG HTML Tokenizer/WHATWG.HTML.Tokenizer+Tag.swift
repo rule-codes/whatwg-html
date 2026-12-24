@@ -12,6 +12,7 @@ extension WHATWG.HTML.Tokenizer {
 
         case .tagName:
             guard let character else {
+                report(.eofInTag)
                 endOfFile()
                 return
             }
@@ -22,6 +23,7 @@ extension WHATWG.HTML.Tokenizer {
             } else if character == UInt8(ascii: ">") {
                 emitTag()
             } else if character == 0x00 {
+                report(.unexpectedNullCharacter)
                 tagName.append(contentsOf: Self.replacement)
             } else {
                 tagName.append(Self.lowercased(character))
@@ -29,6 +31,7 @@ extension WHATWG.HTML.Tokenizer {
 
         default:
             guard let character else {
+                report(.eofInTag)
                 endOfFile()
                 return
             }
@@ -36,6 +39,7 @@ extension WHATWG.HTML.Tokenizer {
                 tagSelfClosing = true
                 emitTag()
             } else {
+                report(.unexpectedSolidusInTag)
                 reconsume(in: .beforeAttributeName)
             }
         }
@@ -43,6 +47,7 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func tagOpen(_ character: UInt8?) {
         guard let character else {
+            report(.eofBeforeTagName)
             emit(UInt8(ascii: "<"))
             endOfFile()
             return
@@ -63,6 +68,7 @@ extension WHATWG.HTML.Tokenizer {
             reconsume(in: .tagName)
 
         default:
+            report(.invalidFirstCharacterOfTagName)
             emit(UInt8(ascii: "<"))
             reconsume(in: .data)
         }
@@ -70,6 +76,7 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func endTagOpen(_ character: UInt8?) {
         guard let character else {
+            report(.eofBeforeTagName)
             emit(Array("</".utf8))
             endOfFile()
             return
@@ -78,8 +85,10 @@ extension WHATWG.HTML.Tokenizer {
             startTag(end: true)
             reconsume(in: .tagName)
         } else if character == UInt8(ascii: ">") {
+            report(.missingEndTagName)
             state = .data
         } else {
+            report(.invalidFirstCharacterOfTagName)
             comment = []
             reconsume(in: .bogusComment)
         }
@@ -94,6 +103,7 @@ extension WHATWG.HTML.Tokenizer {
             }
             if Self.isWhitespace(character) { return }
             if character == UInt8(ascii: "=") {
+                report(.unexpectedEqualsSignBeforeAttributeName)
                 startAttribute(name: [character])
                 state = .attributeName
             } else {
@@ -105,19 +115,30 @@ extension WHATWG.HTML.Tokenizer {
             guard let character, !Self.isWhitespace(character), character != UInt8(ascii: "/"),
                 character != UInt8(ascii: ">")
             else {
+                nameAttribute()
                 reconsume(in: .afterAttributeName)
                 return
             }
-            if character == UInt8(ascii: "=") {
+            switch character {
+            case UInt8(ascii: "="):
+                nameAttribute()
                 state = .beforeAttributeValue
-            } else if character == 0x00 {
+
+            case 0x00:
+                report(.unexpectedNullCharacter)
                 attribute?.name.append(contentsOf: Self.replacement)
-            } else {
+
+            case UInt8(ascii: "\""), UInt8(ascii: "'"), UInt8(ascii: "<"):
+                report(.unexpectedCharacterInAttributeName)
+                attribute?.name.append(character)
+
+            default:
                 attribute?.name.append(Self.lowercased(character))
             }
 
         case .afterAttributeName:
             guard let character else {
+                report(.eofInTag)
                 endOfFile()
                 return
             }
@@ -147,6 +168,7 @@ extension WHATWG.HTML.Tokenizer {
                 state = .attributeValueSingleQuoted
 
             case UInt8(ascii: ">"):
+                report(.missingAttributeValue)
                 emitTag()
 
             default:
@@ -155,6 +177,7 @@ extension WHATWG.HTML.Tokenizer {
 
         case .afterAttributeValueQuoted:
             guard let character else {
+                report(.eofInTag)
                 endOfFile()
                 return
             }
@@ -165,6 +188,7 @@ extension WHATWG.HTML.Tokenizer {
             } else if character == UInt8(ascii: ">") {
                 emitTag()
             } else {
+                report(.missingWhitespaceBetweenAttributes)
                 reconsume(in: .beforeAttributeName)
             }
 
@@ -175,6 +199,7 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func attributeValue(_ character: UInt8?) {
         guard let character else {
+            report(.eofInTag)
             endOfFile()
             return
         }
@@ -193,7 +218,14 @@ extension WHATWG.HTML.Tokenizer {
             state = .beforeAttributeName
 
         case (_, 0x00):
+            report(.unexpectedNullCharacter)
             attribute?.value.append(contentsOf: Self.replacement)
+
+        case (.attributeValueUnquoted, UInt8(ascii: "\"")), (.attributeValueUnquoted, UInt8(ascii: "'")),
+            (.attributeValueUnquoted, UInt8(ascii: "<")), (.attributeValueUnquoted, UInt8(ascii: "=")),
+            (.attributeValueUnquoted, UInt8(ascii: "`")):
+            report(.unexpectedCharacterInUnquotedAttributeValue)
+            attribute?.value.append(character)
 
         default:
             attribute?.value.append(character)

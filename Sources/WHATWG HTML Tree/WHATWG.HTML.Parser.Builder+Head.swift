@@ -1,0 +1,328 @@
+#if Tree
+    import WHATWG_DOM
+    import WHATWG_DOM_Forest
+    import WHATWG_HTML
+    import WHATWG_Encoding
+    import WHATWG_HTML_Tokenizer
+
+    extension WHATWG.HTML.Parser.Builder {
+
+        mutating func initial(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
+            switch event {
+            case .space:
+                break
+
+            case .comment(let data):
+                insert(comment: data, at: WHATWG.HTML.Parser.Location(root))
+
+            case .instruction(let instruction):
+                insert(instruction, at: WHATWG.HTML.Parser.Location(root))
+
+            case .doctype(let doctype):
+                insert(doctype)
+                mode = .beforeHTML
+
+            default:
+                report()
+                tree.forest.set(.quirks, of: root)
+                mode = .beforeHTML
+                return .again
+            }
+            return .done
+        }
+
+        private mutating func insert(_ doctype: WHATWG.HTML.Token.Doctype) {
+            let name = doctype.name ?? ""
+            let system = doctype.systemIdentifier
+            if name != "html" || doctype.publicIdentifier != nil || (system != nil && system != "about:legacy-compat") {
+                report()
+            }
+            do throws(WHATWG.DOM.Error) {
+                let content = try WHATWG.DOM.Doctype(
+                    name,
+                    publicID: doctype.publicIdentifier ?? "",
+                    systemID: system ?? ""
+                )
+                insert(tree.forest.create(content, in: root), at: WHATWG.HTML.Parser.Location(root))
+            } catch {
+                report()
+            }
+            tree.forest.set(doctype.mode, of: root)
+        }
+
+        mutating func beforeHTML(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
+            switch event {
+            case .space:
+                return .done
+
+            case .doctype:
+                return reported()
+
+            case .comment(let data):
+                insert(comment: data, at: WHATWG.HTML.Parser.Location(root))
+                return .done
+
+            case .instruction(let instruction):
+                insert(instruction, at: WHATWG.HTML.Parser.Location(root))
+                return .done
+
+            case .start(let tag) where tag.name == "html":
+                open(tag)
+                mode = .beforeHead
+                return .done
+
+            case .end(let tag) where !Self.reopening.contains(tag.name):
+                return reported()
+
+            default:
+                open("html")
+                mode = .beforeHead
+                return .again
+            }
+        }
+
+        mutating func beforeHead(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
+            switch event {
+            case .space:
+                return .done
+
+            case .doctype:
+                return reported()
+
+            case .comment, .instruction:
+                return annotate(event)
+
+            case .start(let tag) where tag.name == "html":
+                return inBody(event)
+
+            case .start(let tag) where tag.name == "head":
+                head = open(tag)
+                mode = .inHead
+                return .done
+
+            case .end(let tag) where !Self.reopening.contains(tag.name):
+                return reported()
+
+            default:
+                head = open("head")
+                mode = .inHead
+                return .again
+            }
+        }
+
+        mutating func annotate(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
+            switch event {
+            case .comment(let data): insert(comment: data)
+            case .instruction(let instruction): insert(instruction)
+            case .space(let text), .characters(let text): insert(text)
+            case .doctype, .start, .end, .null, .finish: break
+            }
+            return .done
+        }
+
+        mutating func inHead(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
+            switch event {
+            case .space, .comment, .instruction:
+                return annotate(event)
+
+            case .doctype:
+                return reported()
+
+            case .start(let tag):
+                return startInHead(tag, event)
+
+            case .end(let tag) where tag.name == "template":
+                closeTemplate()
+                return .done
+
+            case .end(let tag) where tag.name != "head" && !Self.reopening.contains(tag.name):
+                return reported()
+
+            case .end(let tag) where tag.name == "head":
+                stack.pop()
+                mode = .afterHead
+                return .done
+
+            default:
+                stack.pop()
+                mode = .afterHead
+                return .again
+            }
+        }
+
+        private mutating func startInHead(
+            _ tag: WHATWG.HTML.Token.Tag,
+            _ event: WHATWG.HTML.Parser.Event
+        ) -> WHATWG.HTML.Parser.Step {
+            switch tag.name {
+            case "html":
+                return inBody(event)
+
+            case "base", "basefont", "bgsound", "link":
+                openVoid(tag)
+
+            case "meta":
+                openVoid(tag)
+                declareEncoding(tag)
+
+            case "title":
+                openText(tag, .rcdata)
+
+            case "noframes", "style":
+                openText(tag, .rawtext)
+
+            case "noscript" where scripting == .enabled:
+                openText(tag, .rawtext)
+
+            case "noscript":
+                open(tag)
+                mode = .inHeadNoscript
+
+            case "script":
+                openText(tag, .script)
+
+            case "template":
+                open(tag)
+                formatting.append(nil)
+                isFramesetAllowed = false
+                mode = .inTemplate
+                templates.append(.inTemplate)
+
+            case "head":
+                return reported()
+
+            default:
+                stack.pop()
+                mode = .afterHead
+                return .again
+            }
+            return .done
+        }
+
+        private mutating func declareEncoding(_ tag: WHATWG.HTML.Token.Tag) {
+            guard sniffed?.confidence == .tentative else { return }
+            if let label = tag[attribute: "charset"], let found = WHATWG.Encoding.Encoding(label: label) {
+                change = sniffed?.change(to: found)
+            } else if tag[attribute: "http-equiv"]?.matches("content-type") ?? false,
+                let content = tag[attribute: "content"], let found = WHATWG.Encoding.Encoding(content: content.utf8)
+            {
+                change = sniffed?.change(to: found)
+            }
+        }
+
+        private mutating func closeTemplate() {
+            guard let position = stack.last("template") else {
+                report()
+                return
+            }
+            closeImpliedThoroughly()
+            if !isCurrent("template") {
+                report()
+            }
+            stack.pop(through: position)
+            clearFormatting()
+            templates.removeLast()
+            resetMode()
+        }
+
+        mutating func inHeadNoscript(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
+            switch event {
+            case .doctype:
+                return reported()
+
+            case .start(let tag) where tag.name == "html":
+                return inBody(event)
+
+            case .end(let tag) where tag.name == "noscript":
+                stack.pop()
+                mode = .inHead
+                return .done
+
+            case .space, .comment, .instruction:
+                return inHead(event)
+
+            case .start(let tag) where Self.metadata.contains(tag.name):
+                return inHead(event)
+
+            case .start(let tag) where tag.name == "head" || tag.name == "noscript":
+                return reported()
+
+            case .end(let tag) where tag.name != "br":
+                return reported()
+
+            default:
+                report()
+                stack.pop()
+                mode = .inHead
+                return .again
+            }
+        }
+
+        mutating func afterHead(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
+            switch event {
+            case .space, .comment, .instruction:
+                return annotate(event)
+
+            case .doctype:
+                return reported()
+
+            case .start(let tag):
+                return startAfterHead(tag, event)
+
+            case .end(let tag) where tag.name == "template":
+                return inHead(event)
+
+            case .end(let tag) where !Self.reopening.contains(tag.name) || tag.name == "head":
+                return reported()
+
+            default:
+                open("body")
+                isFramesetAllowed = true
+                mode = .inBody
+                return .again
+            }
+        }
+
+        private mutating func startAfterHead(
+            _ tag: WHATWG.HTML.Token.Tag,
+            _ event: WHATWG.HTML.Parser.Event
+        ) -> WHATWG.HTML.Parser.Step {
+            switch tag.name {
+            case "html":
+                return inBody(event)
+
+            case "body":
+                open(tag)
+                isFramesetAllowed = false
+                mode = .inBody
+                return .done
+
+            case "frameset":
+                open(tag)
+                mode = .inFrameset
+                return .done
+
+            case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "template", "title":
+                report()
+                guard let head else { return .done }
+                stack.push(WHATWG.HTML.Parser.Opened(head, "head", .html, integration: nil))
+                let step = inHead(event)
+                stack.remove(head)
+                return step
+
+            case "head":
+                return reported()
+
+            default:
+                open("body")
+                isFramesetAllowed = true
+                mode = .inBody
+                return .again
+            }
+        }
+
+        static let reopening: Set<String> = ["head", "body", "html", "br"]
+
+        static let metadata: Set<String> = ["basefont", "bgsound", "link", "meta", "noframes", "style"]
+    }
+#endif

@@ -28,33 +28,56 @@ extension WHATWG.HTML.Tokenizer {
         isUppercase(byte) ? byte + 0x20 : byte
     }
 
+    static func isNoncharacter(_ value: UInt32) -> Bool {
+        0xFDD0...0xFDEF ~= value || value & 0xFFFE == 0xFFFE
+    }
+
+    static func isControl(_ value: UInt32) -> Bool {
+        switch value {
+        case 0x00, 0x09, 0x0A, 0x0C, 0x0D: false
+        case ..<0x20, 0x7F...0x9F: true
+        default: false
+        }
+    }
+
     mutating func reconsume(in next: State) {
         index -= 1
         state = next
     }
 
     mutating func emit(_ bytes: [UInt8]) {
+        extendText()
         text.append(contentsOf: bytes)
     }
 
     mutating func emit(_ byte: UInt8) {
+        extendText()
         text.append(byte)
     }
 
     mutating func emit(_ token: WHATWG.HTML.Token) {
-        flushText()
-        tokens.append(token)
+        flushText(before: mark)
+        tokens.append((token, original(mark)..<original(index)))
     }
 
-    mutating func flushText() {
+    mutating func extendText() {
+        if text.isEmpty {
+            textStart = mark
+        }
+        textEnd = index
+    }
+
+    mutating func flushText(before end: Int) {
         guard !text.isEmpty else { return }
-        tokens.append(.text(String(decoding: text, as: UTF8.self)))
+        let range = original(textStart)..<original(Swift.min(textEnd, end))
+        tokens.append((.text(String(decoding: text, as: UTF8.self)), range))
         text.removeAll(keepingCapacity: true)
     }
 
     mutating func endOfFile() {
-        flushText()
+        flushText(before: input.count)
         finished = true
+        reportInput()
     }
 
     mutating func startTag(end: Bool) {
@@ -62,6 +85,7 @@ extension WHATWG.HTML.Tokenizer {
         tagIsEnd = end
         tagSelfClosing = false
         attributes = []
+        attributeNames = []
         attribute = nil
     }
 
@@ -70,32 +94,44 @@ extension WHATWG.HTML.Tokenizer {
         attribute = (name: name, value: [])
     }
 
+    mutating func nameAttribute() {
+        guard let name = attribute?.name, !attributeNames.insert(name).inserted else { return }
+        report(.duplicateAttribute)
+        isDuplicate = true
+    }
+
     mutating func commitAttribute() {
-        if let attribute {
+        if let attribute, !isDuplicate {
             attributes.append(attribute)
         }
+        isDuplicate = false
         attribute = nil
     }
 
     mutating func emitTag() {
         commitAttribute()
-        var kept: [WHATWG.HTML.Token.Attribute] = []
-        var names: Set<String> = []
-        for attribute in attributes {
-            let name = String(decoding: attribute.name, as: UTF8.self)
-            if names.insert(name).inserted {
-                kept.append(.init(name: name, value: String(decoding: attribute.value, as: UTF8.self)))
-            }
+        let kept = attributes.map { attribute in
+            WHATWG.HTML.Token.Attribute(
+                name: String(decoding: attribute.name, as: UTF8.self),
+                value: String(decoding: attribute.value, as: UTF8.self)
+            )
         }
         let name = String(decoding: tagName, as: UTF8.self)
         let tag = WHATWG.HTML.Token.Tag(name: name, attributes: kept, selfClosing: tagSelfClosing)
         state = .data
         if tagIsEnd {
+            if !kept.isEmpty {
+                report(.endTagWithAttributes)
+            }
+            if tagSelfClosing {
+                report(.endTagWithTrailingSolidus)
+            }
             emit(.end(tag))
             return
         }
         emit(.start(tag))
         lastStartTagName = tagName
+        guard switching == .automatic else { return }
         switch name {
         case "title", "textarea":
             state = .rcdata

@@ -7,6 +7,7 @@ extension WHATWG.HTML.Tokenizer {
             if state == .afterProcessingInstructionTarget {
                 reconsume(in: .processingInstructionData)
             } else {
+                report(.eofInProcessingInstruction)
                 endOfFile()
             }
             return
@@ -16,6 +17,7 @@ extension WHATWG.HTML.Tokenizer {
             if Self.isAlpha(character) || character == UInt8(ascii: "_") {
                 reconsume(in: .processingInstructionTarget)
             } else {
+                report(.invalidFirstCharacterOfProcessingInstructionTarget)
                 bufferToComment()
             }
 
@@ -53,6 +55,7 @@ extension WHATWG.HTML.Tokenizer {
         if Self.isWhitespace(character) || character == UInt8(ascii: "?") || character == UInt8(ascii: ">") {
             let target = buffer.map(Self.lowercased)
             if target == Array("xml".utf8) || target == Array("xml-stylesheet".utf8) {
+                report(.disallowedProcessingInstructionTarget)
                 bufferToComment()
             } else {
                 instructionData = []
@@ -61,6 +64,7 @@ extension WHATWG.HTML.Tokenizer {
         } else if Self.isAlphanumeric(character) || character == UInt8(ascii: "-") || character == UInt8(ascii: "_") {
             buffer.append(character)
         } else {
+            report(.invalidProcessingInstructionTarget)
             bufferToComment()
         }
     }

@@ -27,6 +27,7 @@ extension WHATWG.HTML.Tokenizer {
 
         default:
             guard let character else {
+                report(.eofInScriptHTMLCommentLikeText)
                 endOfFile()
                 return
             }
@@ -52,6 +53,7 @@ extension WHATWG.HTML.Tokenizer {
             emit(character)
 
         case 0x00:
+            report(.unexpectedNullCharacter)
             state = .scriptDataEscaped
             emit(Self.replacement)
 
@@ -96,6 +98,7 @@ extension WHATWG.HTML.Tokenizer {
 
         default:
             guard let character else {
+                report(.eofInScriptHTMLCommentLikeText)
                 endOfFile()
                 return
             }
@@ -122,6 +125,7 @@ extension WHATWG.HTML.Tokenizer {
             emit(character)
 
         case 0x00:
+            report(.unexpectedNullCharacter)
             state = .scriptDataDoubleEscaped
             emit(Self.replacement)
 

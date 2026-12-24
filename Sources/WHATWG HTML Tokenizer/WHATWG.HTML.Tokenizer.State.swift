@@ -85,5 +85,34 @@ extension WHATWG.HTML.Tokenizer {
         case hexadecimalCharacterReference
         case decimalCharacterReference
         case numericCharacterReferenceEnd
+        case section
+        case sectionBracket
+        case sectionEnd
+    }
+}
+
+extension WHATWG.HTML.Tokenizer.State {
+
+    init(_ content: WHATWG.HTML.Tokenizer.Content) {
+        self =
+            switch content {
+            case .data: .data
+            case .rcdata: .rcdata
+            case .rawtext: .rawtext
+            case .script: .scriptData
+            case .plaintext: .plaintext
+            case .section: .section
+            }
+    }
+
+    var startsConstruct: Bool {
+        switch self {
+        case .data, .rcdata, .rawtext, .scriptData, .plaintext, .section, .scriptDataEscaped, .scriptDataEscapedDash,
+            .scriptDataEscapedDashDash:
+            true
+
+        default:
+            false
+        }
     }
 }
