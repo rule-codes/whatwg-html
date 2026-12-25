@@ -66,16 +66,16 @@
                 insert(instruction, at: WHATWG.HTML.Parser.Location(root))
                 return .done
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 open(tag)
                 mode = .beforeHead
                 return .done
 
-            case .end(let tag) where !Self.reopening.contains(tag.name):
+            case .end(let tag) where !Self.reopening.contains(tag.name.known):
                 return reported()
 
             default:
-                open("html")
+                open(.html)
                 mode = .beforeHead
                 return .again
             }
@@ -92,19 +92,19 @@
             case .comment, .instruction:
                 return annotate(event)
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 return inBody(event)
 
-            case .start(let tag) where tag.name == "head":
+            case .start(let tag) where tag.name.known == .head:
                 head = open(tag)
                 mode = .inHead
                 return .done
 
-            case .end(let tag) where !Self.reopening.contains(tag.name):
+            case .end(let tag) where !Self.reopening.contains(tag.name.known):
                 return reported()
 
             default:
-                head = open("head")
+                head = open(.head)
                 mode = .inHead
                 return .again
             }
@@ -131,14 +131,14 @@
             case .start(let tag):
                 return startInHead(tag, event)
 
-            case .end(let tag) where tag.name == "template":
+            case .end(let tag) where tag.name.known == .template:
                 closeTemplate()
                 return .done
 
-            case .end(let tag) where tag.name != "head" && !Self.reopening.contains(tag.name):
+            case .end(let tag) where tag.name.known != .head && !Self.reopening.contains(tag.name.known):
                 return reported()
 
-            case .end(let tag) where tag.name == "head":
+            case .end(let tag) where tag.name.known == .head:
                 stack.pop()
                 mode = .afterHead
                 return .done
@@ -151,44 +151,44 @@
         }
 
         private mutating func startInHead(
-            _ tag: WHATWG.HTML.Token.Tag,
+            _ tag: WHATWG.HTML.Parser.Tag,
             _ event: WHATWG.HTML.Parser.Event
         ) -> WHATWG.HTML.Parser.Step {
-            switch tag.name {
-            case "html":
+            switch tag.name.known {
+            case .html:
                 return inBody(event)
 
-            case "base", "basefont", "bgsound", "link":
+            case .base, .basefont, .bgsound, .link:
                 openVoid(tag)
 
-            case "meta":
+            case .meta:
                 openVoid(tag)
                 declareEncoding(tag)
 
-            case "title":
+            case .title:
                 openText(tag, .rcdata)
 
-            case "noframes", "style":
+            case .noframes, .style:
                 openText(tag, .rawtext)
 
-            case "noscript" where scripting == .enabled:
+            case .noscript where scripting == .enabled:
                 openText(tag, .rawtext)
 
-            case "noscript":
+            case .noscript:
                 open(tag)
                 mode = .inHeadNoscript
 
-            case "script":
+            case .script:
                 openText(tag, .script)
 
-            case "template":
+            case .template:
                 open(tag)
                 formatting.append(nil)
                 isFramesetAllowed = false
                 mode = .inTemplate
                 templates.append(.inTemplate)
 
-            case "head":
+            case .head:
                 return reported()
 
             default:
@@ -199,7 +199,7 @@
             return .done
         }
 
-        private mutating func declareEncoding(_ tag: WHATWG.HTML.Token.Tag) {
+        private mutating func declareEncoding(_ tag: WHATWG.HTML.Parser.Tag) {
             guard sniffed?.confidence == .tentative else { return }
             if let label = tag[attribute: "charset"], let found = WHATWG.Encoding.Encoding(label: label) {
                 change = sniffed?.change(to: found)
@@ -211,12 +211,12 @@
         }
 
         private mutating func closeTemplate() {
-            guard let position = stack.last("template") else {
+            guard let position = stack.last(.template) else {
                 report()
                 return
             }
             closeImpliedThoroughly()
-            if !isCurrent("template") {
+            if !isCurrent(.template) {
                 report()
             }
             stack.pop(through: position)
@@ -230,10 +230,10 @@
             case .doctype:
                 return reported()
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 return inBody(event)
 
-            case .end(let tag) where tag.name == "noscript":
+            case .end(let tag) where tag.name.known == .noscript:
                 stack.pop()
                 mode = .inHead
                 return .done
@@ -241,13 +241,13 @@
             case .space, .comment, .instruction:
                 return inHead(event)
 
-            case .start(let tag) where Self.metadata.contains(tag.name):
+            case .start(let tag) where Self.metadata.contains(tag.name.known):
                 return inHead(event)
 
-            case .start(let tag) where tag.name == "head" || tag.name == "noscript":
+            case .start(let tag) where tag.name.known == .head || tag.name.known == .noscript:
                 return reported()
 
-            case .end(let tag) where tag.name != "br":
+            case .end(let tag) where tag.name.known != .br:
                 return reported()
 
             default:
@@ -269,14 +269,14 @@
             case .start(let tag):
                 return startAfterHead(tag, event)
 
-            case .end(let tag) where tag.name == "template":
+            case .end(let tag) where tag.name.known == .template:
                 return inHead(event)
 
-            case .end(let tag) where !Self.reopening.contains(tag.name) || tag.name == "head":
+            case .end(let tag) where !Self.reopening.contains(tag.name.known) || tag.name.known == .head:
                 return reported()
 
             default:
-                open("body")
+                open(.body)
                 isFramesetAllowed = true
                 mode = .inBody
                 return .again
@@ -284,45 +284,45 @@
         }
 
         private mutating func startAfterHead(
-            _ tag: WHATWG.HTML.Token.Tag,
+            _ tag: WHATWG.HTML.Parser.Tag,
             _ event: WHATWG.HTML.Parser.Event
         ) -> WHATWG.HTML.Parser.Step {
-            switch tag.name {
-            case "html":
+            switch tag.name.known {
+            case .html:
                 return inBody(event)
 
-            case "body":
+            case .body:
                 open(tag)
                 isFramesetAllowed = false
                 mode = .inBody
                 return .done
 
-            case "frameset":
+            case .frameset:
                 open(tag)
                 mode = .inFrameset
                 return .done
 
-            case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "template", "title":
+            case .base, .basefont, .bgsound, .link, .meta, .noframes, .script, .style, .template, .title:
                 report()
                 guard let head else { return .done }
-                stack.push(WHATWG.HTML.Parser.Opened(head, "head", .html, integration: nil))
+                stack.push(WHATWG.HTML.Parser.Opened(head, WHATWG.HTML.Parser.Name(.head), .html, integration: nil))
                 let step = inHead(event)
                 stack.remove(head)
                 return step
 
-            case "head":
+            case .head:
                 return reported()
 
             default:
-                open("body")
+                open(.body)
                 isFramesetAllowed = true
                 mode = .inBody
                 return .again
             }
         }
 
-        static let reopening: Set<String> = ["head", "body", "html", "br"]
+        static let reopening: WHATWG.HTML.Parser.Names = [.head, .body, .html, .br]
 
-        static let metadata: Set<String> = ["basefont", "bgsound", "link", "meta", "noframes", "style"]
+        static let metadata: WHATWG.HTML.Parser.Names = [.basefont, .bgsound, .link, .meta, .noframes, .style]
     }
 #endif

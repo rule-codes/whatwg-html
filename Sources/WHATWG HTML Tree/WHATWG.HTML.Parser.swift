@@ -68,7 +68,7 @@
                 node: fragment,
                 forms: builder.forms,
                 faults: builder.tokenizer.faults ?? [],
-                positions: builder.positions ?? [:]
+                positions: builder.positions ?? WHATWG.DOM.Node.Table()
             )
         }
 
@@ -90,7 +90,7 @@
                 encoding: sniffed?.encoding,
                 forms: builder.forms,
                 faults: builder.tokenizer.faults ?? [],
-                positions: builder.positions ?? [:]
+                positions: builder.positions ?? WHATWG.DOM.Node.Table()
             )
             return (document, builder.change)
         }

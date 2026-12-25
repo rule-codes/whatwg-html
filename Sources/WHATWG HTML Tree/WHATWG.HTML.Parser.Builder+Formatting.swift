@@ -6,7 +6,7 @@
 
     extension WHATWG.HTML.Parser.Builder {
 
-        mutating func format(_ node: WHATWG.DOM.Node, _ tag: WHATWG.HTML.Token.Tag) {
+        mutating func format(_ node: WHATWG.DOM.Node, _ tag: WHATWG.HTML.Parser.Tag) {
             var alike = 0
             var position = formatting.count
             var earliest = position
@@ -39,11 +39,11 @@
             while let entry = formatting.popLast(), entry != nil {}
         }
 
-        func formattingPosition(_ name: String) -> Int? {
+        func formattingPosition(_ name: WHATWG.HTML.Parser.Name.Known) -> Int? {
             var position = formatting.count
             while position > 0, let entry = formatting[position - 1] {
                 position -= 1
-                if entry.tag.name == name { return position }
+                if entry.tag.name.known == name { return position }
             }
             return nil
         }
@@ -52,14 +52,14 @@
             formatting.lastIndex { $0?.node == node }
         }
 
-        mutating func adopt(_ tag: WHATWG.HTML.Token.Tag) {
+        mutating func adopt(_ tag: WHATWG.HTML.Parser.Tag) {
             flush()
             if let current = stack.current, current.isHTML(tag.name), formattingPosition(of: current.node) == nil {
                 stack.pop()
                 return
             }
             for _ in 0..<8 {
-                guard let position = formattingPosition(tag.name), let entry = formatting[position] else {
+                guard let position = formattingPosition(tag.name.known), let entry = formatting[position] else {
                     endOther(tag)
                     return
                 }

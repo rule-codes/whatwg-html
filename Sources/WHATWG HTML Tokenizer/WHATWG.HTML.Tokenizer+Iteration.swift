@@ -3,14 +3,19 @@ public import WHATWG_HTML
 extension WHATWG.HTML.Tokenizer: Swift.Sequence, Swift.IteratorProtocol {
 
     public mutating func next() -> WHATWG.HTML.Token? {
+        if taken == tokens.count {
+            tokens.removeAll(keepingCapacity: true)
+            taken = 0
+        }
         while tokens.isEmpty, !finished {
             step()
         }
-        guard !tokens.isEmpty else {
+        guard taken < tokens.count else {
             range = original(input.count)..<original(input.count)
             return nil
         }
-        let next = tokens.removeFirst()
+        let next = tokens[taken]
+        taken += 1
         range = next.range
         start = next.start
         passed = next.seams

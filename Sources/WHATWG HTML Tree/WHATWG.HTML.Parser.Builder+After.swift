@@ -12,22 +12,22 @@
                 return inBody(event)
 
             case .start(let tag):
-                switch tag.name {
-                case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "template", "title":
+                switch tag.name.known {
+                case .base, .basefont, .bgsound, .link, .meta, .noframes, .script, .style, .template, .title:
                     return inHead(event)
 
-                case "caption", "colgroup", "tbody", "tfoot", "thead": return resume(in: .inTable)
-                case "col": return resume(in: .inColumnGroup)
-                case "tr": return resume(in: .inTableBody)
-                case "td", "th": return resume(in: .inRow)
+                case .caption, .colgroup, .tbody, .tfoot, .thead: return resume(in: .inTable)
+                case .col: return resume(in: .inColumnGroup)
+                case .tr: return resume(in: .inTableBody)
+                case .td, .th: return resume(in: .inRow)
                 default: return resume(in: .inBody)
                 }
 
             case .end(let tag):
-                return tag.name == "template" ? inHead(event) : reported()
+                return tag.name.known == .template ? inHead(event) : reported()
 
             case .finish:
-                guard let position = stack.last("template") else { return .done }
+                guard let position = stack.last(.template) else { return .done }
                 report()
                 stack.pop(through: position)
                 clearFormatting()
@@ -60,10 +60,10 @@
             case .doctype:
                 return reported()
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 return inBody(event)
 
-            case .end(let tag) where tag.name == "html":
+            case .end(let tag) where tag.name.known == .html:
                 guard context == nil else { return reported() }
                 stack.close(at: 0)
                 mode = .afterAfterBody
@@ -84,26 +84,26 @@
             case .space, .comment, .instruction:
                 return annotate(event)
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 return inBody(event)
 
-            case .start(let tag) where tag.name == "frameset":
+            case .start(let tag) where tag.name.known == .frameset:
                 open(tag)
                 return .done
 
-            case .end(let tag) where tag.name == "frameset":
+            case .end(let tag) where tag.name.known == .frameset:
                 guard stack.elements.count > 1 else { return reported() }
                 stack.pop()
-                if context == nil, !isCurrent("frameset") {
+                if context == nil, !isCurrent(.frameset) {
                     mode = .afterFrameset
                 }
                 return .done
 
-            case .start(let tag) where tag.name == "frame":
+            case .start(let tag) where tag.name.known == .frame:
                 openVoid(tag)
                 return .done
 
-            case .start(let tag) where tag.name == "noframes":
+            case .start(let tag) where tag.name.known == .noframes:
                 return inHead(event)
 
             case .finish:
@@ -119,15 +119,15 @@
             case .space, .comment, .instruction:
                 return annotate(event)
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 return inBody(event)
 
-            case .end(let tag) where tag.name == "html":
+            case .end(let tag) where tag.name.known == .html:
                 stack.close(at: 0)
                 mode = .afterAfterFrameset
                 return .done
 
-            case .start(let tag) where tag.name == "noframes":
+            case .start(let tag) where tag.name.known == .noframes:
                 return inHead(event)
 
             case .finish:
@@ -151,7 +151,7 @@
             case .doctype, .space:
                 return inBody(event)
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 return inBody(event)
 
             case .finish:
@@ -177,10 +177,10 @@
             case .doctype, .space:
                 return inBody(event)
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 return inBody(event)
 
-            case .start(let tag) where tag.name == "noframes":
+            case .start(let tag) where tag.name.known == .noframes:
                 return inHead(event)
 
             case .finish:

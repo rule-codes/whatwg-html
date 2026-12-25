@@ -37,41 +37,41 @@
         }
 
         private mutating func start(
-            _ tag: WHATWG.HTML.Token.Tag,
+            _ tag: WHATWG.HTML.Parser.Tag,
             _ event: WHATWG.HTML.Parser.Event
         ) -> WHATWG.HTML.Parser.Step {
-            switch tag.name {
-            case "html":
+            switch tag.name.known {
+            case .html:
                 report()
-                if stack.last("template") == nil, let first = stack.elements.first {
+                if stack.last(.template) == nil, let first = stack.elements.first {
                     merge(tag, into: first.node)
                 }
 
-            case "base", "basefont", "bgsound", "link", "meta", "noframes", "script", "style", "template", "title":
+            case .base, .basefont, .bgsound, .link, .meta, .noframes, .script, .style, .template, .title:
                 return inHead(event)
 
-            case "body":
+            case .body:
                 report()
-                guard stack.elements.count > 1, stack.elements[1].isHTML("body"), stack.last("template") == nil else { break }
+                guard stack.elements.count > 1, stack.elements[1].isHTML(.body), stack.last(.template) == nil else { break }
                 isFramesetAllowed = false
                 merge(tag, into: stack.elements[1].node)
 
-            case "frameset":
+            case .frameset:
                 report()
-                guard isFramesetAllowed, stack.elements.count > 1, stack.elements[1].isHTML("body") else { break }
+                guard isFramesetAllowed, stack.elements.count > 1, stack.elements[1].isHTML(.body) else { break }
                 flush()
                 tree.forest.remove(stack.elements[1].node)
                 stack.pop(through: 1)
                 open(tag)
                 mode = .inFrameset
 
-            case "address", "article", "aside", "blockquote", "center", "details", "dialog", "dir", "div", "dl",
-                "fieldset", "figcaption", "figure", "footer", "header", "hgroup", "main", "menu", "nav", "ol", "p",
-                "search", "section", "summary", "ul":
+            case .address, .article, .aside, .blockquote, .center, .details, .dialog, .dir, .div, .dl,
+                .fieldset, .figcaption, .figure, .footer, .header, .hgroup, .main, .menu, .nav, .ol, .p,
+                .search, .section, .summary, .ul:
                 closeParagraph()
                 open(tag)
 
-            case "h1", "h2", "h3", "h4", "h5", "h6":
+            case .h1, .h2, .h3, .h4, .h5, .h6:
                 closeParagraph()
                 if isCurrent(oneOf: Self.headings) {
                     report()
@@ -79,43 +79,43 @@
                 }
                 open(tag)
 
-            case "pre", "listing":
+            case .pre, .listing:
                 closeParagraph()
                 open(tag)
                 skipsNewline = true
                 isFramesetAllowed = false
 
-            case "form":
+            case .form:
                 openForm(tag)
 
-            case "li":
-                openItem(tag, closing: ["li"])
+            case .li:
+                openItem(tag, closing: [.li])
 
-            case "dd", "dt":
-                openItem(tag, closing: ["dd", "dt"])
+            case .dd, .dt:
+                openItem(tag, closing: [.dd, .dt])
 
-            case "plaintext":
+            case .plaintext:
                 closeParagraph()
                 open(tag)
                 tokenizer.enter(.plaintext)
 
-            case "a":
+            case .a:
                 openAnchor(tag)
 
-            case "b", "big", "code", "em", "font", "i", "s", "small", "strike", "strong", "tt", "u":
+            case .b, .big, .code, .em, .font, .i, .s, .small, .strike, .strong, .tt, .u:
                 reconstruct()
                 format(open(tag), tag)
 
-            case "nobr":
+            case .nobr:
                 reconstruct()
-                if stack.last("nobr", in: .element) != nil {
+                if stack.last(.nobr, in: .element) != nil {
                     report()
                     adopt(tag)
                     reconstruct()
                 }
                 format(open(tag), tag)
 
-            case "table":
+            case .table:
                 if tree.forest.mode(of: root) != .quirks {
                     closeParagraph()
                 }
@@ -123,21 +123,21 @@
                 isFramesetAllowed = false
                 mode = .inTable
 
-            case "image":
+            case .image:
                 report()
                 var tag = tag
-                tag.name = "img"
+                tag.name = WHATWG.HTML.Parser.Name(.img)
                 return start(tag, .start(tag))
 
-            case "caption", "col", "colgroup", "frame", "head", "tbody", "td", "tfoot", "th", "thead", "tr":
+            case .caption, .col, .colgroup, .frame, .head, .tbody, .td, .tfoot, .th, .thead, .tr:
                 report()
 
-            case "math":
+            case .math:
                 reconstruct()
                 openForeign(tag, .mathml)
                 closeForeign(tag)
 
-            case "svg":
+            case .svg:
                 reconstruct()
                 openForeign(tag, .svg)
                 closeForeign(tag)
@@ -148,10 +148,10 @@
             return .done
         }
 
-        private mutating func startContent(_ tag: WHATWG.HTML.Token.Tag) {
-            switch tag.name {
-            case "button":
-                if let position = stack.last("button", in: .element) {
+        private mutating func startContent(_ tag: WHATWG.HTML.Parser.Tag) {
+            switch tag.name.known {
+            case .button:
+                if let position = stack.last(.button, in: .element) {
                     report()
                     closeImplied()
                     stack.pop(through: position)
@@ -160,60 +160,60 @@
                 open(tag)
                 isFramesetAllowed = false
 
-            case "applet", "marquee", "object":
+            case .applet, .marquee, .object:
                 reconstruct()
                 open(tag)
                 formatting.append(nil)
                 isFramesetAllowed = false
 
-            case "area", "br", "embed", "img", "keygen", "wbr":
+            case .area, .br, .embed, .img, .keygen, .wbr:
                 reconstruct()
                 openVoid(tag)
                 isFramesetAllowed = false
 
-            case "param", "source", "track":
+            case .param, .source, .track:
                 openVoid(tag)
 
-            case "hr":
+            case .hr:
                 closeParagraph()
-                if stack.last("select", in: .element) != nil {
+                if stack.last(.select, in: .element) != nil {
                     closeImplied()
-                    if stack.last("option", in: .element) != nil || stack.last("optgroup", in: .element) != nil {
+                    if stack.last(.option, in: .element) != nil || stack.last(.optgroup, in: .element) != nil {
                         report()
                     }
                 }
                 openVoid(tag)
                 isFramesetAllowed = false
 
-            case "textarea":
+            case .textarea:
                 openText(tag, .rcdata)
                 skipsNewline = true
                 isFramesetAllowed = false
 
-            case "xmp":
+            case .xmp:
                 closeParagraph()
                 reconstruct()
                 isFramesetAllowed = false
                 openText(tag, .rawtext)
 
-            case "iframe":
+            case .iframe:
                 isFramesetAllowed = false
                 openText(tag, .rawtext)
 
-            case "noembed":
+            case .noembed:
                 openText(tag, .rawtext)
 
-            case "noscript" where scripting == .enabled:
+            case .noscript where scripting == .enabled:
                 openText(tag, .rawtext)
 
-            case "input", "select", "option", "optgroup":
+            case .input, .select, .option, .optgroup:
                 startControl(tag)
 
-            case "rb", "rtc", "rp", "rt":
-                let isBase = tag.name == "rb" || tag.name == "rtc"
-                if stack.last("ruby", in: .element) != nil {
-                    closeImplied(except: isBase ? "" : "rtc")
-                    if !isCurrent("ruby"), isBase || !isCurrent("rtc") {
+            case .rb, .rtc, .rp, .rt:
+                let isBase = tag.name.known == .rb || tag.name.known == .rtc
+                if stack.last(.ruby, in: .element) != nil {
+                    closeImplied(except: isBase ? nil : .rtc)
+                    if !isCurrent(.ruby), isBase || !isCurrent(.rtc) {
                         report()
                     }
                 }
@@ -225,21 +225,21 @@
             }
         }
 
-        private mutating func startControl(_ tag: WHATWG.HTML.Token.Tag) {
-            let select = stack.last("select", in: .element)
-            switch tag.name {
-            case "input", "select":
-                if context?.isHTML("select") ?? false {
+        private mutating func startControl(_ tag: WHATWG.HTML.Parser.Tag) {
+            let select = stack.last(.select, in: .element)
+            switch tag.name.known {
+            case .input, .select:
+                if context?.isHTML(.select) ?? false {
                     report()
                     return
                 }
                 if let select {
                     report()
                     stack.pop(through: select)
-                    if tag.name == "select" { return }
+                    if tag.name.known == .select { return }
                 }
                 reconstruct()
-                if tag.name == "select" {
+                if tag.name.known == .select {
                     open(tag)
                     isFramesetAllowed = false
                 } else {
@@ -251,12 +251,12 @@
 
             default:
                 if select != nil {
-                    closeImplied(except: tag.name == "option" ? "optgroup" : "")
-                    let hasGroup = tag.name == "optgroup" && stack.last("optgroup", in: .element) != nil
-                    if stack.last("option", in: .element) != nil || hasGroup {
+                    closeImplied(except: tag.name.known == .option ? .optgroup : nil)
+                    let hasGroup = tag.name.known == .optgroup && stack.last(.optgroup, in: .element) != nil
+                    if stack.last(.option, in: .element) != nil || hasGroup {
                         report()
                     }
-                } else if isCurrent("option") {
+                } else if isCurrent(.option) {
                     stack.pop()
                 }
                 reconstruct()
@@ -264,7 +264,7 @@
             }
         }
 
-        private mutating func openForm(_ tag: WHATWG.HTML.Token.Tag) {
+        private mutating func openForm(_ tag: WHATWG.HTML.Parser.Tag) {
             if form != nil, !isInTemplate {
                 report()
                 return
@@ -276,17 +276,17 @@
             }
         }
 
-        private mutating func openItem(_ tag: WHATWG.HTML.Token.Tag, closing names: Set<String>) {
+        private mutating func openItem(_ tag: WHATWG.HTML.Parser.Tag, closing names: WHATWG.HTML.Parser.Names) {
             isFramesetAllowed = false
             if let position = stack.last(oneOf: names), position >= stack.barrier {
-                close(to: position, except: stack.elements[position].name)
+                close(to: position, except: stack.elements[position].name.known)
             }
             closeParagraph()
             open(tag)
         }
 
-        private mutating func openAnchor(_ tag: WHATWG.HTML.Token.Tag) {
-            if let position = formattingPosition("a"), let existing = formatting[position] {
+        private mutating func openAnchor(_ tag: WHATWG.HTML.Parser.Tag) {
+            if let position = formattingPosition(.a), let existing = formatting[position] {
                 report()
                 adopt(tag)
                 if let left = formattingPosition(of: existing.node) {
@@ -298,70 +298,70 @@
             format(open(tag), tag)
         }
 
-        private mutating func closeForeign(_ tag: WHATWG.HTML.Token.Tag) {
+        private mutating func closeForeign(_ tag: WHATWG.HTML.Parser.Tag) {
             guard tag.selfClosing else { return }
             stack.pop()
             isAcknowledged = true
         }
 
         private mutating func end(
-            _ tag: WHATWG.HTML.Token.Tag,
+            _ tag: WHATWG.HTML.Parser.Tag,
             _ event: WHATWG.HTML.Parser.Event
         ) -> WHATWG.HTML.Parser.Step {
-            switch tag.name {
-            case "template":
+            switch tag.name.known {
+            case .template:
                 return inHead(event)
 
-            case "body", "html":
-                guard stack.last("body", in: .element) != nil else { return reported() }
+            case .body, .html:
+                guard stack.last(.body, in: .element) != nil else { return reported() }
                 reportUnclosed()
                 stack.close(at: 1)
                 mode = .afterBody
-                return tag.name == "html" ? .again : .done
+                return tag.name.known == .html ? .again : .done
 
-            case "address", "article", "aside", "blockquote", "button", "center", "details", "dialog", "dir", "div",
-                "dl", "fieldset", "figcaption", "figure", "footer", "header", "hgroup", "listing", "main", "menu", "nav",
-                "ol", "pre", "search", "section", "select", "summary", "ul":
+            case .address, .article, .aside, .blockquote, .button, .center, .details, .dialog, .dir, .div,
+                .dl, .fieldset, .figcaption, .figure, .footer, .header, .hgroup, .listing, .main, .menu, .nav,
+                .ol, .pre, .search, .section, .select, .summary, .ul:
                 guard let position = stack.last(tag.name, in: .element) else { return reported() }
                 close(to: position)
 
-            case "form":
+            case .form:
                 closeForm()
 
-            case "p":
-                if stack.last("p", in: .button) == nil {
+            case .p:
+                if stack.last(.p, in: .button) == nil {
                     report()
-                    open("p")
+                    open(.p)
                 }
                 closeParagraph()
 
-            case "li":
-                guard let position = stack.last("li", in: .item) else { return reported() }
-                close(to: position, except: "li")
+            case .li:
+                guard let position = stack.last(.li, in: .item) else { return reported() }
+                close(to: position, except: .li)
 
-            case "dd", "dt":
+            case .dd, .dt:
                 guard let position = stack.last(tag.name, in: .element) else { return reported() }
-                close(to: position, except: tag.name)
+                close(to: position, except: tag.name.known)
 
-            case "h1", "h2", "h3", "h4", "h5", "h6":
+            case .h1, .h2, .h3, .h4, .h5, .h6:
                 guard let position = stack.last(oneOf: Self.headings, in: .element) else { return reported() }
                 closeImplied()
-                if !isCurrent(tag.name) {
+                if !isCurrent(tag.name.known) {
                     report()
                 }
                 stack.pop(through: position)
 
-            case "a", "b", "big", "code", "em", "font", "i", "nobr", "s", "small", "strike", "strong", "tt", "u":
+            case .a, .b, .big, .code, .em, .font, .i, .nobr, .s, .small, .strike, .strong, .tt, .u:
                 adopt(tag)
 
-            case "applet", "marquee", "object":
+            case .applet, .marquee, .object:
                 guard let position = stack.last(tag.name, in: .element) else { return reported() }
                 close(to: position)
                 clearFormatting()
 
-            case "br":
+            case .br:
                 report()
-                startContent(WHATWG.HTML.Token.Tag(name: "br"))
+                startContent(WHATWG.HTML.Parser.Tag(.br))
 
             default:
                 endOther(tag)
@@ -371,7 +371,7 @@
 
         private mutating func closeForm() {
             guard !isInTemplate else {
-                if let position = stack.last("form", in: .element) {
+                if let position = stack.last(.form, in: .element) {
                     close(to: position)
                 } else {
                     report()
@@ -391,14 +391,14 @@
             stack.remove(node)
         }
 
-        mutating func endOther(_ tag: WHATWG.HTML.Token.Tag) {
+        mutating func endOther(_ tag: WHATWG.HTML.Parser.Tag) {
             guard let position = stack.last(tag.name), position >= stack.special else {
                 report()
                 return
             }
-            close(to: position, except: tag.name)
+            close(to: position, except: tag.name.known)
         }
 
-        static let headings: Set<String> = ["h1", "h2", "h3", "h4", "h5", "h6"]
+        static let headings: WHATWG.HTML.Parser.Names = [.h1, .h2, .h3, .h4, .h5, .h6]
     }
 #endif

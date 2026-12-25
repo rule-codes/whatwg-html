@@ -31,9 +31,9 @@
             if element.isScope { scope = position }
             if element.isSpecial { special = position }
             if element.space == .html || element.integration != nil { island = position }
-            switch (element.space, element.name) {
-            case (.html, "address"), (.html, "div"), (.html, "p"): break
-            case (.html, "html"), (.html, "table"), (.html, "template"): (barrier, table) = (position, position)
+            switch (element.space, element.name.known) {
+            case (.html, .address), (.html, .div), (.html, .p): break
+            case (.html, .html), (.html, .table), (.html, .template): (barrier, table) = (position, position)
             default: if element.isSpecial { barrier = position }
             }
         }

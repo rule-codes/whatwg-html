@@ -17,6 +17,8 @@ extension WHATWG.HTML {
 
         let dropped: [Int]
 
+        let isText: Bool
+
         let switching: Switching
 
         var index: Int
@@ -28,6 +30,8 @@ extension WHATWG.HTML {
         var returnState: State
 
         var tokens: [Emitted]
+
+        var taken: Int
 
         var start: Int
 
@@ -51,7 +55,7 @@ extension WHATWG.HTML {
 
         var tagSelfClosing: Bool
 
-        var attributes: [(name: [UInt8], value: [UInt8])]
+        var attributes: [WHATWG.HTML.Token.Attribute]
 
         var places: [WHATWG.HTML.Token.Attribute.Position]
 
@@ -59,13 +63,15 @@ extension WHATWG.HTML {
 
         var valuePlace: Range<Int>?
 
-        var attributeNames: Set<[UInt8]>
+        var names: Names
 
-        var attribute: (name: [UInt8], value: [UInt8])?
+        var value: [UInt8]
+
+        var hasAttribute: Bool
 
         var isDuplicate: Bool
 
-        var lastStartTagName: [UInt8]
+        var lastStartTagName: String
 
         var comment: [UInt8]
 
@@ -83,8 +89,15 @@ extension WHATWG.HTML {
 
         var code: UInt32
 
-        init(_ bytes: some Swift.Sequence<UInt8>, _ switching: Switching, in content: Content, after tag: String) {
+        init(
+            _ bytes: some Swift.Sequence<UInt8>,
+            isText: Bool,
+            _ switching: Switching,
+            in content: Content,
+            after tag: String
+        ) {
             (self.input, self.dropped) = Self.normalized(bytes)
+            self.isText = isText
             self.faults = nil
             self.positions = nil
             self.sections = .forbidden
@@ -95,6 +108,7 @@ extension WHATWG.HTML {
             self.state = State(content)
             self.returnState = .data
             self.tokens = []
+            self.taken = 0
             self.start = 0
             self.passed = []
             self.seams = []
@@ -110,10 +124,11 @@ extension WHATWG.HTML {
             self.places = []
             self.namePlace = 0..<0
             self.valuePlace = nil
-            self.attributeNames = []
-            self.attribute = nil
+            self.names = Names()
+            self.value = []
+            self.hasAttribute = false
             self.isDuplicate = false
-            self.lastStartTagName = Array(tag.utf8)
+            self.lastStartTagName = tag
             self.comment = []
             self.instructionData = []
             self.doctypeName = nil
@@ -129,19 +144,19 @@ extension WHATWG.HTML {
 extension WHATWG.HTML.Tokenizer {
 
     public init(_ bytes: some Swift.Sequence<UInt8>) {
-        self.init(bytes, .automatic, in: .data, after: "")
+        self.init(bytes, isText: false, .automatic, in: .data, after: "")
     }
 
     public init(_ text: some Swift.StringProtocol) {
-        self.init(text.utf8)
+        self.init(text.utf8, isText: true, .automatic, in: .data, after: "")
     }
 
     public init(_ bytes: some Swift.Sequence<UInt8>, in content: Content, after tag: String = "") {
-        self.init(bytes, .external, in: content, after: tag)
+        self.init(bytes, isText: false, .external, in: content, after: tag)
     }
 
     public init(_ text: some Swift.StringProtocol, in content: Content, after tag: String = "") {
-        self.init(text.utf8, in: content, after: tag)
+        self.init(text.utf8, isText: true, .external, in: content, after: tag)
     }
 
     public mutating func enter(_ content: Content) {
@@ -153,7 +168,8 @@ extension WHATWG.HTML.Tokenizer {
 
     static func normalized(_ bytes: some Swift.Sequence<UInt8>) -> (input: [UInt8], dropped: [Int]) {
         let given = Array(bytes)
-        guard let first = given.firstIndex(of: 0x0D) else { return (given, []) }
+        let first = given.span.firstIndex(from: 0, of: (0x0D, 0x0D, 0x0D))
+        guard first < given.count else { return (given, []) }
         var input = Array(given[..<first])
         var dropped: [Int] = []
         input.reserveCapacity(given.count)

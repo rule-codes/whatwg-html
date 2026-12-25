@@ -57,7 +57,7 @@
 
             var pieces: [WHATWG.HTML.Position.Piece]
 
-            var positions: [WHATWG.DOM.Node: WHATWG.HTML.Position]?
+            var positions: WHATWG.DOM.Node.Table<WHATWG.HTML.Position>?
 
             init(
                 _ tree: WHATWG.HTML.Tree,
@@ -89,7 +89,7 @@
                 self.tablePieces = []
                 self.pending = nil
                 self.pieces = []
-                self.positions = tokenizer.positions == nil ? nil : [:]
+                self.positions = tokenizer.positions == nil ? nil : WHATWG.DOM.Node.Table()
             }
         }
     }
@@ -98,8 +98,8 @@
 
         mutating func prepare(for context: WHATWG.HTML.Parser.Opened) {
             self.context = context
-            stack.push(WHATWG.HTML.Parser.Opened(root, "html", .html, integration: nil))
-            if context.isHTML("template") {
+            stack.push(WHATWG.HTML.Parser.Opened(root, WHATWG.HTML.Parser.Name(.html), .html, integration: nil))
+            if context.isHTML(.template) {
                 templates.append(.inTemplate)
             }
             resetMode()
@@ -134,11 +134,11 @@
             case .doctype(let doctype): process(.doctype(doctype))
             case .comment(let data): process(.comment(data))
             case .instruction(let instruction): process(.instruction(instruction))
-            case .end(let tag): receive(end: tag)
+            case .end(let tag): receive(end: WHATWG.HTML.Parser.Tag(tag))
 
             case .start(let tag):
                 isAcknowledged = false
-                process(.start(tag))
+                process(.start(WHATWG.HTML.Parser.Tag(tag)))
                 if tag.selfClosing, !isAcknowledged {
                     report(.nonVoidHTMLElementStartTagWithTrailingSolidus)
                 }
@@ -160,12 +160,12 @@
             }
         }
 
-        private mutating func receive(end tag: WHATWG.HTML.Token.Tag) {
+        private mutating func receive(end tag: WHATWG.HTML.Parser.Tag) {
             guard positions != nil else {
                 process(.end(tag))
                 return
             }
-            stack.closing = tag.name
+            stack.closing = tag.name.text
             process(.end(tag))
             stack.closing = nil
             guard let node = stack.closed else { return }
@@ -184,7 +184,7 @@
                 bytes.firstIndex { $0 == 0 || $0.isHTMLWhitespace } ?? text.endIndex
 
             default:
-                bytes.firstIndex(of: 0) ?? text.endIndex
+                bytes.index(bytes.startIndex, offsetBy: bytes.span.firstIndex(from: 0, of: (0, 0, 0)))
             }
         }
 
@@ -206,8 +206,8 @@
                 return false
 
             case .start(let tag):
-                if node.integration == .text { return tag.name == "mglyph" || tag.name == "malignmark" }
-                if node.space == .mathml, node.name == "annotation-xml", tag.name == "svg" { return false }
+                if node.integration == .text { return tag.name.known == .mglyph || tag.name.known == .malignmark }
+                if node.space == .mathml, node.name.text == "annotation-xml", tag.name.known == .svg { return false }
                 return node.integration != .html
 
             case .null, .space, .characters:
@@ -275,25 +275,25 @@
 
         private func mode(for element: WHATWG.HTML.Parser.Opened, isLast: Bool) -> WHATWG.HTML.Parser.Mode {
             guard element.space == .html else { return .inBody }
-            return switch element.name {
-            case "td", "th": isLast ? .inBody : .inCell
-            case "tr": .inRow
-            case "tbody", "thead", "tfoot": .inTableBody
-            case "caption": .inCaption
-            case "colgroup": .inColumnGroup
-            case "table": .inTable
-            case "template": templates.last ?? .inBody
-            case "head": isLast ? .inBody : .inHead
-            case "body": .inBody
-            case "frameset": .inFrameset
-            case "html": head == nil ? .beforeHead : .afterHead
+            return switch element.name.known {
+            case .td, .th: isLast ? .inBody : .inCell
+            case .tr: .inRow
+            case .tbody, .thead, .tfoot: .inTableBody
+            case .caption: .inCaption
+            case .colgroup: .inColumnGroup
+            case .table: .inTable
+            case .template: templates.last ?? .inBody
+            case .head: isLast ? .inBody : .inHead
+            case .body: .inBody
+            case .frameset: .inFrameset
+            case .html: head == nil ? .beforeHead : .afterHead
             default: .inBody
             }
         }
 
-        static let resetting: Set<String> = [
-            "td", "th", "tr", "tbody", "thead", "tfoot", "caption", "colgroup", "table", "template", "head", "body",
-            "frameset",
+        static let resetting: WHATWG.HTML.Parser.Names = [
+            .td, .th, .tr, .tbody, .thead, .tfoot, .caption, .colgroup, .table, .template, .head, .body,
+            .frameset,
         ]
     }
 #endif

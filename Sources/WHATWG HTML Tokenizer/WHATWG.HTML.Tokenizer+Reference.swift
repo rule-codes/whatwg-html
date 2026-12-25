@@ -9,17 +9,18 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func flushReference() {
         if isInAttribute {
-            attribute?.value.append(contentsOf: buffer)
+            value.append(contentsOf: buffer)
         } else {
             emit(buffer)
         }
-        buffer = []
+        buffer.removeAll(keepingCapacity: true)
     }
 
     mutating func referenceState(_ character: UInt8?) {
         switch state {
         case .characterReference:
-            buffer = [UInt8(ascii: "&")]
+            buffer.removeAll(keepingCapacity: true)
+            buffer.append(UInt8(ascii: "&"))
             if let character, Self.isAlphanumeric(character) {
                 reconsume(in: .namedCharacterReference)
             } else if character == UInt8(ascii: "#") {
@@ -33,7 +34,7 @@ extension WHATWG.HTML.Tokenizer {
         case .ambiguousAmpersand:
             if let character, Self.isAlphanumeric(character) {
                 if isInAttribute {
-                    attribute?.value.append(character)
+                    value.append(character)
                 } else {
                     emit(character)
                 }
@@ -93,19 +94,19 @@ extension WHATWG.HTML.Tokenizer {
             state = .ambiguousAmpersand
             return
         }
-        let matched = input[index..<(index + match.length)]
+        let first = index
         index += match.length
-        buffer.append(contentsOf: matched)
+        let isFinished = input[index - 1] == UInt8(ascii: ";")
         let next: UInt8? = index < input.count ? input[index] : nil
-        if isInAttribute, matched.last != UInt8(ascii: ";"),
-            let next, next == UInt8(ascii: "=") || Self.isAlphanumeric(next)
-        {
+        if !isFinished, isInAttribute, let next, next == UInt8(ascii: "=") || Self.isAlphanumeric(next) {
+            buffer.append(contentsOf: input[first..<index])
             flushReference()
         } else {
-            if matched.last != UInt8(ascii: ";") {
+            if !isFinished {
                 report(.missingSemicolonAfterCharacterReference, at: index)
             }
-            buffer = Array(match.characters.utf8)
+            buffer.removeAll(keepingCapacity: true)
+            for byte in match.characters.utf8 { buffer.append(byte) }
             flushReference()
         }
         state = returnState

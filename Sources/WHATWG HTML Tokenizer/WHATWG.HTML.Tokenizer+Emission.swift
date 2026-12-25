@@ -40,6 +40,12 @@ extension WHATWG.HTML.Tokenizer {
         }
     }
 
+    // SAFETY: input that came from a string is valid UTF-8, and it is cut only beside ASCII characters.
+    func string(_ bytes: ArraySlice<UInt8>) -> String {
+        guard isText else { return String(decoding: bytes, as: UTF8.self) }
+        return unsafe String(copying: UTF8Span(unchecked: bytes.span))
+    }
+
     mutating func reconsume(in next: State) {
         index -= 1
         state = next
@@ -75,7 +81,7 @@ extension WHATWG.HTML.Tokenizer {
         guard !text.isEmpty else { return }
         let range = original(textStart)..<original(Swift.min(textEnd, end))
         tokens.append(
-            Emitted(token: .text(String(decoding: text, as: UTF8.self)), range: range, start: textStart, seams: seams)
+            Emitted(token: .text(string(text[...])), range: range, start: textStart, seams: seams)
         )
         text.removeAll(keepingCapacity: true)
         seams = []
@@ -88,53 +94,57 @@ extension WHATWG.HTML.Tokenizer {
     }
 
     mutating func startTag(end: Bool) {
-        tagName = []
+        tagName.removeAll(keepingCapacity: true)
         tagIsEnd = end
         tagSelfClosing = false
         attributes = []
         places = []
-        attributeNames = []
-        attribute = nil
+        names.removeAll()
+        hasAttribute = false
     }
 
-    mutating func startAttribute(name: [UInt8] = []) {
+    mutating func startAttribute() {
         commitAttribute()
-        attribute = (name: name, value: [])
+        hasAttribute = true
+        value.removeAll(keepingCapacity: true)
         namePlace = (index - 1)..<index
         valuePlace = nil
     }
 
     mutating func nameAttribute() {
         namePlace = namePlace.lowerBound..<(index - 1)
-        guard let name = attribute?.name, !attributeNames.insert(name).inserted else { return }
+        guard names.isLastRepeated() else { return }
         report(.duplicateAttribute)
         isDuplicate = true
     }
 
     mutating func commitAttribute() {
-        if let attribute, !isDuplicate {
-            attributes.append(attribute)
-            if positions != nil {
-                places.append(place)
-            }
+        guard hasAttribute else { return }
+        hasAttribute = false
+        guard !isDuplicate else {
+            isDuplicate = false
+            names.dropLast()
+            return
         }
-        isDuplicate = false
-        attribute = nil
+        attributes.append(
+            WHATWG.HTML.Token.Attribute(
+                name: string(names.last),
+                value: string(value[...])
+            )
+        )
+        names.finishLast()
+        if positions != nil {
+            places.append(place)
+        }
     }
 
     mutating func emitTag() {
         commitAttribute()
-        let kept = attributes.map { attribute in
-            WHATWG.HTML.Token.Attribute(
-                name: String(decoding: attribute.name, as: UTF8.self),
-                value: String(decoding: attribute.value, as: UTF8.self)
-            )
-        }
-        let name = String(decoding: tagName, as: UTF8.self)
-        let tag = WHATWG.HTML.Token.Tag(name: name, attributes: kept, selfClosing: tagSelfClosing)
+        let name = string(tagName[...])
+        let tag = WHATWG.HTML.Token.Tag(name: name, attributes: attributes, selfClosing: tagSelfClosing)
         state = .data
         if tagIsEnd {
-            if !kept.isEmpty {
+            if !attributes.isEmpty {
                 report(.endTagWithAttributes)
             }
             if tagSelfClosing {
@@ -147,7 +157,7 @@ extension WHATWG.HTML.Tokenizer {
         if positions != nil {
             positions = places
         }
-        lastStartTagName = tagName
+        lastStartTagName = name
         guard switching == .automatic else { return }
         switch name {
         case "title", "textarea":
@@ -190,7 +200,7 @@ extension WHATWG.HTML.Tokenizer {
     }
 
     var isAppropriateEndTag: Bool {
-        !lastStartTagName.isEmpty && tagName == lastStartTagName
+        !lastStartTagName.isEmpty && tagName.elementsEqual(lastStartTagName.utf8)
     }
 
     func lookahead(_ word: String) -> Bool {

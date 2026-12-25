@@ -26,7 +26,7 @@
             case .start(let tag) where tag.breaksOut:
                 return breakOut()
 
-            case .end(let tag) where tag.name == "br" || tag.name == "p":
+            case .end(let tag) where tag.name.known == .br || tag.name.known == .p:
                 return breakOut()
 
             case .start(let tag):
@@ -51,8 +51,8 @@
             return .direct
         }
 
-        private mutating func endForeign(_ tag: WHATWG.HTML.Token.Tag) -> WHATWG.HTML.Parser.Step {
-            if let current = stack.current, !current.name.matches(tag.name) {
+        private mutating func endForeign(_ tag: WHATWG.HTML.Parser.Tag) -> WHATWG.HTML.Parser.Step {
+            if let current = stack.current, !current.name.text.matches(tag.name.text) {
                 report()
             }
             var position = stack.elements.count
@@ -61,7 +61,7 @@
                 position -= 1
                 let element = stack.elements[position]
                 if element.space == .html { return .direct }
-                if element.name.matches(tag.name) {
+                if element.name.text.matches(tag.name.text) {
                     stack.pop(through: position)
                     return .done
                 }

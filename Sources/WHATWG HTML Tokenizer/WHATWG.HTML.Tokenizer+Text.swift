@@ -43,6 +43,7 @@ extension WHATWG.HTML.Tokenizer {
 
         default:
             emit(character)
+            takeText()
         }
     }
 

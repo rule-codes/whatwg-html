@@ -19,7 +19,7 @@
 
             public let faults: [Fault]
 
-            public let positions: [WHATWG.DOM.Node: Position]
+            public let positions: WHATWG.DOM.Node.Table<Position>
         }
     }
 #endif

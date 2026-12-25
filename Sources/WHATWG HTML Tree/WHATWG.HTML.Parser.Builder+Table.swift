@@ -47,17 +47,17 @@
                 return startInTable(tag, event)
 
             case .end(let tag):
-                switch tag.name {
-                case "table":
-                    guard let position = stack.last("table", in: .table) else { return reported() }
+                switch tag.name.known {
+                case .table:
+                    guard let position = stack.last(.table, in: .table) else { return reported() }
                     stack.pop(through: position)
                     resetMode()
                     return .done
 
-                case "body", "caption", "col", "colgroup", "html", "tbody", "td", "tfoot", "th", "thead", "tr":
+                case .body, .caption, .col, .colgroup, .html, .tbody, .td, .tfoot, .th, .thead, .tr:
                     return reported()
 
-                case "template":
+                case .template:
                     return inHead(event)
 
                 default:
@@ -70,53 +70,53 @@
         }
 
         private mutating func startInTable(
-            _ tag: WHATWG.HTML.Token.Tag,
+            _ tag: WHATWG.HTML.Parser.Tag,
             _ event: WHATWG.HTML.Parser.Event
         ) -> WHATWG.HTML.Parser.Step {
-            switch tag.name {
-            case "caption":
+            switch tag.name.known {
+            case .caption:
                 clear(to: Self.table)
                 formatting.append(nil)
                 open(tag)
                 mode = .inCaption
 
-            case "colgroup":
+            case .colgroup:
                 clear(to: Self.table)
                 open(tag)
                 mode = .inColumnGroup
 
-            case "col":
+            case .col:
                 clear(to: Self.table)
-                open("colgroup")
+                open(.colgroup)
                 mode = .inColumnGroup
                 return .again
 
-            case "tbody", "tfoot", "thead":
+            case .tbody, .tfoot, .thead:
                 clear(to: Self.table)
                 open(tag)
                 mode = .inTableBody
 
-            case "td", "th", "tr":
+            case .td, .th, .tr:
                 clear(to: Self.table)
-                open("tbody")
+                open(.tbody)
                 mode = .inTableBody
                 return .again
 
-            case "table":
+            case .table:
                 report()
-                guard let position = stack.last("table", in: .table) else { return .done }
+                guard let position = stack.last(.table, in: .table) else { return .done }
                 stack.pop(through: position)
                 resetMode()
                 return .again
 
-            case "style", "script", "template":
+            case .style, .script, .template:
                 return inHead(event)
 
-            case "input" where tag.isHidden:
+            case .input where tag.isHidden:
                 report()
                 openVoid(tag)
 
-            case "form":
+            case .form:
                 report()
                 guard form == nil || isInTemplate else { return .done }
                 let node = open(tag)
@@ -164,16 +164,16 @@
 
         mutating func inCaption(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
             switch event {
-            case .end(let tag) where tag.name == "caption":
+            case .end(let tag) where tag.name.known == .caption:
                 return closeCaption(then: .done)
 
-            case .start(let tag) where Self.structure.contains(tag.name):
+            case .start(let tag) where Self.structure.contains(tag.name.known):
                 return closeCaption(then: .again)
 
-            case .end(let tag) where tag.name == "table":
+            case .end(let tag) where tag.name.known == .table:
                 return closeCaption(then: .again)
 
-            case .end(let tag) where Self.structure.contains(tag.name) || tag.name == "body" || tag.name == "html":
+            case .end(let tag) where Self.structure.contains(tag.name.known) || tag.name.known == .body || tag.name.known == .html:
                 return reported()
 
             default:
@@ -182,7 +182,7 @@
         }
 
         private mutating func closeCaption(then step: WHATWG.HTML.Parser.Step) -> WHATWG.HTML.Parser.Step {
-            guard let position = stack.last("caption", in: .table) else { return reported() }
+            guard let position = stack.last(.caption, in: .table) else { return reported() }
             close(to: position)
             clearFormatting()
             mode = .inTable
@@ -197,63 +197,63 @@
             case .doctype:
                 return reported()
 
-            case .start(let tag) where tag.name == "html":
+            case .start(let tag) where tag.name.known == .html:
                 return inBody(event)
 
-            case .start(let tag) where tag.name == "col":
+            case .start(let tag) where tag.name.known == .col:
                 openVoid(tag)
                 return .done
 
-            case .end(let tag) where tag.name == "col":
+            case .end(let tag) where tag.name.known == .col:
                 return reported()
 
-            case .start(let tag) where tag.name == "template":
+            case .start(let tag) where tag.name.known == .template:
                 return inHead(event)
 
-            case .end(let tag) where tag.name == "template":
+            case .end(let tag) where tag.name.known == .template:
                 return inHead(event)
 
             case .finish:
                 return inBody(event)
 
             default:
-                guard isCurrent("colgroup") else { return reported() }
+                guard isCurrent(.colgroup) else { return reported() }
                 stack.pop()
                 mode = .inTable
-                if case .end(let tag) = event, tag.name == "colgroup" { return .done }
+                if case .end(let tag) = event, tag.name.known == .colgroup { return .done }
                 return .again
             }
         }
 
         mutating func inTableBody(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
             switch event {
-            case .start(let tag) where tag.name == "tr":
+            case .start(let tag) where tag.name.known == .tr:
                 clear(to: Self.body)
                 open(tag)
                 mode = .inRow
                 return .done
 
-            case .start(let tag) where tag.name == "th" || tag.name == "td":
+            case .start(let tag) where tag.name.known == .th || tag.name.known == .td:
                 report()
                 clear(to: Self.body)
-                open("tr")
+                open(.tr)
                 mode = .inRow
                 return .again
 
-            case .end(let tag) where Self.sections.contains(tag.name):
+            case .end(let tag) where Self.sections.contains(tag.name.known):
                 guard stack.last(tag.name, in: .table) != nil else { return reported() }
                 clear(to: Self.body)
                 stack.pop()
                 mode = .inTable
                 return .done
 
-            case .start(let tag) where Self.structure.contains(tag.name):
+            case .start(let tag) where Self.structure.contains(tag.name.known):
                 return closeSection()
 
-            case .end(let tag) where tag.name == "table":
+            case .end(let tag) where tag.name.known == .table:
                 return closeSection()
 
-            case .end(let tag) where Self.structure.contains(tag.name) || tag.name == "body" || tag.name == "html":
+            case .end(let tag) where Self.structure.contains(tag.name.known) || tag.name.known == .body || tag.name.known == .html:
                 return reported()
 
             default:
@@ -271,28 +271,28 @@
 
         mutating func inRow(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
             switch event {
-            case .start(let tag) where tag.name == "th" || tag.name == "td":
+            case .start(let tag) where tag.name.known == .th || tag.name.known == .td:
                 clear(to: Self.row)
                 open(tag)
                 mode = .inCell
                 formatting.append(nil)
                 return .done
 
-            case .end(let tag) where tag.name == "tr":
+            case .end(let tag) where tag.name.known == .tr:
                 return closeRow(then: .done)
 
-            case .start(let tag) where Self.structure.contains(tag.name):
+            case .start(let tag) where Self.structure.contains(tag.name.known):
                 return closeRow(then: .again)
 
-            case .end(let tag) where tag.name == "table":
+            case .end(let tag) where tag.name.known == .table:
                 return closeRow(then: .again)
 
-            case .end(let tag) where Self.sections.contains(tag.name):
+            case .end(let tag) where Self.sections.contains(tag.name.known):
                 guard stack.last(tag.name, in: .table) != nil else { return reported() }
-                guard stack.last("tr", in: .table) != nil else { return .done }
+                guard stack.last(.tr, in: .table) != nil else { return .done }
                 return closeRow(then: .again)
 
-            case .end(let tag) where Self.structure.contains(tag.name) || tag.name == "body" || tag.name == "html":
+            case .end(let tag) where Self.structure.contains(tag.name.known) || tag.name.known == .body || tag.name.known == .html:
                 return reported()
 
             default:
@@ -301,7 +301,7 @@
         }
 
         private mutating func closeRow(then step: WHATWG.HTML.Parser.Step) -> WHATWG.HTML.Parser.Step {
-            guard stack.last("tr", in: .table) != nil else { return reported() }
+            guard stack.last(.tr, in: .table) != nil else { return reported() }
             clear(to: Self.row)
             stack.pop()
             mode = .inTableBody
@@ -310,21 +310,21 @@
 
         mutating func inCell(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
             switch event {
-            case .end(let tag) where tag.name == "td" || tag.name == "th":
+            case .end(let tag) where tag.name.known == .td || tag.name.known == .th:
                 guard let position = stack.last(tag.name, in: .table) else { return reported() }
                 close(to: position)
                 clearFormatting()
                 mode = .inRow
                 return .done
 
-            case .start(let tag) where Self.structure.contains(tag.name):
+            case .start(let tag) where Self.structure.contains(tag.name.known):
                 return closeCell()
 
-            case .end(let tag) where Self.sections.contains(tag.name) || tag.name == "table" || tag.name == "tr":
+            case .end(let tag) where Self.sections.contains(tag.name.known) || tag.name.known == .table || tag.name.known == .tr:
                 guard stack.last(tag.name, in: .table) != nil else { return reported() }
                 return closeCell()
 
-            case .end(let tag) where Self.structure.contains(tag.name) || tag.name == "body" || tag.name == "html":
+            case .end(let tag) where Self.structure.contains(tag.name.known) || tag.name.known == .body || tag.name.known == .html:
                 return reported()
 
             default:
@@ -333,25 +333,25 @@
         }
 
         private mutating func closeCell() -> WHATWG.HTML.Parser.Step {
-            guard let position = stack.last(oneOf: ["td", "th"], in: .table) else { return reported() }
+            guard let position = stack.last(oneOf: [.td, .th], in: .table) else { return reported() }
             close(to: position)
             clearFormatting()
             mode = .inRow
             return .again
         }
 
-        static let structure: Set<String> = [
-            "caption", "col", "colgroup", "tbody", "td", "tfoot", "th", "thead", "tr",
+        static let structure: WHATWG.HTML.Parser.Names = [
+            .caption, .col, .colgroup, .tbody, .td, .tfoot, .th, .thead, .tr,
         ]
 
-        static let fostering: Set<String> = ["table", "tbody", "template", "tfoot", "thead", "tr"]
+        static let fostering: WHATWG.HTML.Parser.Names = [.table, .tbody, .template, .tfoot, .thead, .tr]
 
-        static let sections: Set<String> = ["tbody", "tfoot", "thead"]
+        static let sections: WHATWG.HTML.Parser.Names = [.tbody, .tfoot, .thead]
 
-        static let table: Set<String> = ["table", "template", "html"]
+        static let table: WHATWG.HTML.Parser.Names = [.table, .template, .html]
 
-        static let body: Set<String> = ["tbody", "tfoot", "thead", "template", "html"]
+        static let body: WHATWG.HTML.Parser.Names = [.tbody, .tfoot, .thead, .template, .html]
 
-        static let row: Set<String> = ["tr", "template", "html"]
+        static let row: WHATWG.HTML.Parser.Names = [.tr, .template, .html]
     }
 #endif

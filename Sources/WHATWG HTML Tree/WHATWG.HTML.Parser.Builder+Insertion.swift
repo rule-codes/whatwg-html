@@ -12,12 +12,12 @@
         }
 
         func place(in target: WHATWG.HTML.Parser.Opened) -> WHATWG.HTML.Parser.Location {
-            guard isFostering, target.isHTML(oneOf: ["table", "tbody", "tfoot", "thead", "tr"]) else {
+            guard isFostering, target.isHTML(oneOf: [.table, .tbody, .tfoot, .thead, .tr]) else {
                 return inside(target)
             }
-            guard let position = stack.last(oneOf: ["template", "table"]) else { return inside(stack.elements[0]) }
+            guard let position = stack.last(oneOf: [.template, .table]) else { return inside(stack.elements[0]) }
             let found = stack.elements[position]
-            if found.name == "template" { return inside(found) }
+            if found.name.known == .template { return inside(found) }
             if let parent = tree.forest.parent(of: found.node) {
                 return WHATWG.HTML.Parser.Location(parent, before: found.node)
             }
@@ -108,21 +108,21 @@
             return node
         }
 
-        mutating func create(_ tag: WHATWG.HTML.Token.Tag, in parent: WHATWG.DOM.Node) -> WHATWG.DOM.Node {
+        mutating func create(_ tag: WHATWG.HTML.Parser.Tag, in parent: WHATWG.DOM.Node) -> WHATWG.DOM.Node {
             let attributes = tag.attributes.map {
                 WHATWG.DOM.Attribute(WHATWG.DOM.Name(local: $0.name), $0.value)
             }
-            return create(tag.name, attributes, .html, in: parent)
+            return create(tag.name.text, attributes, .html, in: parent)
         }
 
         @discardableResult
-        mutating func open(_ tag: WHATWG.HTML.Token.Tag) -> WHATWG.DOM.Node {
+        mutating func open(_ tag: WHATWG.HTML.Parser.Tag) -> WHATWG.DOM.Node {
             let node = push(tag)
             placeTag(node)
             return node
         }
 
-        mutating func push(_ tag: WHATWG.HTML.Token.Tag) -> WHATWG.DOM.Node {
+        mutating func push(_ tag: WHATWG.HTML.Parser.Tag) -> WHATWG.DOM.Node {
             let location = place
             let node = create(tag, in: location.parent)
             insert(node, at: location)
@@ -131,42 +131,42 @@
             return node
         }
 
-        private mutating func associate(_ node: WHATWG.DOM.Node, _ tag: WHATWG.HTML.Token.Tag) {
-            guard let form, form != outer, Self.associated.contains(tag.name), !isInTemplate,
-                tag.name == "img" || tag[attribute: "form"] == nil
+        private mutating func associate(_ node: WHATWG.DOM.Node, _ tag: WHATWG.HTML.Parser.Tag) {
+            guard let form, form != outer, Self.associated.contains(tag.name.known), !isInTemplate,
+                tag.name.known == .img || tag[attribute: "form"] == nil
             else { return }
             forms[node] = form
         }
 
         @discardableResult
-        mutating func open(_ name: String) -> WHATWG.DOM.Node {
-            push(WHATWG.HTML.Token.Tag(name: name))
+        mutating func open(_ name: WHATWG.HTML.Parser.Name.Known) -> WHATWG.DOM.Node {
+            push(WHATWG.HTML.Parser.Tag(name))
         }
 
-        mutating func openForeign(_ tag: WHATWG.HTML.Token.Tag, _ namespace: WHATWG.DOM.Namespace?) {
-            let name = WHATWG.HTML.Parser.Foreign.element(tag.name, in: namespace)
+        mutating func openForeign(_ tag: WHATWG.HTML.Parser.Tag, _ namespace: WHATWG.DOM.Namespace?) {
+            let name = WHATWG.HTML.Parser.Foreign.element(tag.name.text, in: namespace)
             let attributes = tag.attributes.map { WHATWG.HTML.Parser.Foreign.attribute($0, in: namespace) }
             let location = place
             let node = create(name, attributes, namespace, in: location.parent)
             insert(node, at: location)
             placeTag(node)
-            stack.push(WHATWG.HTML.Parser.Opened(node, name, namespace, encoding: tag[attribute: "encoding"]))
+            stack.push(WHATWG.HTML.Parser.Opened(node, WHATWG.HTML.Parser.Name(known: .other, text: name), namespace, encoding: tag[attribute: "encoding"]))
         }
 
-        mutating func openVoid(_ tag: WHATWG.HTML.Token.Tag) {
+        mutating func openVoid(_ tag: WHATWG.HTML.Parser.Tag) {
             open(tag)
             stack.pop()
             isAcknowledged = true
         }
 
-        mutating func openText(_ tag: WHATWG.HTML.Token.Tag, _ content: WHATWG.HTML.Tokenizer.Content) {
+        mutating func openText(_ tag: WHATWG.HTML.Parser.Tag, _ content: WHATWG.HTML.Tokenizer.Content) {
             open(tag)
             tokenizer.enter(content)
             original = mode
             mode = .text
         }
 
-        mutating func merge(_ tag: WHATWG.HTML.Token.Tag, into node: WHATWG.DOM.Node) {
+        mutating func merge(_ tag: WHATWG.HTML.Parser.Tag, into node: WHATWG.DOM.Node) {
             var added: [WHATWG.HTML.Token.Attribute.Position] = []
             defer { positions?[node]?.repeats(at: tokenizer.range, adding: added) }
             for (index, attribute) in tag.attributes.enumerated()
@@ -185,19 +185,19 @@
     extension WHATWG.HTML.Parser.Builder {
 
         var isInTemplate: Bool {
-            stack.last("template") != nil || context?.isHTML("template") ?? false
+            stack.last(.template) != nil || context?.isHTML(.template) ?? false
         }
 
-        func isCurrent(_ name: String) -> Bool {
+        func isCurrent(_ name: WHATWG.HTML.Parser.Name.Known) -> Bool {
             stack.current?.isHTML(name) ?? false
         }
 
-        func isCurrent(oneOf names: Set<String>) -> Bool {
+        func isCurrent(oneOf names: WHATWG.HTML.Parser.Names) -> Bool {
             stack.current?.isHTML(oneOf: names) ?? false
         }
 
-        mutating func closeImplied(except name: String = "") {
-            while let current = stack.current, current.isHTML(oneOf: Self.implied), !current.isHTML(name) {
+        mutating func closeImplied(except name: WHATWG.HTML.Parser.Name.Known? = nil) {
+            while let current = stack.current, current.isHTML(oneOf: Self.implied), current.name.known != name {
                 stack.pop()
             }
         }
@@ -206,7 +206,7 @@
             while isCurrent(oneOf: Self.impliedThoroughly) { stack.pop() }
         }
 
-        mutating func close(to position: Int, except name: String = "") {
+        mutating func close(to position: Int, except name: WHATWG.HTML.Parser.Name.Known? = nil) {
             closeImplied(except: name)
             if stack.elements[(position + 1)...].first != nil {
                 report()
@@ -215,11 +215,11 @@
         }
 
         mutating func closeParagraph() {
-            guard let position = stack.last("p", in: .button) else { return }
-            close(to: position, except: "p")
+            guard let position = stack.last(.p, in: .button) else { return }
+            close(to: position, except: .p)
         }
 
-        mutating func clear(to names: Set<String>) {
+        mutating func clear(to names: WHATWG.HTML.Parser.Names) {
             while let current = stack.current, !current.isHTML(oneOf: names) { stack.pop() }
         }
 
@@ -230,18 +230,18 @@
             }
         }
 
-        static let associated: Set<String> = [
-            "button", "fieldset", "img", "input", "object", "output", "select", "textarea",
+        static let associated: WHATWG.HTML.Parser.Names = [
+            .button, .fieldset, .img, .input, .object, .output, .select, .textarea,
         ]
 
-        static let implied: Set<String> = [
-            "dd", "dt", "li", "optgroup", "option", "p", "rb", "rp", "rt", "rtc",
+        static let implied: WHATWG.HTML.Parser.Names = [
+            .dd, .dt, .li, .optgroup, .option, .p, .rb, .rp, .rt, .rtc,
         ]
 
         static let impliedThoroughly = implied.union([
-            "caption", "colgroup", "tbody", "td", "tfoot", "th", "thead", "tr",
+            .caption, .colgroup, .tbody, .td, .tfoot, .th, .thead, .tr,
         ])
 
-        static let closable = implied.union(["tbody", "td", "tfoot", "th", "thead", "tr", "body", "html"])
+        static let closable = implied.union([.tbody, .td, .tfoot, .th, .thead, .tr, .body, .html])
     }
 #endif

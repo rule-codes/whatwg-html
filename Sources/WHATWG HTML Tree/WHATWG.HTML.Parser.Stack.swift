@@ -15,17 +15,20 @@
 
             private var floors: [Floors]
 
-            private var positions: [String: [Int]]
+            private var positions: [[Int]]
 
-            private var nodes: Set<WHATWG.DOM.Node>
+            private var others: [String: [Int]]
+
+            private var places: WHATWG.DOM.Node.Table<Int>
 
             init() {
                 self.closing = nil
                 self.closed = nil
                 self.elements = []
                 self.floors = []
-                self.positions = [:]
-                self.nodes = []
+                self.positions = Array(repeating: [], count: WHATWG.HTML.Parser.Name.Known.allCases.count)
+                self.others = [:]
+                self.places = WHATWG.DOM.Node.Table()
             }
         }
     }
@@ -38,9 +41,13 @@
             next.raise(to: position, by: element)
             floors.append(next)
             elements.append(element)
-            nodes.insert(element.node)
+            places[element.node] = position
             if element.space == .html {
-                positions[element.name, default: []].append(position)
+                if element.name.known == .other {
+                    others[element.name.text, default: []].append(position)
+                } else {
+                    positions[Int(element.name.known.rawValue)].append(position)
+                }
             }
         }
 
@@ -51,7 +58,7 @@
         }
 
         mutating func close(at position: Int) {
-            guard let closing, position >= 0, elements[position].name.matches(closing) else { return }
+            guard let closing, position >= 0, elements[position].name.text.matches(closing) else { return }
             closed = elements[position].node
             self.closing = nil
         }
@@ -60,9 +67,13 @@
         private mutating func drop() -> WHATWG.HTML.Parser.Opened? {
             guard let element = elements.popLast() else { return nil }
             floors.removeLast()
-            nodes.remove(element.node)
+            places[element.node] = nil
             if element.space == .html {
-                positions[element.name]?.removeLast()
+                if element.name.known == .other {
+                    others[element.name.text]?.removeLast()
+                } else {
+                    positions[Int(element.name.known.rawValue)].removeLast()
+                }
             }
             return element
         }
@@ -88,27 +99,36 @@
         var current: WHATWG.HTML.Parser.Opened? { elements.last }
 
         func contains(_ node: WHATWG.DOM.Node) -> Bool {
-            nodes.contains(node)
+            places[node] != nil
         }
 
         func position(of node: WHATWG.DOM.Node) -> Int? {
-            contains(node) ? elements.lastIndex { $0.node == node } : nil
+            places[node]
         }
 
-        func last(_ name: String) -> Int? {
-            positions[name]?.last { elements[$0].name.isIdentical(to: name) }
+        func last(_ name: WHATWG.HTML.Parser.Name.Known) -> Int? {
+            positions[Int(name.rawValue)].last
         }
 
-        func last(oneOf names: Set<String>) -> Int? {
-            names.lazy.compactMap(last).max()
+        func last(_ name: WHATWG.HTML.Parser.Name) -> Int? {
+            guard name.known == .other else { return last(name.known) }
+            return others[name.text]?.last { elements[$0].name.isIdentical(to: name) }
         }
 
-        func last(_ name: String, in scope: WHATWG.HTML.Parser.Scope) -> Int? {
+        func last(oneOf names: WHATWG.HTML.Parser.Names) -> Int? {
+            names.each.lazy.compactMap { last($0) }.max()
+        }
+
+        func last(_ name: WHATWG.HTML.Parser.Name.Known, in scope: WHATWG.HTML.Parser.Scope) -> Int? {
+            last(WHATWG.HTML.Parser.Name(known: name, text: ""), in: scope)
+        }
+
+        func last(_ name: WHATWG.HTML.Parser.Name, in scope: WHATWG.HTML.Parser.Scope) -> Int? {
             guard let position = last(name), position >= floor(scope) else { return nil }
             return position
         }
 
-        func last(oneOf names: Set<String>, in scope: WHATWG.HTML.Parser.Scope) -> Int? {
+        func last(oneOf names: WHATWG.HTML.Parser.Names, in scope: WHATWG.HTML.Parser.Scope) -> Int? {
             guard let position = last(oneOf: names), position >= floor(scope) else { return nil }
             return position
         }
@@ -123,8 +143,8 @@
             guard let floors = floors.last else { return -1 }
             return switch scope {
             case .element: floors.scope
-            case .button: max(floors.scope, last("button") ?? -1)
-            case .item: max(floors.scope, last("ol") ?? -1, last("ul") ?? -1)
+            case .button: max(floors.scope, last(.button) ?? -1)
+            case .item: max(floors.scope, last(.ol) ?? -1, last(.ul) ?? -1)
             case .table: floors.table
             }
         }

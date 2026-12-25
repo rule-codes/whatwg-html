@@ -78,6 +78,7 @@ extension WHATWG.HTML.Tokenizer {
 
             default:
                 comment.append(character)
+                takeComment()
             }
         }
     }

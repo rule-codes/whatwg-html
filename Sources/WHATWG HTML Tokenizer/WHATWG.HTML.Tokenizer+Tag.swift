@@ -27,6 +27,7 @@ extension WHATWG.HTML.Tokenizer {
                 tagName.append(contentsOf: Self.replacement)
             } else {
                 tagName.append(Self.lowercased(character))
+                takeTagName()
             }
 
         default:
@@ -104,9 +105,10 @@ extension WHATWG.HTML.Tokenizer {
             if Self.isWhitespace(character) { return }
             if character == UInt8(ascii: "=") {
                 report(.unexpectedEqualsSignBeforeAttributeName)
-                startAttribute(name: [character])
+                startAttribute()
+                names.append(character)
                 state = .attributeName
-            } else {
+            } else if !takeQuotedAttribute() {
                 startAttribute()
                 reconsume(in: .attributeName)
             }
@@ -126,14 +128,15 @@ extension WHATWG.HTML.Tokenizer {
 
             case 0x00:
                 report(.unexpectedNullCharacter)
-                attribute?.name.append(contentsOf: Self.replacement)
+                names.append(Self.replacement)
 
             case UInt8(ascii: "\""), UInt8(ascii: "'"), UInt8(ascii: "<"):
                 report(.unexpectedCharacterInAttributeName)
-                attribute?.name.append(character)
+                names.append(character)
 
             default:
-                attribute?.name.append(Self.lowercased(character))
+                names.append(Self.lowercased(character))
+                takeAttributeName()
             }
 
         case .afterAttributeName:
@@ -225,16 +228,17 @@ extension WHATWG.HTML.Tokenizer {
 
         case (_, 0x00):
             report(.unexpectedNullCharacter)
-            attribute?.value.append(contentsOf: Self.replacement)
+            value.append(contentsOf: Self.replacement)
 
         case (.attributeValueUnquoted, UInt8(ascii: "\"")), (.attributeValueUnquoted, UInt8(ascii: "'")),
             (.attributeValueUnquoted, UInt8(ascii: "<")), (.attributeValueUnquoted, UInt8(ascii: "=")),
             (.attributeValueUnquoted, UInt8(ascii: "`")):
             report(.unexpectedCharacterInUnquotedAttributeValue)
-            attribute?.value.append(character)
+            value.append(character)
 
         default:
-            attribute?.value.append(character)
+            value.append(character)
+            takeAttributeValue()
         }
     }
 }

@@ -22,9 +22,10 @@ extension WHATWG.HTML.Tokenizer.Reference {
     ]
 
     static func longestMatch(in bytes: ArraySlice<UInt8>) -> (length: Int, characters: String)? {
-        let longest = 32
-        let run = bytes.prefix(longest).prefix { WHATWG.HTML.Tokenizer.isAlphanumeric($0) }
-        let afterRun = run.endIndex
+        let limit = min(bytes.startIndex + 32, bytes.endIndex)
+        var afterRun = bytes.startIndex
+        while afterRun < limit, WHATWG.HTML.Tokenizer.isAlphanumeric(bytes[afterRun]) { afterRun += 1 }
+        let run = bytes[bytes.startIndex..<afterRun]
         if afterRun < bytes.endIndex, bytes[afterRun] == UInt8(ascii: ";"),
             let found = WHATWG.HTML.NamedCharacterReference.index(of: bytes[bytes.startIndex...afterRun])
         {

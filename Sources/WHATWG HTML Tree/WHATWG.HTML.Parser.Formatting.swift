@@ -10,13 +10,13 @@
 
             let node: WHATWG.DOM.Node
 
-            let tag: WHATWG.HTML.Token.Tag
+            let tag: WHATWG.HTML.Parser.Tag
         }
     }
 
     extension WHATWG.HTML.Parser.Formatting {
 
-        func resembles(_ other: WHATWG.HTML.Token.Tag) -> Bool {
+        func resembles(_ other: WHATWG.HTML.Parser.Tag) -> Bool {
             guard tag.name.isIdentical(to: other.name), tag.attributes.count == other.attributes.count else { return false }
             let isSame = zip(tag.attributes, other.attributes).allSatisfy {
                 $0.name.isIdentical(to: $1.name) && $0.value.isIdentical(to: $1.value)

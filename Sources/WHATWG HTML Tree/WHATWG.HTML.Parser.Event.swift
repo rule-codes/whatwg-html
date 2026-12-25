@@ -6,8 +6,8 @@
 
         enum Event {
             case doctype(WHATWG.HTML.Token.Doctype)
-            case start(WHATWG.HTML.Token.Tag)
-            case end(WHATWG.HTML.Token.Tag)
+            case start(WHATWG.HTML.Parser.Tag)
+            case end(WHATWG.HTML.Parser.Tag)
             case comment(String)
             case instruction(WHATWG.HTML.Token.Instruction)
             case null

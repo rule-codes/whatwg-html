@@ -51,6 +51,19 @@ import WHATWG_HTML_Tokenizer
         #expect(tokens(#"<a href="/one" HREF="/two">"#) == [.start(tag)])
     }
 
+    @Test func `Many attributes of one tag keep the first of each name`() {
+        let names = (0..<40).map { "a\($0)" }
+        let html = "<p \((names + names + ["A3"]).map { "\($0)=\"\($0)\"" }.joined(separator: " "))>"
+        let expected = names.map { Attribute(name: $0, value: $0) }
+        #expect(tokens(html) == [.start(Tag(name: "p", attributes: expected))])
+    }
+
+    @Test func `A quoted value without an end is no tag, and a value with a reference is read`() {
+        #expect(tokens("a<p b=\"c") == [.text("a")])
+        let tag = Tag(name: "p", attributes: [Attribute(name: "b", value: "x&y"), Attribute(name: "c", value: "'")])
+        #expect(tokens("<p B='x&amp;y'c=\"'\">") == [.start(tag)])
+    }
+
     @Test func `A self-closing tag sets the flag`() {
         let tag = Tag(name: "link", attributes: [Attribute(name: "href", value: "/a.css")], selfClosing: true)
         #expect(tokens(#"<link href="/a.css"/>"#) == [.start(tag)])
