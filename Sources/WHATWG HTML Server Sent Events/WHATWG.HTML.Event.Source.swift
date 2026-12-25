@@ -13,11 +13,12 @@ extension WHATWG.HTML.Event {
 
         public init(
             reconnectionTime: Duration = .seconds(3),
-            lastEventID: WHATWG.HTML.Event.Stream.Event.Identifier? = nil
+            lastEventID: WHATWG.HTML.Event.Stream.Event.Identifier? = nil,
+            form: WHATWG.HTML.Event.Stream.Parser.Form = .dispatched
         ) {
             self.state = .connecting
             self.reconnectionTime = reconnectionTime
-            self.parser = WHATWG.HTML.Event.Stream.Parser(lastEventID: lastEventID)
+            self.parser = WHATWG.HTML.Event.Stream.Parser(lastEventID: lastEventID, form: form)
         }
     }
 }
@@ -41,7 +42,7 @@ extension WHATWG.HTML.Event.Source {
     public mutating func reestablish() {
         guard state != .closed else { return }
         state = .connecting
-        parser = WHATWG.HTML.Event.Stream.Parser(lastEventID: lastEventID)
+        parser = WHATWG.HTML.Event.Stream.Parser(lastEventID: lastEventID, form: parser.form)
     }
 
     public mutating func close() {

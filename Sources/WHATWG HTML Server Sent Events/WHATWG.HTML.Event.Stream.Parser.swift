@@ -10,6 +10,8 @@ extension WHATWG.HTML.Event.Stream {
 
         public private(set) var reconnectionTime: UInt?
 
+        public let form: Form
+
         var prefix: Int
 
         var line: [UInt8]
@@ -22,23 +24,27 @@ extension WHATWG.HTML.Event.Stream {
 
         var hasData: Bool
 
-        var type: [UInt8]
+        var type: [UInt8]?
 
         var id: Event.Identifier?
 
+        var hasID: Bool
+
         var retry: UInt?
 
-        public init(lastEventID: Event.Identifier? = nil) {
+        public init(lastEventID: Event.Identifier? = nil, form: Form = .dispatched) {
             self.lastEventID = lastEventID
             self.reconnectionTime = nil
+            self.form = form
             self.prefix = 0
             self.line = []
             self.afterCarriageReturn = false
             self.open = false
             self.data = []
             self.hasData = false
-            self.type = []
+            self.type = nil
             self.id = lastEventID
+            self.hasID = false
             self.retry = nil
         }
     }
@@ -169,7 +175,8 @@ extension WHATWG.HTML.Event.Stream.Parser: Stream::Stream.Decoder {
         open = false
         data.removeAll(keepingCapacity: true)
         hasData = false
-        type.removeAll(keepingCapacity: true)
+        type = nil
+        hasID = false
         retry = nil
         return nil
     }
@@ -211,6 +218,7 @@ extension WHATWG.HTML.Event.Stream.Parser {
         } else if field.elementsEqual("id".utf8) {
             if !value.contains(0x00) {
                 id = .init(unchecked: String(decoding: value, as: UTF8.self))
+                hasID = true
             }
         } else if field.elementsEqual("retry".utf8) {
             if let time = Self.integer(value) {
@@ -233,19 +241,25 @@ extension WHATWG.HTML.Event.Stream.Parser {
         return result
     }
 
+    var name: WHATWG.HTML.Event.Stream.Event.Name? {
+        guard let type else { return form == .written ? nil : .message }
+        return type.isEmpty && form == .dispatched ? .message : .init(unchecked: String(decoding: type, as: UTF8.self))
+    }
+
     mutating func dispatch() -> WHATWG.HTML.Event.Stream.Event? {
         defer {
             data.removeAll(keepingCapacity: true)
             hasData = false
-            type.removeAll(keepingCapacity: true)
+            type = nil
+            hasID = false
             retry = nil
         }
         lastEventID = id
-        guard hasData else { return nil }
+        guard hasData || form == .written && (type != nil || hasID || retry != nil) else { return nil }
         return .init(
-            type: type.isEmpty ? .message : .init(unchecked: String(decoding: type, as: UTF8.self)),
-            data: String(decoding: data, as: UTF8.self),
-            id: lastEventID,
+            type: name,
+            data: hasData ? String(decoding: data, as: UTF8.self) : nil,
+            id: form == .written && !hasID ? nil : lastEventID,
             retry: retry
         )
     }
