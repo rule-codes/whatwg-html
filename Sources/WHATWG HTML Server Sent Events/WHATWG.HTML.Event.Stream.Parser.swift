@@ -28,8 +28,8 @@ extension WHATWG.HTML.Event.Stream {
 
         var retry: UInt?
 
-        public init() {
-            self.lastEventID = nil
+        public init(lastEventID: Event.Identifier? = nil) {
+            self.lastEventID = lastEventID
             self.reconnectionTime = nil
             self.prefix = 0
             self.line = []
@@ -38,7 +38,7 @@ extension WHATWG.HTML.Event.Stream {
             self.data = []
             self.hasData = false
             self.type = []
-            self.id = nil
+            self.id = lastEventID
             self.retry = nil
         }
     }
@@ -52,6 +52,28 @@ extension WHATWG.HTML.Event.Stream.Parser {
         _ bytes: some Swift.Sequence<UInt8>
     ) -> [WHATWG.HTML.Event.Stream.Event] {
         Array(bytes).span.bytes { (input: borrowing Span<Byte>) in parse(input) }
+    }
+
+    public mutating func parts(
+        _ bytes: some Swift.Sequence<UInt8>
+    ) -> [WHATWG.HTML.Event.Stream.Part] {
+        Array(bytes).span.bytes { (input: borrowing Span<Byte>) in parts(input) }
+    }
+
+    mutating func parts(_ input: borrowing Span<Byte>) -> [WHATWG.HTML.Event.Stream.Part] {
+        var parts: [WHATWG.HTML.Event.Stream.Part] = []
+        var start = 0
+        while start < input.count {
+            switch advance(input.extracting(start...)) {
+            case .message(let part, let consumed):
+                parts.append(part)
+                start += consumed
+
+            case .more(let consumed), .skipped(let consumed):
+                start += consumed
+            }
+        }
+        return parts
     }
 
     mutating func parse(_ input: borrowing Span<Byte>) -> [WHATWG.HTML.Event.Stream.Event] {
@@ -80,6 +102,29 @@ extension WHATWG.HTML.Event.Stream.Parser: Stream::Stream.Decoder {
     public mutating func decode(
         _ input: Span<Byte>
     ) -> sending Stream::Stream.Decoded<WHATWG.HTML.Event.Stream.Event> {
+        var start = 0
+        while start < input.count {
+            switch advance(input.extracting(start...)) {
+            case .message(.event(let event), let consumed):
+                return .message(event, consumed: start + consumed)
+
+            case .message(.comment, let consumed):
+                start += consumed
+                if !open { return .skipped(consumed: start) }
+
+            case .more(let consumed):
+                start += consumed
+
+            case .skipped(let consumed):
+                return .skipped(consumed: start + consumed)
+            }
+        }
+        return .more(consumed: start)
+    }
+
+    mutating func advance(
+        _ input: borrowing Span<Byte>
+    ) -> Stream::Stream.Decoded<WHATWG.HTML.Event.Stream.Part> {
         var index = 0
         while index < input.count {
             let byte = input[index].bitPattern
@@ -134,19 +179,21 @@ extension WHATWG.HTML.Event.Stream.Parser {
 
     mutating func close(
         consumed: Int
-    ) -> Stream::Stream.Decoded<WHATWG.HTML.Event.Stream.Event>? {
+    ) -> Stream::Stream.Decoded<WHATWG.HTML.Event.Stream.Part>? {
         defer { line.removeAll(keepingCapacity: true) }
         if line.isEmpty {
             open = false
             guard let event = dispatch() else { return .skipped(consumed: consumed) }
-            return .message(event, consumed: consumed)
+            return .message(.event(event), consumed: consumed)
         }
         guard let colon = line.firstIndex(of: 0x3A) else {
             process(field: ArraySlice(line), value: [])
             open = true
             return nil
         }
-        if colon == line.startIndex { return open ? nil : .skipped(consumed: consumed) }
+        if colon == line.startIndex {
+            return .message(.comment(String(decoding: line[(colon + 1)...], as: UTF8.self)), consumed: consumed)
+        }
         var value = line[(colon + 1)...]
         if value.first == 0x20 { value = value.dropFirst() }
         process(field: line[..<colon], value: value)

@@ -76,6 +76,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/stream", branch: "main"),
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
     ],
     targets: [
         .target(
@@ -107,6 +108,7 @@ let package = Package(
             dependencies: [
                 .target(name: "WHATWG HTML"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Stream", package: "stream"),
                 .product(name: "Product Macro", package: "product"),
             ]
@@ -200,6 +202,7 @@ let package = Package(
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"

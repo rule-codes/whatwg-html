@@ -705,6 +705,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### WHATWG_HTML_Server_Sent_Events
 
 - `WHATWG.HTML.Event` (enum)
+- `WHATWG.HTML.Event.Source` (struct)
+- `WHATWG.HTML.Event.Source.Refusal` (enum)
+- `WHATWG.HTML.Event.Source.State` (enum)
 - `WHATWG.HTML.Event.Stream` (enum)
 - `WHATWG.HTML.Event.Stream.Event` (struct)
 - `WHATWG.HTML.Event.Stream.Event.Error` (enum)
@@ -718,6 +721,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG.HTML.Event.Stream.Parser` (struct)
 - `WHATWG.HTML.Event.Stream.Parser.Failure` (typealias)
 - `WHATWG.HTML.Event.Stream.Parser.Message` (typealias)
+- `WHATWG.HTML.Event.Stream.Part` (enum)
 
 ### WHATWG_HTML_Named_Character_References
 
