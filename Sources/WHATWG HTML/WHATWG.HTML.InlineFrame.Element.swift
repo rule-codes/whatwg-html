@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.InlineFrame {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var src: WHATWG.HTML.Src.Attribute?
@@ -22,31 +25,6 @@ extension WHATWG.HTML.InlineFrame {
         public var loading: WHATWG.HTML.Loading.Attribute?
 
         public var referrerpolicy: WHATWG.HTML.ReferrerPolicy.Attribute?
-
-        public init(
-            src: WHATWG.HTML.Src.Attribute? = nil,
-            srcdoc: String? = nil,
-            name: WHATWG.HTML.Name.Attribute? = nil,
-            sandbox: String? = nil,
-            allowfullscreen: WHATWG.HTML.Allowfullscreen.Attribute? = nil,
-            allow: WHATWG.HTML.Allow.Attribute? = nil,
-            width: WHATWG.HTML.Width.Attribute? = nil,
-            height: WHATWG.HTML.Height.Attribute? = nil,
-            loading: WHATWG.HTML.Loading.Attribute? = nil,
-            referrerpolicy: WHATWG.HTML.ReferrerPolicy.Attribute? = nil
-        ) {
-            self.src = src
-            self.srcdoc = srcdoc
-            self.name = name
-            self.sandbox = sandbox
-            self.allowfullscreen = allowfullscreen
-            self.allow = allow
-            self.width = width
-            self.height = height
-            self.loading = loading
-            self.referrerpolicy = referrerpolicy
-
-        }
     }
 }
 

@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Link {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var `as`: WHATWG.HTML.As.Attribute?
@@ -34,42 +37,6 @@ extension WHATWG.HTML.Link {
         public var title: WHATWG.HTML.Title.Attribute?
 
         public var type: WHATWG.HTML.Link.`Type`.Attribute?
-
-        public init(
-            `as`: WHATWG.HTML.As.Attribute? = nil,
-            blocking: WHATWG.HTML.Blocking.Attribute? = nil,
-            crossorigin: WHATWG.HTML.Crossorigin.Attribute? = nil,
-            disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            fetchpriority: WHATWG.HTML.FetchPriority.Attribute? = nil,
-            href: WHATWG.HTML.Href.Attribute? = nil,
-            hreflang: WHATWG.HTML.Hreflang.Attribute? = nil,
-            imagesizes: WHATWG.HTML.ImageSizes.Attribute? = nil,
-            imagesrcset: WHATWG.HTML.ImageSrcSet.Attribute? = nil,
-            integrity: WHATWG.HTML.Integrity.Attribute? = nil,
-            media: WHATWG.HTML.Media.Attribute? = nil,
-            referrerpolicy: WHATWG.HTML.ReferrerPolicy.Attribute? = nil,
-            rel: WHATWG.HTML.Rel.Attribute? = nil,
-            sizes: WHATWG.HTML.Sizes.Attribute? = nil,
-            title: WHATWG.HTML.Title.Attribute? = nil,
-            type: WHATWG.HTML.Link.`Type`.Attribute? = nil
-        ) {
-            self.`as` = `as`
-            self.blocking = blocking
-            self.crossorigin = crossorigin
-            self.disabled = disabled
-            self.fetchpriority = fetchpriority
-            self.href = href
-            self.hreflang = hreflang
-            self.imagesizes = imagesizes
-            self.imagesrcset = imagesrcset
-            self.integrity = integrity
-            self.media = media
-            self.referrerpolicy = referrerpolicy
-            self.rel = rel
-            self.sizes = sizes
-            self.title = title
-            self.type = type
-        }
     }
 }
 

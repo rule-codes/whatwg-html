@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Textarea {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var autocapitalize: WHATWG.HTML.Autocapitalize.Attribute?
@@ -36,45 +39,6 @@ extension WHATWG.HTML.Textarea {
         public var spellcheck: WHATWG.HTML.Spellcheck.Attribute?
 
         public var wrap: WHATWG.HTML.Wrap.Attribute?
-
-        public init(
-            autocapitalize: WHATWG.HTML.Autocapitalize.Attribute? = nil,
-            autocomplete: WHATWG.HTML.Autocomplete.Attribute? = nil,
-            autocorrect: WHATWG.HTML.Autocorrect.Attribute? = nil,
-            autofocus: WHATWG.HTML.Autofocus.Attribute? = nil,
-            cols: WHATWG.HTML.Cols.Attribute? = nil,
-            dirname: WHATWG.HTML.Dirname.Attribute? = nil,
-            disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            form: WHATWG.HTML.Id.Attribute? = nil,
-            maxlength: WHATWG.HTML.Maxlength.Attribute? = nil,
-            minlength: WHATWG.HTML.Minlength.Attribute? = nil,
-            name: WHATWG.HTML.Name.Attribute? = nil,
-            placeholder: WHATWG.HTML.Placeholder.Attribute? = nil,
-            readonly: WHATWG.HTML.Readonly.Attribute? = nil,
-            required: WHATWG.HTML.Required.Attribute? = nil,
-            rows: WHATWG.HTML.Rows.Attribute? = nil,
-            spellcheck: WHATWG.HTML.Spellcheck.Attribute? = nil,
-            wrap: WHATWG.HTML.Wrap.Attribute? = nil
-        ) {
-            self.autocapitalize = autocapitalize
-            self.autocomplete = autocomplete
-            self.autocorrect = autocorrect
-            self.autofocus = autofocus
-            self.cols = cols
-            self.dirname = dirname
-            self.disabled = disabled
-            self.form = form
-            self.maxlength = maxlength
-            self.minlength = minlength
-            self.name = name
-            self.placeholder = placeholder
-            self.readonly = readonly
-            self.required = required
-            self.rows = rows
-            self.spellcheck = spellcheck
-            self.wrap = wrap
-
-        }
     }
 }
 

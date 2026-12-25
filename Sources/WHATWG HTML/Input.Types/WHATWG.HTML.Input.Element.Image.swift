@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension WHATWG.HTML.Input.Element {
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Image: Sendable, Hashable {
 
         public var src: WHATWG.HTML.Src.Attribute
@@ -10,21 +13,7 @@ extension WHATWG.HTML.Input.Element {
 
         public var width: WHATWG.HTML.Width.Attribute?
 
-        public var form: WHATWG.HTML.Form.Attribute
-
-        public init(
-            src: WHATWG.HTML.Src.Attribute,
-            alt: WHATWG.HTML.Alt.Attribute? = nil,
-            height: WHATWG.HTML.Height.Attribute? = nil,
-            width: WHATWG.HTML.Width.Attribute? = nil,
-            form: WHATWG.HTML.Form.Attribute = .init()
-        ) {
-            self.src = src
-            self.alt = alt
-            self.height = height
-            self.width = width
-            self.form = form
-        }
+        public var form: WHATWG.HTML.Form.Attribute = .init()
     }
 }
 

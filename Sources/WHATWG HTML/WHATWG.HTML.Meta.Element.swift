@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Meta {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var charset: WHATWG.HTML.CharSet.Attribute?
@@ -14,22 +17,6 @@ extension WHATWG.HTML.Meta {
         public var name: WHATWG.HTML.Meta.Name.Attribute?
 
         public var property: WHATWG.HTML.Meta.Property.Attribute?
-
-        public init(
-            charset: WHATWG.HTML.CharSet.Attribute? = nil,
-            content: WHATWG.HTML.Content.Attribute? = nil,
-            httpEquiv: WHATWG.HTML.HttpEquiv.Attribute? = nil,
-            media: WHATWG.HTML.Media.Attribute? = nil,
-            name: WHATWG.HTML.Meta.Name.Attribute? = nil,
-            property: WHATWG.HTML.Meta.Property.Attribute? = nil
-        ) {
-            self.charset = charset
-            self.content = content
-            self.httpEquiv = httpEquiv
-            self.media = media
-            self.name = name
-            self.property = property
-        }
 
         public init(
             property: WHATWG.HTML.Meta.Property.Attribute,

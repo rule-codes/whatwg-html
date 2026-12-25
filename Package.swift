@@ -75,6 +75,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/formatter", branch: "main", traits: ["Radix"]),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/stream", branch: "main"),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -91,6 +92,7 @@ let package = Package(
                 .product(name: "IETF RFC 6838", package: "ietf-rfc-6838"),
                 .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "Formatter", package: "formatter"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(
@@ -106,6 +108,7 @@ let package = Package(
                 .target(name: "WHATWG HTML"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "Stream", package: "stream"),
+                .product(name: "Product Macro", package: "product"),
             ]
         ),
         .target(

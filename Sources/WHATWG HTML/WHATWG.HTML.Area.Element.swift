@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Area {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var shape: Shape?
@@ -18,26 +21,6 @@ extension WHATWG.HTML.Area {
         public var rel: WHATWG.HTML.Rel.Attribute?
 
         public var target: WHATWG.HTML.Target.Attribute?
-
-        public init(
-            shape: Shape? = nil,
-            alt: WHATWG.HTML.Alt.Attribute? = nil,
-            href: WHATWG.HTML.Href.Attribute? = nil,
-            download: WHATWG.HTML.Download.Attribute? = nil,
-            ping: WHATWG.HTML.Ping.Attribute? = nil,
-            referrerpolicy: WHATWG.HTML.ReferrerPolicy.Attribute? = nil,
-            rel: WHATWG.HTML.Rel.Attribute? = nil,
-            target: WHATWG.HTML.Target.Attribute? = nil
-        ) {
-            self.shape = shape
-            self.alt = alt
-            self.href = href
-            self.download = download
-            self.ping = ping
-            self.referrerpolicy = referrerpolicy
-            self.rel = rel
-            self.target = target
-        }
 
         public init(
             shape: Shape,

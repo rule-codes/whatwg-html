@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Meter {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var value: WHATWG.HTML.Value.Attribute<Double>
@@ -16,25 +19,6 @@ extension WHATWG.HTML.Meter {
         public var optimum: WHATWG.HTML.Optimum.Attribute?
 
         public var form: WHATWG.HTML.Id.Attribute?
-
-        public init(
-            value: WHATWG.HTML.Value.Attribute<Double>,
-            minimum: WHATWG.HTML.Min.Attribute? = nil,
-            maximum: WHATWG.HTML.Max.Attribute? = nil,
-            low: WHATWG.HTML.Low.Attribute? = nil,
-            high: WHATWG.HTML.High.Attribute? = nil,
-            optimum: WHATWG.HTML.Optimum.Attribute? = nil,
-            form: WHATWG.HTML.Id.Attribute? = nil
-        ) {
-            self.value = value
-            self.minimum = minimum
-            self.maximum = maximum
-            self.low = low
-            self.high = high
-            self.optimum = optimum
-            self.form = form
-
-        }
     }
 }
 

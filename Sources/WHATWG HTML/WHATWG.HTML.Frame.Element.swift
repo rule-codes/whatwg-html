@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Frame {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var src: WHATWG.HTML.Src.Attribute?
@@ -16,24 +19,6 @@ extension WHATWG.HTML.Frame {
         public var marginwidth: WHATWG.HTML.MarginWidth.Attribute?
 
         public var frameborder: WHATWG.HTML.FrameBorder.Attribute?
-
-        public init(
-            src: WHATWG.HTML.Src.Attribute? = nil,
-            name: WHATWG.HTML.Name.Attribute? = nil,
-            noresize: WHATWG.HTML.NoResize.Attribute? = nil,
-            scrolling: WHATWG.HTML.Scrolling.Attribute? = nil,
-            marginheight: WHATWG.HTML.MarginHeight.Attribute? = nil,
-            marginwidth: WHATWG.HTML.MarginWidth.Attribute? = nil,
-            frameborder: WHATWG.HTML.FrameBorder.Attribute? = nil
-        ) {
-            self.src = src
-            self.name = name
-            self.noresize = noresize
-            self.scrolling = scrolling
-            self.marginheight = marginheight
-            self.marginwidth = marginwidth
-            self.frameborder = frameborder
-        }
     }
 }
 

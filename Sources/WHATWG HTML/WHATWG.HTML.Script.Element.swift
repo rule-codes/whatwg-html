@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Script {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var src: WHATWG.HTML.Src.Attribute?
@@ -26,35 +29,6 @@ extension WHATWG.HTML.Script {
         public var nonce: WHATWG.HTML.Nonce.Attribute?
 
         public var attributionsrc: WHATWG.HTML.AttributionSrc.Attribute?
-
-        public init(
-            src: WHATWG.HTML.Src.Attribute? = nil,
-            async: WHATWG.HTML.Async.Attribute? = nil,
-            defer: WHATWG.HTML.Defer.Attribute? = nil,
-            type: WHATWG.HTML.Script.`Type`.Attribute? = nil,
-            integrity: WHATWG.HTML.Integrity.Attribute? = nil,
-            referrerpolicy: WHATWG.HTML.ReferrerPolicy.Attribute? = nil,
-            nomodule: WHATWG.HTML.Nomodule.Attribute? = nil,
-            fetchpriority: WHATWG.HTML.FetchPriority.Attribute? = nil,
-            blocking: WHATWG.HTML.Blocking.Attribute? = nil,
-            crossorigin: WHATWG.HTML.Crossorigin.Attribute? = nil,
-            nonce: WHATWG.HTML.Nonce.Attribute? = nil,
-            attributionsrc: WHATWG.HTML.AttributionSrc.Attribute? = nil
-        ) {
-            self.src = src
-            self.async = async
-            self.defer = `defer`
-            self.type = type
-            self.integrity = integrity
-            self.referrerpolicy = referrerpolicy
-            self.nomodule = nomodule
-            self.fetchpriority = fetchpriority
-            self.blocking = blocking
-            self.crossorigin = crossorigin
-            self.nonce = nonce
-            self.attributionsrc = attributionsrc
-
-        }
     }
 }
 

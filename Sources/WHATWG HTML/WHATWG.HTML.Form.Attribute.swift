@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension WHATWG.HTML.Form {
     // UNFROZEN: a record of attributes; more attributes will join
+    @Memberwise
     public struct Attribute: Sendable, Hashable {
 
         public var acceptCharset: WHATWG.HTML.AcceptCharset.Attribute?
@@ -13,22 +16,6 @@ extension WHATWG.HTML.Form {
         public var novalidate: WHATWG.HTML.FormNovalidate.Attribute?
 
         public var target: WHATWG.HTML.FormTarget.Attribute?
-
-        public init(
-            acceptCharset: WHATWG.HTML.AcceptCharset.Attribute? = nil,
-            action: WHATWG.HTML.FormAction.Attribute? = nil,
-            enctype: WHATWG.HTML.FormEncType.Attribute? = nil,
-            method: WHATWG.HTML.FormMethod.Attribute? = nil,
-            novalidate: WHATWG.HTML.FormNovalidate.Attribute? = nil,
-            target: WHATWG.HTML.FormTarget.Attribute? = nil
-        ) {
-            self.acceptCharset = acceptCharset
-            self.action = action
-            self.enctype = enctype
-            self.method = method
-            self.novalidate = novalidate
-            self.target = target
-        }
     }
 }
 

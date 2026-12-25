@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Source {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var type: WHATWG.HTML.Source.`Type`.Attribute?
@@ -16,24 +19,6 @@ extension WHATWG.HTML.Source {
         public var height: WHATWG.HTML.Height.Attribute?
 
         public var width: WHATWG.HTML.Width.Attribute?
-
-        public init(
-            type: WHATWG.HTML.Source.`Type`.Attribute? = nil,
-            src: WHATWG.HTML.Src.Attribute? = nil,
-            srcset: WHATWG.HTML.SrcSet.Attribute? = nil,
-            sizes: WHATWG.HTML.Sizes.Attribute? = nil,
-            media: WHATWG.HTML.Media.Attribute? = nil,
-            height: WHATWG.HTML.Height.Attribute? = nil,
-            width: WHATWG.HTML.Width.Attribute? = nil
-        ) {
-            self.type = type
-            self.src = src
-            self.srcset = srcset
-            self.sizes = sizes
-            self.media = media
-            self.height = height
-            self.width = width
-        }
     }
 }
 

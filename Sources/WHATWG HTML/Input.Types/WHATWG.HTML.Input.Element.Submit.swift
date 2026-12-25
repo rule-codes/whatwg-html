@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension WHATWG.HTML.Input.Element {
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Submit: Sendable, Hashable {
 
         public var value: WHATWG.HTML.Value.Attribute<String>?
@@ -13,22 +16,6 @@ extension WHATWG.HTML.Input.Element {
         public var formnovalidate: WHATWG.HTML.FormNovalidate.Attribute?
 
         public var formtarget: WHATWG.HTML.FormTarget.Attribute?
-
-        public init(
-            value: WHATWG.HTML.Value.Attribute<String>? = nil,
-            formaction: WHATWG.HTML.FormAction.Attribute? = nil,
-            formenctype: WHATWG.HTML.FormEncType.Attribute? = nil,
-            formmethod: WHATWG.HTML.FormMethod.Attribute? = nil,
-            formnovalidate: WHATWG.HTML.FormNovalidate.Attribute? = nil,
-            formtarget: WHATWG.HTML.FormTarget.Attribute? = nil
-        ) {
-            self.value = value
-            self.formaction = formaction
-            self.formenctype = formenctype
-            self.formmethod = formmethod
-            self.formnovalidate = formnovalidate
-            self.formtarget = formtarget
-        }
     }
 }
 

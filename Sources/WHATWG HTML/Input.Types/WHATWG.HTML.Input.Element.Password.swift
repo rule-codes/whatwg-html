@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension WHATWG.HTML.Input.Element {
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Password: Sendable, Hashable {
 
         public var value: WHATWG.HTML.Value.Attribute<String>?
@@ -19,28 +22,6 @@ extension WHATWG.HTML.Input.Element {
         public var autocomplete: WHATWG.HTML.Autocomplete.Attribute?
 
         public var required: WHATWG.HTML.Required.Attribute?
-
-        public init(
-            value: WHATWG.HTML.Value.Attribute<String>? = nil,
-            maxlength: WHATWG.HTML.Maxlength.Attribute? = nil,
-            minlength: WHATWG.HTML.Minlength.Attribute? = nil,
-            pattern: WHATWG.HTML.Pattern.Attribute? = nil,
-            placeholder: WHATWG.HTML.Placeholder.Attribute? = nil,
-            readonly: WHATWG.HTML.Readonly.Attribute? = nil,
-            size: WHATWG.HTML.Size.Attribute? = nil,
-            autocomplete: WHATWG.HTML.Autocomplete.Attribute? = nil,
-            required: WHATWG.HTML.Required.Attribute? = nil
-        ) {
-            self.value = value
-            self.maxlength = maxlength
-            self.minlength = minlength
-            self.pattern = pattern
-            self.placeholder = placeholder
-            self.readonly = readonly
-            self.size = size
-            self.autocomplete = autocomplete
-            self.required = required
-        }
     }
 }
 

@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Button {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var type: WHATWG.HTML.Button.`Type`.Attribute?
@@ -28,36 +31,6 @@ extension WHATWG.HTML.Button {
         public var popovertarget: WHATWG.HTML.PopoverTarget.Attribute?
 
         public var popovertargetaction: WHATWG.HTML.PopoverTargetAction.Attribute?
-
-        public init(
-            type: WHATWG.HTML.Button.`Type`.Attribute? = nil,
-            disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            form: WHATWG.HTML.Id.Attribute? = nil,
-            name: WHATWG.HTML.Name.Attribute? = nil,
-            value: WHATWG.HTML.Value.Attribute<String>? = nil,
-            autofocus: WHATWG.HTML.Autofocus.Attribute? = nil,
-            formaction: WHATWG.HTML.FormAction.Attribute? = nil,
-            formenctype: WHATWG.HTML.FormEncType.Attribute? = nil,
-            formmethod: WHATWG.HTML.FormMethod.Attribute? = nil,
-            formnovalidate: WHATWG.HTML.FormNovalidate.Attribute? = nil,
-            formtarget: WHATWG.HTML.FormTarget.Attribute? = nil,
-            popovertarget: WHATWG.HTML.PopoverTarget.Attribute? = nil,
-            popovertargetaction: WHATWG.HTML.PopoverTargetAction.Attribute? = nil
-        ) {
-            self.type = type
-            self.disabled = disabled
-            self.form = form
-            self.name = name
-            self.value = value
-            self.autofocus = autofocus
-            self.formaction = formaction
-            self.formenctype = formenctype
-            self.formmethod = formmethod
-            self.formnovalidate = formnovalidate
-            self.formtarget = formtarget
-            self.popovertarget = popovertarget
-            self.popovertargetaction = popovertargetaction
-        }
     }
 }
 

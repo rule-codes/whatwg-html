@@ -1,5 +1,8 @@
+import Product_Macro
+
 extension WHATWG.HTML.Input.Element {
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Time: Sendable, Hashable {
 
         public var value: WHATWG.HTML.Value.Attribute<String>?
@@ -15,24 +18,6 @@ extension WHATWG.HTML.Input.Element {
         public var step: WHATWG.HTML.Step.Attribute?
 
         public var required: WHATWG.HTML.Required.Attribute?
-
-        public init(
-            value: WHATWG.HTML.Value.Attribute<String>? = nil,
-            list: WHATWG.HTML.List.Attribute? = nil,
-            minimum: WHATWG.HTML.Min.Attribute? = nil,
-            maximum: WHATWG.HTML.Max.Attribute? = nil,
-            readonly: WHATWG.HTML.Readonly.Attribute? = nil,
-            step: WHATWG.HTML.Step.Attribute? = nil,
-            required: WHATWG.HTML.Required.Attribute? = nil
-        ) {
-            self.value = value
-            self.list = list
-            self.minimum = minimum
-            self.maximum = maximum
-            self.readonly = readonly
-            self.step = step
-            self.required = required
-        }
     }
 }
 

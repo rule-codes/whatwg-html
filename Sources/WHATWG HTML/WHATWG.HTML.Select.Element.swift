@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Select {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var multiple: WHATWG.HTML.Multiple.Attribute?
@@ -16,24 +19,6 @@ extension WHATWG.HTML.Select {
         public var form: WHATWG.HTML.Id.Attribute?
 
         public var autofocus: WHATWG.HTML.Autofocus.Attribute?
-
-        public init(
-            multiple: WHATWG.HTML.Multiple.Attribute? = nil,
-            name: WHATWG.HTML.Name.Attribute? = nil,
-            required: WHATWG.HTML.Required.Attribute? = nil,
-            size: WHATWG.HTML.Size.Attribute? = nil,
-            disabled: WHATWG.HTML.Disabled.Attribute? = nil,
-            form: WHATWG.HTML.Id.Attribute? = nil,
-            autofocus: WHATWG.HTML.Autofocus.Attribute? = nil
-        ) {
-            self.multiple = multiple
-            self.name = name
-            self.required = required
-            self.size = size
-            self.disabled = disabled
-            self.form = form
-            self.autofocus = autofocus
-        }
     }
 }
 

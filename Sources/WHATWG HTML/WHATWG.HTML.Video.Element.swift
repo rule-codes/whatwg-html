@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Video {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var src: WHATWG.HTML.Src.Attribute?
@@ -30,39 +33,6 @@ extension WHATWG.HTML.Video {
         public var disablepictureinpicture: WHATWG.HTML.DisablePictureInPicture.Attribute?
 
         public var disableremoteplayback: WHATWG.HTML.DisableRemotePlayback.Attribute?
-
-        public init(
-            src: WHATWG.HTML.Src.Attribute? = nil,
-            controls: WHATWG.HTML.Controls.Attribute? = nil,
-            autoplay: WHATWG.HTML.Autoplay.Attribute? = nil,
-            poster: WHATWG.HTML.Poster.Attribute? = nil,
-            loop: WHATWG.HTML.Loop.Attribute? = nil,
-            muted: WHATWG.HTML.Muted.Attribute? = nil,
-            width: WHATWG.HTML.Width.Attribute? = nil,
-            height: WHATWG.HTML.Height.Attribute? = nil,
-            preload: WHATWG.HTML.Preload.Attribute? = nil,
-            playsinline: WHATWG.HTML.Playsinline.Attribute? = nil,
-            crossorigin: WHATWG.HTML.Crossorigin.Attribute? = nil,
-            controlslist: WHATWG.HTML.ControlsList.Attribute? = nil,
-            disablepictureinpicture: WHATWG.HTML.DisablePictureInPicture.Attribute? = nil,
-            disableremoteplayback: WHATWG.HTML.DisableRemotePlayback.Attribute? = nil
-        ) {
-            self.src = src
-            self.controls = controls
-            self.autoplay = autoplay
-            self.poster = poster
-            self.loop = loop
-            self.muted = muted
-            self.width = width
-            self.height = height
-            self.preload = preload
-            self.playsinline = playsinline
-            self.crossorigin = crossorigin
-            self.controlslist = controlslist
-            self.disablepictureinpicture = disablepictureinpicture
-            self.disableremoteplayback = disableremoteplayback
-
-        }
     }
 }
 

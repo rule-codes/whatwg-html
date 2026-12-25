@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.TableHeader {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var abbr: WHATWG.HTML.Abbr.Attribute?
@@ -12,21 +15,6 @@ extension WHATWG.HTML.TableHeader {
         public var rowspan: WHATWG.HTML.RowSpan.Attribute?
 
         public var scope: WHATWG.HTML.Scope.Attribute?
-
-        public init(
-            abbr: WHATWG.HTML.Abbr.Attribute? = nil,
-            colspan: WHATWG.HTML.ColSpan.Attribute? = nil,
-            headers: WHATWG.HTML.Headers.Attribute? = nil,
-            rowspan: WHATWG.HTML.RowSpan.Attribute? = nil,
-            scope: WHATWG.HTML.Scope.Attribute? = nil
-        ) {
-            self.abbr = abbr
-            self.colspan = colspan
-            self.headers = headers
-            self.rowspan = rowspan
-            self.scope = scope
-
-        }
     }
 }
 

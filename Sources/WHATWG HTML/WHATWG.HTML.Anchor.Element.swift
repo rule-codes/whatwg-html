@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Anchor {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var attributionsrc: WHATWG.HTML.AttributionSrc.Attribute?
@@ -18,26 +21,6 @@ extension WHATWG.HTML.Anchor {
         public var rel: WHATWG.HTML.Rel.Attribute?
 
         public var target: WHATWG.HTML.Target.Attribute?
-
-        public init(
-            attributionsrc: WHATWG.HTML.AttributionSrc.Attribute? = nil,
-            download: WHATWG.HTML.Download.Attribute? = nil,
-            href: WHATWG.HTML.Href.Attribute? = nil,
-            hreflang: WHATWG.HTML.Hreflang.Attribute? = nil,
-            ping: WHATWG.HTML.Ping.Attribute? = nil,
-            referrerpolicy: WHATWG.HTML.ReferrerPolicy.Attribute? = nil,
-            rel: WHATWG.HTML.Rel.Attribute? = nil,
-            target: WHATWG.HTML.Target.Attribute? = nil
-        ) {
-            self.attributionsrc = attributionsrc
-            self.download = download
-            self.href = href
-            self.hreflang = hreflang
-            self.ping = ping
-            self.referrerpolicy = referrerpolicy
-            self.rel = rel
-            self.target = target
-        }
     }
 }
 

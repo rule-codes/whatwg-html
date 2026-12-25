@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.Audio {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var src: WHATWG.HTML.Src.Attribute?
@@ -20,29 +23,6 @@ extension WHATWG.HTML.Audio {
         public var controlslist: WHATWG.HTML.ControlsList.Attribute?
 
         public var disableremoteplayback: WHATWG.HTML.DisableRemotePlayback.Attribute?
-
-        public init(
-            src: WHATWG.HTML.Src.Attribute? = nil,
-            controls: WHATWG.HTML.Controls.Attribute? = nil,
-            autoplay: WHATWG.HTML.Autoplay.Attribute? = nil,
-            loop: WHATWG.HTML.Loop.Attribute? = nil,
-            muted: WHATWG.HTML.Muted.Attribute? = nil,
-            preload: WHATWG.HTML.Preload.Attribute? = nil,
-            crossorigin: WHATWG.HTML.Crossorigin.Attribute? = nil,
-            controlslist: WHATWG.HTML.ControlsList.Attribute? = nil,
-            disableremoteplayback: WHATWG.HTML.DisableRemotePlayback.Attribute? = nil
-        ) {
-            self.src = src
-            self.controls = controls
-            self.autoplay = autoplay
-            self.loop = loop
-            self.muted = muted
-            self.preload = preload
-            self.crossorigin = crossorigin
-            self.controlslist = controlslist
-            self.disableremoteplayback = disableremoteplayback
-
-        }
     }
 }
 

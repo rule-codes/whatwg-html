@@ -1,6 +1,9 @@
+import Product_Macro
+
 extension WHATWG.HTML.ExternalObject {
 
     // UNFROZEN: an element's attributes; the standard adds attributes
+    @Memberwise
     public struct Element: WHATWG.HTML.Element {
 
         public var data: WHATWG.HTML.ExternalObject.Data.Attribute?
@@ -16,25 +19,6 @@ extension WHATWG.HTML.ExternalObject {
         public var width: WHATWG.HTML.Width.Attribute?
 
         public var usemap: WHATWG.HTML.Usemap.Attribute?
-
-        public init(
-            data: WHATWG.HTML.ExternalObject.Data.Attribute? = nil,
-            type: WHATWG.HTML.ExternalObject.`Type`.Attribute? = nil,
-            form: WHATWG.HTML.Id.Attribute? = nil,
-            name: WHATWG.HTML.Name.Attribute? = nil,
-            height: WHATWG.HTML.Height.Attribute? = nil,
-            width: WHATWG.HTML.Width.Attribute? = nil,
-            usemap: WHATWG.HTML.Usemap.Attribute? = nil
-        ) {
-            self.data = data
-            self.type = type
-            self.form = form
-            self.name = name
-            self.height = height
-            self.width = width
-            self.usemap = usemap
-
-        }
     }
 }
 
