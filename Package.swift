@@ -29,6 +29,10 @@ let package = Package(
             targets: ["WHATWG HTML Cross Origin Opener Policy"]
         ),
         .library(
+            name: "WHATWG HTML Named Character References",
+            targets: ["WHATWG HTML Named Character References"]
+        ),
+        .library(
             name: "WHATWG HTML Tokenizer",
             targets: ["WHATWG HTML Tokenizer"]
         ),
@@ -111,9 +115,16 @@ let package = Package(
             ]
         ),
         .target(
-            name: "WHATWG HTML Tokenizer",
+            name: "WHATWG HTML Named Character References",
             dependencies: [
                 .target(name: "WHATWG HTML")
+            ]
+        ),
+        .target(
+            name: "WHATWG HTML Tokenizer",
+            dependencies: [
+                .target(name: "WHATWG HTML"),
+                .target(name: "WHATWG HTML Named Character References"),
             ]
         ),
         .target(
@@ -166,6 +177,13 @@ let package = Package(
                 ),
             ],
             resources: [.copy("Fixtures")]
+        ),
+        .testTarget(
+            name: "WHATWG HTML Named Character References Tests",
+            dependencies: [
+                .target(name: "WHATWG HTML"),
+                .target(name: "WHATWG HTML Named Character References"),
+            ]
         ),
         .testTarget(
             name: "WHATWG HTML Tests",

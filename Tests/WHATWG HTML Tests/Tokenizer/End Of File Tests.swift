@@ -20,9 +20,4 @@ import WHATWG_HTML_Tokenizer
     @Test func `a hexadecimal character reference is read`() {
         #expect(tokens("&#x41;") == [.text("A")])
     }
-
-    @Test func `a named character reference gives its characters`() {
-        #expect(WHATWG.HTML.Tokenizer.Reference.characters(named: "amp;") == "&")
-        #expect(WHATWG.HTML.Tokenizer.Reference.characters(named: "nothing;") == nil)
-    }
 }

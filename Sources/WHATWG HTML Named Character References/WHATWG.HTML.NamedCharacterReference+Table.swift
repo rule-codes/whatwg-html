@@ -1,6 +1,6 @@
 public import WHATWG_HTML
 
-extension WHATWG.HTML.Tokenizer.Reference {
+extension WHATWG.HTML.NamedCharacterReference {
 
     public static let names: [String] = [
         "AElig",
@@ -2236,7 +2236,7 @@ extension WHATWG.HTML.Tokenizer.Reference {
         "zwnj;",
     ]
 
-    static let replacements: [String] = [
+    package static let replacements: [String] = [
         "\u{C6}",
         "\u{C6}",
         "\u{26}",

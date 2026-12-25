@@ -19,24 +19,6 @@ import WHATWG_HTML
         return tag.attributes.first?.value
     }
 
-    @Test func `The table has every entry of entities.json in order`() {
-        #expect(Reference.names.count == 2231)
-        #expect(Reference.replacements.count == 2231)
-        #expect(Reference.names.filter { !$0.hasSuffix(";") }.count == 106)
-        let pairs = zip(Reference.names, Reference.names.dropFirst())
-        #expect(pairs.allSatisfy { $0.utf8.lexicographicallyPrecedes($1.utf8) })
-    }
-
-    @Test func `The table gives the characters of a name`() {
-        #expect(Reference.characters(named: "amp;") == "&")
-        #expect(Reference.characters(named: "amp") == "&")
-        #expect(Reference.characters(named: "AElig;") == "Æ")
-        #expect(Reference.characters(named: "NotEqualTilde;") == "\u{2242}\u{338}")
-        #expect(Reference.characters(named: "CounterClockwiseContourIntegral;") == "\u{2233}")
-        #expect(Reference.characters(named: "notin") == nil)
-        #expect(Reference.characters(named: "bogus;") == nil)
-    }
-
     @Test func `A number gives the character the standard maps it to`() {
         #expect(Reference.character(numbered: 0x41) == "A")
         #expect(Reference.character(numbered: 0) == "\u{FFFD}")

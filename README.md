@@ -13,6 +13,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "WHATWG HTML Form Data", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Server Sent Events", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Cross Origin Opener Policy", package: "whatwg-html")`
+- `.product(name: "WHATWG HTML Named Character References", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Tokenizer", package: "whatwg-html")`
 
 ## Products
@@ -21,6 +22,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG HTML Form Data` (library)
 - `WHATWG HTML Server Sent Events` (library)
 - `WHATWG HTML Cross Origin Opener Policy` (library)
+- `WHATWG HTML Named Character References` (library)
 - `WHATWG HTML Tokenizer` (library)
 
 ## Platforms
@@ -716,6 +718,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG.HTML.Event.Stream.Parser` (struct)
 - `WHATWG.HTML.Event.Stream.Parser.Failure` (typealias)
 - `WHATWG.HTML.Event.Stream.Parser.Message` (typealias)
+
+### WHATWG_HTML_Named_Character_References
+
+- `WHATWG.HTML.NamedCharacterReference` (enum)
 
 ### WHATWG_HTML_Tokenizer
 
