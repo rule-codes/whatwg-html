@@ -46,6 +46,12 @@
             #expect(parts("<title>a</b></title>") == ["-", "-", "<title> </title>", "a</b>", "-"])
         }
 
+        @Test func `text does not reach into a tag that the end of the input breaks off`() {
+            for (text, part) in [("&<a", "&"), ("<<s", "<"), ("&</>", "&"), ("a<<p x=1", "a<")] {
+                #expect(parts(text).last == part, "\(text)")
+            }
+        }
+
         @Test func `text that tags without a node divide has a range for each piece`() {
             #expect(parts("<p>a</b>b") == ["-", "-", "-", "<p> -", "a|b"])
             #expect(

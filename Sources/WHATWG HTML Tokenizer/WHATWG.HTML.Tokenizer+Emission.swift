@@ -48,6 +48,7 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func reconsume(in next: State) {
         index -= 1
+        textEnd = Swift.min(textEnd, index)
         state = next
     }
 
