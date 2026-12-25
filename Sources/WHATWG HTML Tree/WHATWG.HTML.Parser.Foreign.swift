@@ -63,7 +63,7 @@
         ])
 
         private static func lowered(_ names: [String]) -> [String: String] {
-            Dictionary(names.map { ($0.lowercased(), $0) }) { first, _ in first }
+            Dictionary(uniqueKeysWithValues: names.map { ($0.lowercased(), $0) })
         }
     }
 #endif

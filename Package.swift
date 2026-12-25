@@ -137,6 +137,7 @@ let package = Package(
             dependencies: [
                 .target(name: "WHATWG HTML"),
                 .target(name: "WHATWG HTML Tokenizer"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Tree"])),
                 .product(
                     name: "Byte",
                     package: "byte",
@@ -200,6 +201,7 @@ let package = Package(
                 .target(name: "WHATWG HTML Tokenizer"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "ISO 8601-1", package: "iso-8601-1"),
                 .product(name: "IETF RFC 6531", package: "ietf-rfc-6531"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),

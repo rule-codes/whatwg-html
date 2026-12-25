@@ -1,4 +1,5 @@
 #if Tree
+    import Cardinal
     import WHATWG_DOM
     import WHATWG_DOM_Forest
     import WHATWG_HTML
@@ -24,7 +25,7 @@
             let end = offset + count
             let start = offset == 0 ? tokenizer.range.lowerBound : tokenizer.position(of: offset)
             let place = start..<(isLast ? tokenizer.range.upperBound : tokenizer.position(of: end))
-            pieces = [WHATWG.HTML.Position.Piece(range: place, count: count)]
+            pieces = [WHATWG.HTML.Position.Piece(range: place, count: Cardinal(UInt(count)))]
             return end
         }
     }

@@ -136,6 +136,17 @@
             #expect(try fragment("<![CDATA[x]]><g/>", in: .init(local: "svg", namespace: .svg)) == "x<g></g>")
         }
 
+        @Test func `an HTML integration point is read from the encoding of its context`() throws {
+            var document = WHATWG.HTML.Parser().document(
+                "<math><annotation-xml encoding=text/html></annotation-xml></math>"
+            )
+            let context = try #require(
+                document.tree.forest.elements(named: "annotation-xml", in: .mathml, under: document.node).first
+            )
+            let fragment = try WHATWG.HTML.Parser().fragment("<x/>y", in: context, of: &document.tree)
+            #expect(document.tree.html(in: fragment.node) == "<x>y</x>")
+        }
+
         @Test func `a fragment needs an element as context`() {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))

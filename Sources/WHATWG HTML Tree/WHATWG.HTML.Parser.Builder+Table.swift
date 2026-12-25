@@ -149,7 +149,7 @@
                 return .done
 
             default:
-                let text = tableText[...]
+                let text = Substring(tableText)
                 tableText = ""
                 pieces = tablePieces
                 if text.utf8.allSatisfy(\.isHTMLWhitespace) {

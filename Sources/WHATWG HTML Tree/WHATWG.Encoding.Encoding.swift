@@ -12,7 +12,7 @@
         }
 
         init?(content: some Swift.Collection<UInt8>) {
-            var rest = content[...]
+            var rest = content.dropFirst(0)
             while true {
                 guard let word = Self.position(of: "charset", in: rest) else { return nil }
                 rest = rest[word...].dropFirst(7).drop { $0.isHTMLWhitespace }

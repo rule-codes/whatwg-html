@@ -6,7 +6,7 @@
 
     extension WHATWG.HTML {
 
-        public struct Fragment: Sendable {
+        public struct Fragment: Sendable, Hashable {
 
             public let node: WHATWG.DOM.Node
 

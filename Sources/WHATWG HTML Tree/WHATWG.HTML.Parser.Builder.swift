@@ -145,7 +145,7 @@
 
             case .text(let text):
                 var offset = 0
-                var rest = text[...]
+                var rest = Substring(text)
                 if skipsNewline, rest.utf8.first == 0x0A {
                     rest = rest[rest.utf8.index(after: rest.startIndex)...]
                     offset = 1

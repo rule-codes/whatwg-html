@@ -7,6 +7,10 @@ import WHATWG_HTML_Tokenizer
     typealias Tokenizer = WHATWG.HTML.Tokenizer
     typealias Tag = WHATWG.HTML.Token.Tag
 
+    @Test func `bytes are read in the state they are given`() {
+        #expect(Array(Tokenizer([UInt8]("<b>".utf8), in: .data)) == [.start(Tag(name: "b"))])
+    }
+
     @Test func `a tokenizer whose state is set from outside does not leave the data state by itself`() {
         #expect(Array(Tokenizer("<title><b>", in: .data)) == [.start(Tag(name: "title")), .start(Tag(name: "b"))])
     }

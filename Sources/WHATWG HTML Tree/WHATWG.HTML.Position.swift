@@ -1,4 +1,5 @@
 #if Tree
+    import Cardinal
     public import WHATWG_HTML
     import WHATWG_HTML_Tokenizer
 
@@ -58,7 +59,7 @@
                     append(
                         Element(
                             range: last.range.lowerBound..<other.range.upperBound,
-                            count: last.count + other.count
+                            count: Cardinal(UInt(last.count + other.count))
                         )
                     )
                 } else {

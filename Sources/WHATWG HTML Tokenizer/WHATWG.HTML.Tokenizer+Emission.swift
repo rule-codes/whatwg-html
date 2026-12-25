@@ -81,7 +81,7 @@ extension WHATWG.HTML.Tokenizer {
         guard !text.isEmpty else { return }
         let range = original(textStart)..<original(Swift.min(textEnd, end))
         tokens.append(
-            Emitted(token: .text(string(text[...])), range: range, start: textStart, seams: seams)
+            Emitted(token: .text(string(text[0...])), range: range, start: textStart, seams: seams)
         )
         text.removeAll(keepingCapacity: true)
         seams = []
@@ -129,7 +129,7 @@ extension WHATWG.HTML.Tokenizer {
         attributes.append(
             WHATWG.HTML.Token.Attribute(
                 name: string(names.last),
-                value: string(value[...])
+                value: string(value[0...])
             )
         )
         names.finishLast()
@@ -140,7 +140,7 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func emitTag() {
         commitAttribute()
-        let name = string(tagName[...])
+        let name = string(tagName[0...])
         let tag = WHATWG.HTML.Token.Tag(name: name, attributes: attributes, selfClosing: tagSelfClosing)
         state = .data
         if tagIsEnd {
