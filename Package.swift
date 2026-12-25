@@ -48,7 +48,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/whatwg", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/whatwg-dom", branch: "main", traits: ["Forest"]),
         .package(url: "https://github.com/rule-codes/whatwg-encoding", branch: "main", traits: ["Multibyte"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
@@ -82,7 +82,7 @@ let package = Package(
         .target(
             name: "WHATWG HTML",
             dependencies: [
-                .product(name: "WHATWG", package: "whatwg"),
+                .product(name: "WHATWG", package: "whatwg-publications"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Cardinal", package: "cardinal"),
