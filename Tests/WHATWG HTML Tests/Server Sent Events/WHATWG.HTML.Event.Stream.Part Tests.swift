@@ -60,6 +60,25 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(plain.parse(bytes) == events)
     }
 
+    @Test func `An array, a slice and a sequence without one block give the same parts`() {
+        let bytes = Array(": a\r\ndata: é\r\n:b\r\n\r\nid: 2\ndata: c\n\n".utf8)
+        let padded = [0x41] + bytes + [0x42]
+        let slice = padded.dropFirst().dropLast()
+        let scattered = bytes.lazy.map { $0 }
+        #expect(slice.withContiguousStorageIfAvailable { _ in true } == true)
+        #expect(scattered.withContiguousStorageIfAvailable { _ in true } == nil)
+
+        var whole = Parser()
+        let expected = whole.parts(bytes)
+        #expect(expected.count == 4)
+        var sliced = Parser()
+        #expect(sliced.parts(slice) == expected)
+        #expect(sliced == whole)
+        var lazy = Parser()
+        #expect(lazy.parts(scattered) == expected)
+        #expect(lazy == whole)
+    }
+
     @Test func `A parser that starts from an ID gives it to the events until the stream sets another`() {
         var parser = Parser(lastEventID: "7")
         #expect(parser.lastEventID == "7")

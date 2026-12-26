@@ -57,13 +57,24 @@ extension WHATWG.HTML.Event.Stream.Parser {
     public mutating func parse(
         _ bytes: some Swift.Sequence<UInt8>
     ) -> [WHATWG.HTML.Event.Stream.Event] {
-        Array(bytes).span.bytes { (input: borrowing Span<Byte>) in parse(input) }
+        read(bytes) { parser, input in parser.parse(input) }
     }
 
     public mutating func parts(
         _ bytes: some Swift.Sequence<UInt8>
     ) -> [WHATWG.HTML.Event.Stream.Part] {
-        Array(bytes).span.bytes { (input: borrowing Span<Byte>) in parts(input) }
+        read(bytes) { parser, input in parser.parts(input) }
+    }
+
+    private mutating func read<Result>(
+        _ bytes: some Swift.Sequence<UInt8>,
+        _ body: (inout Self, borrowing Span<Byte>) -> Result
+    ) -> Result {
+        let inPlace = bytes.withContiguousStorageIfAvailable { buffer in
+            unsafe buffer.span.bytes { (input: borrowing Span<Byte>) in body(&self, input) }
+        }
+        if let inPlace { return inPlace }
+        return Array(bytes).span.bytes { (input: borrowing Span<Byte>) in body(&self, input) }
     }
 
     mutating func parts(_ input: borrowing Span<Byte>) -> [WHATWG.HTML.Event.Stream.Part] {
