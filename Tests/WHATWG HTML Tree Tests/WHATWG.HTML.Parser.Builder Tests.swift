@@ -103,6 +103,7 @@
 
         @Test(arguments: [
             ("<select><select>", ["<select>"]),
+            ("<b><select></b></select></b>", ["</b>"]),
             ("<select><input>", ["<input>"]),
             ("<select><hr></select>", []),
             ("<select><b><hr></b></select>", []),
@@ -271,6 +272,10 @@
             #expect(body("<dl><dt><dd></dt>b</dl>") == "<dl><dt></dt><dd>b</dd></dl>")
         }
 
+        @Test func `an end tag reaches out of MathML that is no text`() {
+            #expect(body("<foo><math></foo>x") == "<foo><math></math></foo>x")
+        }
+
         @Test(arguments: ["mi", "annotation-xml"])
         func `an end tag does not reach out of a MathML text`(name: String) {
             #expect(body("<foo><math><\(name)></foo>x") == "<foo><math><\(name)>x</\(name)></math></foo>")
@@ -291,6 +296,16 @@
             #expect(
                 body("<table><tr><b></tr><input type=hidden></table>")
                     == "<b></b><table><tbody><tr></tr><input type=\"hidden\"></tbody></table>"
+            )
+        }
+
+        @Test func `a column stands in the table and not in the formatting in front of it`() {
+            #expect(body("<table><b><col></table>") == "<b></b><table><colgroup><col></colgroup></table>")
+        }
+
+        @Test func `the end tag of a section that is not open leaves the row open`() {
+            #expect(
+                body("<table><tr></tfoot><td>x</table>") == "<table><tbody><tr><td>x</td></tr></tbody></table>"
             )
         }
 

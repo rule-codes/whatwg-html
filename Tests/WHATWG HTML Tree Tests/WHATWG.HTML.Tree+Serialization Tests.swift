@@ -34,6 +34,14 @@
             #expect(tree.html(of: element) == "<b:a></b:a>")
         }
 
+        @Test func `a CDATA section is written as escaped text`() throws {
+            var tree = WHATWG.HTML.Tree()
+            let document = tree.forest.create(WHATWG.DOM.Document(.xml))
+            let element = tree.forest.create(WHATWG.DOM.Name(local: "a", namespace: .svg), in: document)
+            try tree.forest.append(tree.forest.create(section: "b<c", in: document), to: element)
+            #expect(tree.html(of: element) == "<a>b&lt;c</a>")
+        }
+
         @Test func `the content of a template is written inside it`() {
             let html = "<html><head><template><p>x</p><template>y</template></template></head><body></body></html>"
             let document = WHATWG.HTML.Parser().document(html)

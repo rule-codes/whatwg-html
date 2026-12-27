@@ -11,7 +11,10 @@
         }
 
         public func html(of node: WHATWG.DOM.Node, scripting: WHATWG.HTML.Scripting = .disabled) -> String {
-            write(from: node, through: .node, scripting)
+            switch forest[node] {
+            case .document, .fragment: html(in: node, scripting: scripting)
+            case .doctype, .element, .text, .section, .instruction, .comment: write(from: node, through: .node, scripting)
+            }
         }
 
         private func child(of node: WHATWG.DOM.Node) -> WHATWG.DOM.Node? {
@@ -62,34 +65,33 @@
             _ scripting: WHATWG.HTML.Scripting,
             into bytes: inout [UInt8]
         ) -> String? {
-            switch forest[node] {
-            case .text(let data), .section(let data):
-                if let parent = forest.parent(of: node), case .element(let element) = forest[parent],
-                    element.isRaw(scripting)
-                {
-                    bytes.append(contentsOf: data.utf8)
-                } else {
-                    WHATWG.HTML.Escaping.text.escape(data, into: &bytes)
-                }
-
-            case .comment(let data):
-                bytes.append(contentsOf: "<!--\(data)-->".utf8)
-
-            case .instruction(let instruction):
-                bytes.append(contentsOf: "<?\(instruction.target) \(instruction.data)?>".utf8)
-
-            case .doctype(let doctype):
-                bytes.append(contentsOf: "<!DOCTYPE \(doctype.name)>".utf8)
-
-            case .document, .fragment:
-                return ""
-
-            case .element(let element):
+            let content = forest[node]
+            if case .element(let element) = content {
                 let name = element.tag
                 write(element, name, into: &bytes)
                 return element.isVoid ? nil : "</\(name)>"
             }
+            if case .text(let data) = content { write(data, of: node, scripting, into: &bytes) }
+            if case .section(let data) = content { write(data, of: node, scripting, into: &bytes) }
+            if case .comment(let data) = content { bytes.append(contentsOf: "<!--\(data)-->".utf8) }
+            if case .instruction(let instruction) = content {
+                bytes.append(contentsOf: "<?\(instruction.target) \(instruction.data)?>".utf8)
+            }
+            if case .doctype(let doctype) = content { bytes.append(contentsOf: "<!DOCTYPE \(doctype.name)>".utf8) }
             return nil
+        }
+
+        private func write(
+            _ data: String,
+            of node: WHATWG.DOM.Node,
+            _ scripting: WHATWG.HTML.Scripting,
+            into bytes: inout [UInt8]
+        ) {
+            if let parent = forest.parent(of: node), case .element(let element) = forest[parent], element.isRaw(scripting) {
+                bytes.append(contentsOf: data.utf8)
+            } else {
+                WHATWG.HTML.Escaping.text.escape(data, into: &bytes)
+            }
         }
     }
 #endif

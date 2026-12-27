@@ -10,6 +10,13 @@ enum `Draggable Tests` {}
 
 extension `Draggable Tests` {
     @Suite struct `Draggable Test` {
+        @Test func `A boolean literal gives true or false`() {
+            let on: WHATWG.HTML.Draggable.Attribute = true
+            let off: WHATWG.HTML.Draggable.Attribute = false
+            #expect(on == .true)
+            #expect(off == .false)
+        }
+
         @Test func `Draggable attribute should be draggable`() {
             #expect(WHATWG.HTML.Draggable.Attribute.attribute == "draggable")
         }

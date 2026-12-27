@@ -10,6 +10,13 @@ enum `Contenteditable Tests` {}
 
 extension `Contenteditable Tests` {
     @Suite struct `Contenteditable Test` {
+        @Test func `A boolean literal gives true or false`() {
+            let on: WHATWG.HTML.Contenteditable.Attribute = true
+            let off: WHATWG.HTML.Contenteditable.Attribute = false
+            #expect(on == .true)
+            #expect(off == .false)
+        }
+
         @Test func `Contenteditable attribute should be contenteditable`() {
             #expect(WHATWG.HTML.Contenteditable.Attribute.attribute == "contenteditable")
         }

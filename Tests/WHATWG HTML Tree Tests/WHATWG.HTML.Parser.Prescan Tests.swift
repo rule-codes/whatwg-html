@@ -40,6 +40,7 @@
             "<META/CHARSET = \"UTF-8\" >",
             "<meta charset='utf-8'>",
             "<meta a charset=utf-8 charset=koi8-r>",
+            "<meta a='b'charset=utf-8>",
             "<!--><meta charset=utf-8>",
             "<!-- - -- > --><meta charset=utf-8>",
             "<a=\"><meta charset=utf-8>\">",
