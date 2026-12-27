@@ -289,7 +289,7 @@ extension `EntryList Tests` {
             _ = list[list.endIndex]
         }
         await #expect(processExitsWith: .failure) {
-            _ = WHATWG.HTML.Form.Data.Entry.List().index(after: Int.max)
+            print(WHATWG.HTML.Form.Data.Entry.List().index(after: Int.max))
         }
     }
 
