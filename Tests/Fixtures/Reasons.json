@@ -166,5 +166,12 @@
     "claim": "unnoticeable",
     "reason": "16 is the number of names from which a set is faster than comparing with each. Both ways give the same answer, so moving the limit by one changes only the speed.",
     "writer": 10065
+  },
+  {
+    "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer.swift WHATWG.HTML.Tokenizer.normalized comparison",
+    "digest": "f935e5f98888a22c",
+    "claim": "unnoticeable",
+    "reason": "first equals given.count only where the input has no carriage return. Then the loop copies every byte and drops none, and the result is the same array: only the speed changes.",
+    "writer": 10065
   }
 ]
