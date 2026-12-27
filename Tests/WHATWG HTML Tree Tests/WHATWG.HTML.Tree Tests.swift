@@ -25,5 +25,19 @@
             let element = try tree.forest.create(element: "div", in: document)
             #expect(throws: WHATWG.DOM.Error.notSupported) { try tree.contain(element) }
         }
+
+        @Test func `a node the tree does not hold has no contents, no markup and is no context`() throws {
+            var tree = WHATWG.HTML.Tree()
+            let document = tree.forest.create(WHATWG.DOM.Document(.html))
+            var later = tree
+            let absent = try later.forest.create(element: "template", in: document)
+            #expect(tree.html(of: absent).isEmpty)
+            #expect(tree.html(in: absent).isEmpty)
+            #expect(throws: WHATWG.DOM.Error.notSupported) { try tree.contain(absent) }
+            #expect(throws: WHATWG.DOM.Error.notSupported) {
+                try WHATWG.HTML.Parser().fragment("a", in: absent, of: &tree)
+            }
+            #expect(tree.contents(of: absent) == nil)
+        }
     }
 #endif

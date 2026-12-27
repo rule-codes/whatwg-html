@@ -51,13 +51,13 @@
             in context: WHATWG.DOM.Node,
             of tree: inout WHATWG.HTML.Tree
         ) throws(WHATWG.DOM.Error) -> WHATWG.HTML.Fragment {
-            guard case .element(let element) = tree.forest[context] else { throw .notSupported }
+            guard let document = tree.forest.document(of: context), case .element(let element) = tree.forest[context]
+            else { throw .notSupported }
             let opened = Opened(context, element)
             var tokenizer = WHATWG.HTML.Tokenizer(text, in: opened.content(scripting))
             tokenizer.faults = faults == .recorded ? [] : nil
             tokenizer.positions = positions == .recorded ? [] : nil
-            let document = tree.forest.document(of: context)
-            let fragment = tree.forest.create(fragmentIn: document)
+            let fragment = try tree.forest.create(fragmentIn: document)
             var taken = WHATWG.HTML.Tree()
             swap(&taken, &tree)
             var builder = Builder(taken, tokenizer, into: fragment, scripting)

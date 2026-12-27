@@ -21,7 +21,7 @@
         ) throws -> (html: String, errors: [String]) {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
-            let context = tree.forest.create(WHATWG.DOM.Name(local: name, namespace: namespace), in: document)
+            let context = try tree.forest.create(WHATWG.DOM.Name(local: name, namespace: namespace), in: document)
             let fragment = try WHATWG.HTML.Parser(faults: .recorded).fragment(text, in: context, of: &tree)
             return (tree.html(in: fragment.node), misplaced(fragment.faults, in: text))
         }

@@ -12,6 +12,7 @@
 
         public func html(of node: WHATWG.DOM.Node, scripting: WHATWG.HTML.Scripting = .disabled) -> String {
             switch forest[node] {
+            case nil: ""
             case .document, .fragment: html(in: node, scripting: scripting)
             case .doctype, .element, .text, .section, .instruction, .comment: write(from: node, through: .node, scripting)
             }

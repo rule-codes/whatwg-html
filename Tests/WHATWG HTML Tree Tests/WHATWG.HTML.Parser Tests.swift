@@ -21,7 +21,7 @@
         ) throws -> String {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
-            let context = tree.forest.create(name, in: document)
+            let context = try tree.forest.create(name, in: document)
             let fragment = try WHATWG.HTML.Parser(scripting: scripting).fragment(text, in: context, of: &tree)
             #expect(tree.forest.document(of: fragment.node) == document)
             return tree.html(in: fragment.node, scripting: scripting)
@@ -230,7 +230,7 @@
         @Test func `a control in a fragment does not belong to a form outside it`() throws {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
-            let form = tree.forest.create(WHATWG.DOM.Name(local: "form", namespace: .html), in: document)
+            let form = try tree.forest.create(WHATWG.DOM.Name(local: "form", namespace: .html), in: document)
             let fragment = try WHATWG.HTML.Parser().fragment("<input><form><input>", in: form, of: &tree)
             #expect(fragment.forms.isEmpty)
         }

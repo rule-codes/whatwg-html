@@ -24,7 +24,9 @@
 
             default:
                 report()
-                tree.forest.set(.quirks, of: root)
+                attempt(or: ()) { [root] tree throws(WHATWG.DOM.Error) in
+                    try tree.forest.set(.quirks, of: root)
+                }
                 mode = .beforeHTML
                 return .again
             }
@@ -37,17 +39,18 @@
             if name != "html" || doctype.publicIdentifier != nil || (system != nil && system != "about:legacy-compat") {
                 report()
             }
-            do throws(WHATWG.DOM.Error) {
+            let node = attempt(or: root) { [root] tree throws(WHATWG.DOM.Error) in
                 let content = try WHATWG.DOM.Doctype(
                     name,
                     publicID: doctype.publicIdentifier ?? "",
                     systemID: system ?? ""
                 )
-                insert(whole: tree.forest.create(content, in: root), at: WHATWG.HTML.Parser.Location(root))
-            } catch {
-                report()
+                return try tree.forest.create(content, in: root)
             }
-            tree.forest.set(doctype.mode, of: root)
+            insert(whole: node, at: WHATWG.HTML.Parser.Location(root))
+            attempt(or: ()) { [root] tree throws(WHATWG.DOM.Error) in
+                try tree.forest.set(doctype.mode, of: root)
+            }
         }
 
         mutating func beforeHTML(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {

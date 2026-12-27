@@ -29,10 +29,19 @@
 
         mutating func insert(_ node: WHATWG.DOM.Node, at location: WHATWG.HTML.Parser.Location) {
             flush()
-            do throws(WHATWG.DOM.Error) {
+            attempt(or: ()) { tree throws(WHATWG.DOM.Error) in
                 try tree.forest.insert(node, before: location.reference, in: location.parent)
+            }
+        }
+
+        mutating func attempt<Result>(
+            or fallback: Result,
+            _ change: (inout WHATWG.HTML.Tree) throws(WHATWG.DOM.Error) -> Result
+        ) -> Result {
+            do throws(WHATWG.DOM.Error) {
+                return try change(&tree)
             } catch {
-                return
+                return fallback
             }
         }
 
@@ -43,7 +52,10 @@
 
         mutating func insert(comment: String, at location: WHATWG.HTML.Parser.Location? = nil) {
             let location = location ?? place
-            insert(whole: tree.forest.create(comment: comment, in: location.parent), at: location)
+            let node = attempt(or: root) { tree throws(WHATWG.DOM.Error) in
+                try tree.forest.create(comment: comment, in: location.parent)
+            }
+            insert(whole: node, at: location)
         }
 
         mutating func insert(
@@ -51,12 +63,11 @@
             at location: WHATWG.HTML.Parser.Location? = nil
         ) {
             let location = location ?? place
-            do throws(WHATWG.DOM.Error) {
+            let node = attempt(or: root) { tree throws(WHATWG.DOM.Error) in
                 let content = try WHATWG.DOM.Instruction(instruction.target, instruction.data)
-                insert(whole: tree.forest.create(content, in: location.parent), at: location)
-            } catch {
-                return
+                return try tree.forest.create(content, in: location.parent)
             }
+            insert(whole: node, at: location)
         }
 
         mutating func insert(_ text: Substring) {
@@ -80,10 +91,14 @@
                     tree.forest.last(in: location.parent)
                 }
             if let previous, case .text(let text) = tree.forest[previous] {
-                tree.forest.set(text: text + data, of: previous)
+                attempt(or: ()) { tree throws(WHATWG.DOM.Error) in
+                    try tree.forest.set(text: text + data, of: previous)
+                }
                 positions?[previous]?.extend(with: pieces)
             } else {
-                let node = tree.forest.create(text: data, in: location.parent)
+                let node = attempt(or: root) { tree throws(WHATWG.DOM.Error) in
+                    try tree.forest.create(text: data, in: location.parent)
+                }
                 positions?[node] = .text(pieces)
                 insert(node, at: location)
             }
@@ -99,11 +114,11 @@
             in parent: WHATWG.DOM.Node
         ) -> WHATWG.DOM.Node {
             let name = WHATWG.DOM.Name(local: name, namespace: namespace)
-            let node = tree.forest.create(name, attributes, in: parent)
-            if name.isTemplate {
-                _ = tree.establish(node)
+            return attempt(or: root) { tree throws(WHATWG.DOM.Error) in
+                let node = try tree.forest.create(name, attributes, in: parent)
+                if name.isTemplate { _ = try tree.contain(node) }
+                return node
             }
-            return node
         }
 
         mutating func create(_ tag: WHATWG.HTML.Parser.Tag, in parent: WHATWG.DOM.Node) -> WHATWG.DOM.Node {

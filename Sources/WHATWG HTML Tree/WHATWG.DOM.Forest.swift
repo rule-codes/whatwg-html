@@ -6,9 +6,8 @@
     extension WHATWG.DOM.Forest {
 
         func isQuirks(_ node: WHATWG.DOM.Node) -> Bool {
-            var isQuirks = false
-            if case .document(let document) = self[document(of: node)] { isQuirks = document.mode == .quirks }
-            return isQuirks
+            let content = document(of: node).flatMap { self[$0] }
+            return if case .document(let properties) = content, properties.mode == .quirks { true } else { false }
         }
     }
 #endif

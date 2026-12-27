@@ -23,10 +23,10 @@
             }
         }
 
-        @Test func `a fragment is parsed into the tree of its context`() {
+        @Test func `a fragment is parsed into the tree of its context`() throws {
             var empty = WHATWG.HTML.Tree()
             let document = empty.forest.create(WHATWG.DOM.Document(.html))
-            let context = empty.forest.create(WHATWG.DOM.Name(local: "div", namespace: .html), in: document)
+            let context = try empty.forest.create(WHATWG.DOM.Name(local: "div", namespace: .html), in: document)
             Self.record("WHATWG.HTML.Parser.fragment(_:in:of:)", expected: 23) {
                 var tree = empty
                 do throws(WHATWG.DOM.Error) {

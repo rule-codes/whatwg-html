@@ -71,7 +71,7 @@
             for test in try #require(json?["tests"] as? [[String: Any]]) {
                 var tree = WHATWG.HTML.Tree()
                 let document = tree.forest.create(WHATWG.DOM.Document(.html))
-                let fragment = tree.forest.create(fragmentIn: document)
+                let fragment = try tree.forest.create(fragmentIn: document)
                 var opened = [fragment]
                 for token in try #require(test["input"] as? [[Any]]) {
                     let strings = token.map { $0 as? String ?? "" }
@@ -84,7 +84,7 @@
                             WHATWG.DOM.Attribute(.init(local: $0["name"] as? String ?? ""), $0["value"] as? String ?? "")
                         }
                         let name = WHATWG.DOM.Name(local: strings[isStart ? 2 : 1], namespace: .html)
-                        let node = tree.forest.create(name, attributes, in: document)
+                        let node = try tree.forest.create(name, attributes, in: document)
                         try tree.forest.append(node, to: last)
                         if isStart { opened.append(node) }
 
@@ -98,7 +98,7 @@
                         try tree.forest.append(tree.forest.create(comment: strings[1], in: document), to: last)
 
                     case "Doctype":
-                        let doctype = tree.forest.create(try WHATWG.DOM.Doctype(strings[1]), in: document)
+                        let doctype = try tree.forest.create(try WHATWG.DOM.Doctype(strings[1]), in: document)
                         try tree.forest.append(doctype, to: document)
 
                     default:
@@ -170,7 +170,7 @@
                 default: .html
                 }
             let name = WHATWG.DOM.Name(local: String(parts.last ?? ""), namespace: namespace)
-            let element = tree.forest.create(name, in: document)
+            let element = try tree.forest.create(name, in: document)
             let fragment = try parser.fragment(test.data, in: element, of: &tree)
             return tree.outline(of: fragment.node)
         }
@@ -244,7 +244,7 @@
 
         private func outline(_ node: WHATWG.DOM.Node, _ indent: String, into lines: inout [String]) {
             switch forest[node] {
-            case .document, .fragment, .section: break
+            case .document, .fragment, .section, nil: break
             case .text(let data): lines.append("\(indent)\"\(data)\"")
             case .comment(let data): lines.append("\(indent)<!-- \(data) -->")
             case .instruction(let instruction): lines.append("\(indent)<?\(instruction.target) \(instruction.data)?>")

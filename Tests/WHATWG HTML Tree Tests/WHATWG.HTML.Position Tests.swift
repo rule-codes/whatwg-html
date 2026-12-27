@@ -146,7 +146,7 @@
         @Test func `a fragment has positions of its own`() throws {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
-            let context = tree.forest.create(WHATWG.DOM.Name(local: "div", namespace: .html), in: document)
+            let context = try tree.forest.create(WHATWG.DOM.Name(local: "div", namespace: .html), in: document)
             let fragment = try WHATWG.HTML.Parser(positions: .recorded).fragment("a<b>c</b>", in: context, of: &tree)
             let first = try #require(tree.forest.first(in: fragment.node))
             #expect(fragment.positions[first] == .text([.init(range: 0..<1, count: 1)]))

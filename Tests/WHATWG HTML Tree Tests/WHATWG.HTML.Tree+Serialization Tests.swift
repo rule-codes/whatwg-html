@@ -26,18 +26,18 @@
             #expect(document.tree.html(of: paragraph) == "<p>a<b>c</b></p>")
         }
 
-        @Test func `an element of another vocabulary is written with its prefix`() {
+        @Test func `an element of another vocabulary is written with its prefix`() throws {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.xml))
             let name = WHATWG.DOM.Name(local: "a", prefix: "b", namespace: WHATWG.DOM.Namespace("fake"))
-            let element = tree.forest.create(name, in: document)
+            let element = try tree.forest.create(name, in: document)
             #expect(tree.html(of: element) == "<b:a></b:a>")
         }
 
         @Test func `a CDATA section is written as escaped text`() throws {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.xml))
-            let element = tree.forest.create(WHATWG.DOM.Name(local: "a", namespace: .svg), in: document)
+            let element = try tree.forest.create(WHATWG.DOM.Name(local: "a", namespace: .svg), in: document)
             try tree.forest.append(tree.forest.create(section: "b<c", in: document), to: element)
             #expect(tree.html(of: element) == "<a>b&lt;c</a>")
         }

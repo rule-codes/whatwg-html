@@ -28,13 +28,11 @@
         }
 
         public mutating func contain(_ template: WHATWG.DOM.Node) throws(WHATWG.DOM.Error) -> WHATWG.DOM.Node {
-            guard case .element(let element) = forest[template], element.name.isTemplate else { throw .notSupported }
-            return establish(template)
-        }
-
-        mutating func establish(_ template: WHATWG.DOM.Node) -> WHATWG.DOM.Node {
+            guard let document = forest.document(of: template), case .element(let element) = forest[template],
+                element.name.isTemplate
+            else { throw .notSupported }
             if let known = contents[template] { return known }
-            let fragment = forest.create(fragmentIn: owner(for: forest.document(of: template)))
+            let fragment = try forest.create(fragmentIn: owner(for: document))
             contents[template] = fragment
             return fragment
         }
