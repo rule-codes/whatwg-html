@@ -46,8 +46,6 @@ extension WHATWG.HTML.Input.Element {
         case url(WHATWG.HTML.Input.Element.Url)
 
         case week(WHATWG.HTML.Input.Element.Week)
-
-        @available(*, deprecated) case datetime
     }
 }
 
@@ -77,7 +75,6 @@ extension WHATWG.HTML.Input.Element.Variant {
         case .time: "time"
         case .url: "url"
         case .week: "week"
-        case .datetime: "datetime"
         }
     }
 }

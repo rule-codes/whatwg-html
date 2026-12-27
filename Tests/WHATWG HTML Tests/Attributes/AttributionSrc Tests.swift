@@ -23,6 +23,11 @@ extension `AttributionSrc Tests` {
             #expect(attr.description == "https://example.com/register")
         }
 
+        @Test func `an attribute without URLs is described by empty text`() {
+            #expect(WHATWG.HTML.AttributionSrc.Attribute(true).description.isEmpty)
+            #expect(WHATWG.HTML.AttributionSrc.Attribute(false).description.isEmpty)
+        }
+
         @Test func `AttributionSrc should support boolean literal`() {
             let attrTrue: WHATWG.HTML.AttributionSrc.Attribute = true
             #expect(attrTrue.shouldInclude == true)

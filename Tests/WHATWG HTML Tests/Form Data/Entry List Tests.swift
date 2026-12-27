@@ -249,6 +249,13 @@ import WHATWG_HTML
         #expect(debugDescription.contains("test"))
     }
 
+    @Test func `the debug description gives each entry a line`() {
+        var list = WHATWG.HTML.Form.Data.Entry.List()
+        list.append(name: "a", value: "1")
+        list.append(name: "b", value: "2")
+        #expect(list.debugDescription == "WHATWG.HTML.Form.Data.Entry.List(count: 2) {\n  a: 1\n  b: 2\n}")
+    }
+
     @Test func `EntryList preserves insertion order`() {
         var list = WHATWG.HTML.Form.Data.Entry.List()
         list.append(name: "third", value: "3")

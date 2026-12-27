@@ -43,7 +43,7 @@ extension WHATWG.HTML.Opener.Policy.Parser {
 
     mutating func take(_ byte: UInt8) -> Bool {
         guard rest.first == byte else { return false }
-        rest = rest.dropFirst()
+        _ = rest.popFirst()
         return true
     }
 
@@ -89,17 +89,17 @@ extension WHATWG.HTML.Opener.Policy.Parser {
     }
 
     mutating func string() throws(WHATWG.HTML.Opener.Policy.Error) -> String {
-        rest = rest.dropFirst()
+        _ = rest.popFirst()
         var result: [UInt8] = []
         while let byte = rest.first {
             switch byte {
             case 0x5C:
-                rest = rest.dropFirst()
+                _ = rest.popFirst()
                 guard let escaped = rest.first, escaped == 0x22 || escaped == 0x5C else { throw malformed }
                 result.append(escaped)
 
             case 0x22:
-                rest = rest.dropFirst()
+                _ = rest.popFirst()
                 return String(decoding: result, as: UTF8.self)
 
             case 0x20...0x7E:
@@ -108,7 +108,7 @@ extension WHATWG.HTML.Opener.Policy.Parser {
             default:
                 throw malformed
             }
-            rest = rest.dropFirst()
+            _ = rest.popFirst()
         }
         throw malformed
     }
@@ -121,7 +121,7 @@ extension WHATWG.HTML.Opener.Policy.Parser {
     }
 
     mutating func boolean() throws(WHATWG.HTML.Opener.Policy.Error) {
-        rest = rest.dropFirst()
+        _ = rest.popFirst()
         guard take(0x30) || take(0x31) else { throw malformed }
     }
 
@@ -134,7 +134,7 @@ extension WHATWG.HTML.Opener.Policy.Parser {
             return
         }
         guard integerDigits <= 12 else { throw malformed }
-        rest = rest.dropFirst()
+        _ = rest.popFirst()
         guard (1...3).contains(takeDigits()) else { throw malformed }
     }
 }

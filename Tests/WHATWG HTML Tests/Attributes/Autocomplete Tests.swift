@@ -33,6 +33,11 @@ extension `Autocomplete Tests` {
             #expect(autocomplete.rawValue == "given-name street-address")
         }
 
+        @Test func `payment and other tokens are written as the standard spells them`() {
+            #expect(WHATWG.HTML.Autocomplete.Attribute(.payment(.ccNumber)).rawValue == "cc-number")
+            #expect(WHATWG.HTML.Autocomplete.Attribute(.other(.oneTimeCode)).rawValue == "one-time-code")
+        }
+
         @Test func `Autocomplete shipping and billing helpers`() {
             let shipping = WHATWG.HTML.Autocomplete.Attribute.shipping(.streetAddress)
             let billing = WHATWG.HTML.Autocomplete.Attribute.billing(.postalCode)
