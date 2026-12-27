@@ -29,7 +29,7 @@
   },
   {
     "place": "Sources/WHATWG HTML Cross Origin Opener Policy/WHATWG.HTML.Opener.Policy.Endpoint.swift init precondition",
-    "digest": "a9c9f587987e8e24-f1c7577dd7726e57",
+    "digest": "a9c9f587987e8e24-304ee727a8ecf43c",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for a name written in the source; init(validating:) takes any other name and throws. The exit test 'A literal endpoint outside printable ASCII stops the program' holds it.",
     "writer": 10043
@@ -64,77 +64,77 @@
   },
   {
     "place": "Sources/WHATWG HTML Server Sent Events/WHATWG.HTML.Event.Stream.Event.Identifier.swift init precondition",
-    "digest": "e795bc6ee3652ec3-b5df4f8ff64340eb",
+    "digest": "e795bc6ee3652ec3-fc0878fb73db4718",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for an ID written in the source; init(validating:) takes any other text and throws. The exit test 'a literal ID with a line break or NULL stops the program' holds it.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Server Sent Events/WHATWG.HTML.Event.Stream.Event.Name.swift init precondition",
-    "digest": "189a333253b309ac-a76ec0f7a3b57740",
+    "digest": "189a333253b309ac-ffae2fe7586f15e7",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for a name written in the source; init(validating:) takes any other text and throws. The exit test 'a literal name with a line break stops the program' holds it.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/Swift.Span.swift firstIndex unseen",
-    "digest": "03f3b7cd66c23c6d-c13a10f1f1182f4b",
+    "digest": "03f3b7cd66c23c6d-ec34c7bb1f0c9836",
     "claim": "safe",
     "reason": "The load reads 16 bytes from index. index starts at max(start, 0), and the condition of the loop, index <= count - 16, is tested before each load, so the 16 bytes lie inside the span.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/Swift.Span.swift firstIndex unseen",
-    "digest": "b84038ddb3a7cdf3-c13a10f1f1182f4b",
+    "digest": "b84038ddb3a7cdf3-ec34c7bb1f0c9836",
     "claim": "safe",
     "reason": "any(_:) of the standard library only reads the 16 lanes of a mask and takes every mask. The mask is the one that equal and either of this file make.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/Swift.Span.swift equal unseen",
-    "digest": "7a277ac802d9d6c8-30fd9fd79bfcca1b",
+    "digest": "7a277ac802d9d6c8-24a43d047196c9d8",
     "claim": "safe",
     "reason": "The comparison of two vectors, lane by lane, takes every pair of bytes. Both are SIMD16<UInt8>, so they have the same 16 lanes.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/Swift.Span.swift either unseen",
-    "digest": "67c4c6d316c3c2ed-30fd9fd79bfcca1b",
+    "digest": "67c4c6d316c3c2ed-24a43d047196c9d8",
     "claim": "safe",
     "reason": "The or of two masks, lane by lane, takes every pair of masks. Both are SIMDMask<SIMD16<Int8>>, so they have the same 16 lanes.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer+Fault.swift reportInput unseen",
-    "digest": "1fff8c1b6aa0a698-ba974aa1366764bd",
+    "digest": "1fff8c1b6aa0a698-aa5843a94a205972",
     "claim": "safe",
     "reason": "The UTF-8 parser of the standard library takes every sequence of bytes: a sequence that is not UTF-8 is its result .error, and the end is .emptyInput, and the switch here handles both. It is given the iterator of input, an array.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer+Position.swift position precondition",
-    "digest": "dba5f88dfc3c5aed-cc514ce600083c17",
+    "digest": "dba5f88dfc3c5aed-0d58feeeef782584",
     "claim": "safe",
     "reason": "count comes from Tokenizer.count(of:leading:), which starts low at 0 and only sets it to middle + 1, with middle between low and high, so the count is never negative.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer.Names.swift isLast index",
-    "digest": "22cbf5bfc6b917a6-dd57b07e19028d0b",
+    "digest": "22cbf5bfc6b917a6-aeda4dfde36d3678",
     "claim": "safe",
     "reason": "earlier starts at the start of a finished name and index at start, and finishLast moves start past each finished name, so earlier begins below index. Both move by one, so earlier stays below index, which the loop keeps below bytes.count.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer.swift count index",
-    "digest": "63800a8a4cac16a2-0fe59014cee74253",
+    "digest": "63800a8a4cac16a2-53444e5a7f45cd58",
     "claim": "safe",
     "reason": "low starts at 0 and high at sorted.count, and the loop runs while low < high. middle is their mean rounded down, so 0 <= low <= middle < high <= sorted.count.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer.swift range range",
-    "digest": "f2f93e869bcef0c4-4c606896bbc04d1e",
+    "digest": "f2f93e869bcef0c4-13c47c3faddd8c2d",
     "claim": "safe",
     "reason": "The upper bound is the larger of lower and another number, by Swift.max in the same expression, so it is never below lower.",
     "writer": 10170
@@ -183,49 +183,49 @@
   },
   {
     "place": "Sources/WHATWG HTML Tree/Swift.String.swift isIdentical unseen",
-    "digest": "42602be65d4e96f4-30fd9fd79bfcca1b",
+    "digest": "42602be65d4e96f4-24a43d047196c9d8",
     "claim": "safe",
     "reason": "isTriviallyIdentical(to:) of the standard library compares the storage of two strings and takes every pair of them. It is handed the two strings of the call.",
     "writer": 10170
   },
   {
     "place": "Sources/WHATWG HTML Tree/WHATWG.HTML.Parser.Formatting.List.swift remove index",
-    "digest": "97e4d0346f3f0e41-6a54994ada006872",
+    "digest": "97e4d0346f3f0e41-0a3197f674cb3b09",
     "claim": "safe",
     "reason": "position comes from entries.lastIndex(where:) in the same condition, so it is the index of an entry. Nothing changes entries between the two.",
     "writer": 10170
   },
   {
     "place": "Sources/WHATWG HTML Tree/WHATWG.HTML.Parser.Formatting.List.swift insert index",
-    "digest": "d6af339268b7513f-6a54994ada006872",
+    "digest": "d6af339268b7513f-0a3197f674cb3b09",
     "claim": "safe",
     "reason": "position comes from entries.lastIndex(where:) in the same condition, so position + 1 is at most entries.count, where an array still takes a new element.",
     "writer": 10170
   },
   {
     "place": "Sources/WHATWG HTML Tree/WHATWG.HTML.Parser.Formatting.List.swift replace index",
-    "digest": "f7af5b26ad52bbb0-62dfd7f3a60e6fb7",
+    "digest": "f7af5b26ad52bbb0-abdff3ec806a7d5c",
     "claim": "safe",
     "reason": "The only caller, WHATWG.HTML.Parser.Builder.reconstruct, hands on the position at which the list's subscript just gave an entry, and that subscript gives nil outside 0..<entries.count. The push and the place between them do not touch the list.",
     "writer": 10170
   },
   {
     "place": "Sources/WHATWG HTML Tree/WHATWG.HTML.Parser.Name.Known.Positions.swift subscript index",
-    "digest": "8ec819a128ab60ac-921c1334329baddc",
+    "digest": "8ec819a128ab60ac-fc442ef5ffaadaeb",
     "claim": "safe",
     "reason": "latest is private and init() gives it one element for each case of Known. Only this subscript changes it, element by element. Known states no raw values, so they count from 0 and each is below the number of cases.",
     "writer": 10170
   },
   {
     "place": "Sources/WHATWG HTML Tree/WHATWG.HTML.Parser.Name.Known.Positions.swift subscript index",
-    "digest": "2afce9b91405b998-921c1334329baddc",
+    "digest": "2afce9b91405b998-fc442ef5ffaadaeb",
     "claim": "safe",
     "reason": "latest is private and init() gives it one element for each case of Known. Only this subscript changes it, element by element. Known states no raw values, so they count from 0 and each is below the number of cases.",
     "writer": 10170
   },
   {
     "place": "Sources/WHATWG HTML Tree/WHATWG.HTML.Parser.Name.Known.swift text index",
-    "digest": "969a617d24d77123-87554a0d483f6e54",
+    "digest": "969a617d24d77123-ab04da7d6280c623",
     "claim": "safe",
     "reason": "texts is a constant made by mapping allCases, so it has one element for each case. Known states no raw values, so they count from 0 and each is below the number of cases.",
     "writer": 10170
