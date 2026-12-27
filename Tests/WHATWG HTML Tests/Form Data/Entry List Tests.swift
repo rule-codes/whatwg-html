@@ -283,6 +283,16 @@ import WHATWG_HTML
 }
 
 extension `EntryList Tests` {
+    @Test func `an index past the last entry stops the program`() async {
+        await #expect(processExitsWith: .failure) {
+            let list = WHATWG.HTML.Form.Data.Entry.List(entries: [.init(name: "a", stringValue: "b")])
+            _ = list[list.endIndex]
+        }
+        await #expect(processExitsWith: .failure) {
+            _ = WHATWG.HTML.Form.Data.Entry.List().index(after: Int.max)
+        }
+    }
+
     @Test func `an empty list ends where it starts`() {
         let list = WHATWG.HTML.Form.Data.Entry.List()
         #expect(list.startIndex == list.endIndex)

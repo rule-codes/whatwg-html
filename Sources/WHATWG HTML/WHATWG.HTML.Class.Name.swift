@@ -54,11 +54,11 @@ extension WHATWG.HTML.Class.Attribute {
         while true {
             bytes = bytes.drop(while: WHATWG.HTML.Class.Name.isWhitespace)
             guard !bytes.isEmpty else { return names }
-            let end = bytes.firstIndex(where: WHATWG.HTML.Class.Name.isWhitespace) ?? bytes.endIndex
-            if let name = WHATWG.HTML.Class.Name(rawValue: String(Substring(bytes[..<end]))) {
+            let token = bytes.prefix { !WHATWG.HTML.Class.Name.isWhitespace($0) }
+            if let name = WHATWG.HTML.Class.Name(rawValue: String(Substring(token))) {
                 names.append(name)
             }
-            bytes = bytes[end...]
+            bytes = bytes.dropFirst(token.count)
         }
     }
 }

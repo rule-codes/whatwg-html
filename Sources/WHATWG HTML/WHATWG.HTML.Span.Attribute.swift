@@ -8,7 +8,7 @@ extension WHATWG.HTML.Span {
 
         public init(value: String) {
             let parsed = WHATWG.HTML.Integer.nonNegative(value, limit: Self.range.upperBound) ?? 0
-            self.width = parsed == 0 ? 1 : Swift.min(parsed, Self.range.upperBound)
+            self.width = parsed == 0 ? 1 : parsed
         }
 
         public init?(_ value: Cardinal) {

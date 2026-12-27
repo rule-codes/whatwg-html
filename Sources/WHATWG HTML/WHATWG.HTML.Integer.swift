@@ -15,7 +15,7 @@ extension WHATWG.HTML.Integer {
         }
         let digits = bytes.prefix { (0x30...0x39).contains($0) }
         guard !digits.isEmpty else { return nil }
-        let value = digits.reduce(0) { Swift.min($0 * 10 + Int($1 &- 0x30), limit + 1) }
+        let value = Swift.min(Int(Substring(digits)) ?? limit, limit)
         guard !negative || value == 0 else { return nil }
         return value
     }

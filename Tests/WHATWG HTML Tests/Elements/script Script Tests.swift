@@ -32,6 +32,18 @@ extension `script Script Tests` {
             #expect(text.rawValue == "document.documentElement.classList.add(\"js\")")
         }
 
+        @Test func `source text that breaks the restriction stops the program`() async {
+            await #expect(processExitsWith: .failure) { _ = Text(stringLiteral: "</script>") }
+        }
+
+        @Test func `a word cut off by the end of the text is no match`() throws {
+            for text in ["<", "</", "</scrip", "<!", "<!-", "a<", "--", "\u{E9}<"] {
+                #expect(try Text(validating: text).rawValue == text)
+            }
+            #expect(throws: Text.Error.unclosed(at: 0)) { try Text(validating: "<!--") }
+            #expect(throws: Text.Error.unclosed(at: 0)) { try Text(validating: "<!----<script") }
+        }
+
         @Test func `a script opening inside a comment is refused`() {
             #expect(throws: Text.Error.opening(at: 5)) { try Text(validating: "<!-- <Script> -->") }
         }

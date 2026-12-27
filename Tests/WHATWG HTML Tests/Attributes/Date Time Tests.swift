@@ -31,6 +31,19 @@ extension `DateTime Tests` {
             #expect(attribute.rawValue == "2026-11-29T09:30:00+02:00")
         }
 
+        @Test func `a part that no date has is refused`() {
+            #expect(throws: ISO.`8601`.`1`.DateTime.Error.self) {
+                try WHATWG.HTML.DateTime.Attribute.date(year: 2026, month: Int.max, day: 1)
+            }
+            #expect(throws: ISO.`8601`.`1`.DateTime.Error.hourOutOfRange(Int.min)) {
+                try WHATWG.HTML.DateTime.Attribute.utc(year: 2026, month: 1, day: 1, hour: Int.min, minute: 0)
+            }
+        }
+
+        @Test func `the largest number is written whole`() {
+            #expect(WHATWG.HTML.DateTime.Attribute.year(Int.max).rawValue == "\(Int.max)")
+        }
+
         @Test func `a UTC date and time ends in Z`() throws {
             let attribute = try WHATWG.HTML.DateTime.Attribute.utc(year: 2026, month: 11, day: 29, hour: 9, minute: 30)
             #expect(attribute.rawValue == "2026-11-29T09:30:00Z")

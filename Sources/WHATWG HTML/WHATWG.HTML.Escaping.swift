@@ -25,7 +25,7 @@ extension WHATWG.HTML.Escaping {
             case UInt8(ascii: "\"") where self == .attribute: bytes.append(contentsOf: "&quot;".utf8)
 
             case 0xA0 where isAfterC2:
-                bytes.removeLast()
+                _ = bytes.popLast()
                 bytes.append(contentsOf: "&nbsp;".utf8)
 
             default: bytes.append(byte)

@@ -7,8 +7,7 @@ extension WHATWG.HTML.RowSpan {
         public let height: Int
 
         public init(value: String) {
-            let parsed = WHATWG.HTML.Integer.nonNegative(value, limit: Self.range.upperBound) ?? 1
-            self.height = Swift.min(parsed, Self.range.upperBound)
+            self.height = WHATWG.HTML.Integer.nonNegative(value, limit: Self.range.upperBound) ?? 1
         }
 
         public init?(_ value: Cardinal) {

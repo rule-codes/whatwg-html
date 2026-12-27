@@ -77,6 +77,26 @@ import WHATWG_HTML_Cross_Origin_Opener_Policy
         #expect(throws: Policy.Error.malformed(at: 22)) { try parse("same-origin; report-to =\"a\"") }
     }
 
+    @Test(arguments: [
+        ("same-origin; a=-", 16), ("same-origin; a=1234567890123456", 31), ("same-origin; a=1234567890123.1", 28),
+        ("same-origin; a=1.", 17), ("same-origin; a=1.2345", 21), ("same-origin; a=?2", 16), ("same-origin; a=?", 16),
+        ("same-origin; a=:A", 17), ("same-origin; a=:A!:", 17), ("same-origin; a=\"\\", 17),
+        ("same-origin; a=\"\\x\"", 17), ("same-origin; a=\"\u{7F}\"", 16), ("same-origin; a=", 15),
+        ("same-origin; a=!", 15), ("same-origin;", 12), (" \t ", 3),
+    ])
+    func `A malformed item is refused where it breaks`(text: String, offset: Int) {
+        #expect(throws: Policy.Error.malformed(at: offset)) { try parse(text) }
+    }
+
+    @Test(arguments: ["-1", "123456789012345", "123456789012.123", "?0", "::", "\"\\\"\\\\\"", "\"\""])
+    func `An item at its limit is read`(item: String) throws {
+        #expect(try parse("same-origin;a=" + item) == Policy(.sameOrigin))
+    }
+
+    @Test func `A literal endpoint outside printable ASCII stops the program`() async {
+        await #expect(processExitsWith: .failure) { _ = Policy.Endpoint(stringLiteral: "\u{7F}") }
+    }
+
     @Test func `An endpoint outside printable ASCII is refused`() {
         #expect(throws: Policy.Error.character(at: 1)) { try Policy.Endpoint(validating: "aé") }
         #expect(throws: Policy.Error.character(at: 0)) { try Policy.Endpoint(validating: "\n") }

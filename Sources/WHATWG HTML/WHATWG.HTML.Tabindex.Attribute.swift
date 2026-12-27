@@ -4,7 +4,7 @@ extension WHATWG.HTML.Tabindex {
 
         public var value: Int
 
-        public init(_ value: some BinaryInteger) { self.value = Int(value) }
+        public init(_ value: Int) { self.value = value }
     }
 }
 

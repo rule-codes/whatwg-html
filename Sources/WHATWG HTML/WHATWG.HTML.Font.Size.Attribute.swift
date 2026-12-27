@@ -13,6 +13,8 @@ extension WHATWG.HTML.Font.Size.Attribute {
     @inlinable public static var attribute: String { "size" }
 
     public static let range: ClosedRange<Int> = 1...7
+
+    private static let steps: ClosedRange<Int> = -2...4
 }
 
 extension WHATWG.HTML.Font.Size.Attribute: ExpressibleByIntegerLiteral {
@@ -30,7 +32,7 @@ extension WHATWG.HTML.Font.Size.Attribute {
     }
 
     public init?(relativeValue: some BinaryInteger) {
-        guard let step = Int(exactly: relativeValue), Self.range.contains(3 + step) else { return nil }
+        guard let step = Int(exactly: relativeValue), Self.steps.contains(step) else { return nil }
         self.rawValue = step < 0 ? "\(step)" : "+\(step)"
     }
 
@@ -42,7 +44,7 @@ extension WHATWG.HTML.Font.Size.Attribute {
         if sign == 0x2B || sign == 0x2D { bytes = bytes.dropFirst() }
         let digits = bytes.prefix { (0x30...0x39).contains($0) }
         guard !digits.isEmpty else { return nil }
-        let value = digits.reduce(0) { Swift.min($0 * 10 + Int($1 &- 0x30), 100) }
+        let value = Int(UInt8(Substring(digits)) ?? .max)
         let size = sign == 0x2B ? value + 3 : sign == 0x2D ? 3 - value : value
         return Swift.min(Swift.max(size, Self.range.lowerBound), Self.range.upperBound)
     }

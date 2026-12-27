@@ -22,6 +22,28 @@ extension `FontSize Tests` {
             #expect(WHATWG.HTML.Font.Size.Attribute(relativeValue: -3) == nil)
         }
 
+        @Test func `a relative size far outside the steps is refused`() {
+            #expect(WHATWG.HTML.Font.Size.Attribute(relativeValue: 4)?.rawValue == "+4")
+            #expect(WHATWG.HTML.Font.Size.Attribute(relativeValue: -2)?.rawValue == "-2")
+            #expect(WHATWG.HTML.Font.Size.Attribute(relativeValue: Int.max) == nil)
+            #expect(WHATWG.HTML.Font.Size.Attribute(relativeValue: Int.min) == nil)
+            #expect(WHATWG.HTML.Font.Size.Attribute(relativeValue: UInt64.max) == nil)
+        }
+
+        @Test func `a number longer than any integer is the largest or smallest size`() {
+            let digits = String(repeating: "9", count: 40)
+            #expect(WHATWG.HTML.Font.Size.Attribute(value: digits).size == 7)
+            #expect(WHATWG.HTML.Font.Size.Attribute(value: "+" + digits).size == 7)
+            #expect(WHATWG.HTML.Font.Size.Attribute(value: "-" + digits).size == 1)
+        }
+
+        @Test func `a literal outside 1 to 7 stops the program`() async {
+            #expect(WHATWG.HTML.Font.Size.Attribute(integerLiteral: 1).rawValue == "1")
+            #expect(WHATWG.HTML.Font.Size.Attribute(integerLiteral: 7).rawValue == "7")
+            await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.Font.Size.Attribute(integerLiteral: 0) }
+            await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.Font.Size.Attribute(integerLiteral: 8) }
+        }
+
         @Test func `FontSize should support integer literal`() {
             let fontSize: WHATWG.HTML.Font.Size.Attribute = 3
             #expect(fontSize.rawValue == "3")

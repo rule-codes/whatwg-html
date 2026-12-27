@@ -12,6 +12,17 @@ extension `Class Name Tests` {
             #expect(WHATWG.HTML.Class.Name(rawValue: "a\tb") == nil)
         }
 
+        @Test func `an empty literal or one with white space stops the program`() async {
+            await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.Class.Name(stringLiteral: "") }
+            await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.Class.Name(stringLiteral: "a b") }
+        }
+
+        @Test func `names are split at white space of every kind and length`() {
+            let attribute = WHATWG.HTML.Class.Attribute(value: " \t\u{E9}t\u{E9}\n\r\u{C}b  c ")
+            #expect(attribute.names == ["\u{E9}t\u{E9}", "b", "c"])
+            #expect(WHATWG.HTML.Class.Attribute(value: " \n").names.isEmpty)
+        }
+
         @Test func `names join into one class attribute and split back`() {
             let names: [WHATWG.HTML.Class.Name] = ["row", "on"]
             let attribute = WHATWG.HTML.Class.Attribute(names)

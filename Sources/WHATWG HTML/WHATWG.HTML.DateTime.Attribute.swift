@@ -23,49 +23,49 @@ extension WHATWG.HTML.DateTime.Attribute {
 extension WHATWG.HTML.DateTime.Attribute {
 
     public static func date(
-        year: some BinaryInteger,
-        month: some BinaryInteger,
-        day: some BinaryInteger
+        year: Int,
+        month: Int,
+        day: Int
     ) throws(ISO.`8601`.`1`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
-        let dt = try ISO.`8601`.`1`.DateTime(year: Int(year), month: Int(month), day: Int(day))
+        let dt = try ISO.`8601`.`1`.DateTime(year: year, month: month, day: day)
         return WHATWG.HTML.DateTime.Attribute(ISO.`8601`.`1`.DateTime.Formatter.format(dt, time: .none))
     }
 
     public static func dateTime(
-        year: some BinaryInteger,
-        month: some BinaryInteger,
-        day: some BinaryInteger,
-        hour: some BinaryInteger,
-        minute: some BinaryInteger,
-        second: some BinaryInteger = 0 as Int
+        year: Int,
+        month: Int,
+        day: Int,
+        hour: Int,
+        minute: Int,
+        second: Int = 0
     ) throws(ISO.`8601`.`1`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
         let dt = try ISO.`8601`.`1`.DateTime(
-            year: Int(year),
-            month: Int(month),
-            day: Int(day),
-            hour: Int(hour),
-            minute: Int(minute),
-            second: Int(second)
+            year: year,
+            month: month,
+            day: day,
+            hour: hour,
+            minute: minute,
+            second: second
         )
         return WHATWG.HTML.DateTime.Attribute(ISO.`8601`.`1`.DateTime.Formatter.format(dt, timezone: .none))
     }
 
     public static func dateTimeWithOffset(
-        year: some BinaryInteger,
-        month: some BinaryInteger,
-        day: some BinaryInteger,
-        hour: some BinaryInteger,
-        minute: some BinaryInteger,
-        second: some BinaryInteger = 0 as Int,
+        year: Int,
+        month: Int,
+        day: Int,
+        hour: Int,
+        minute: Int,
+        second: Int = 0,
         offset: ISO.`8601`.`1`.Timezone.Offset
     ) throws(ISO.`8601`.`1`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
         let dt = try ISO.`8601`.`1`.DateTime(
-            year: Int(year),
-            month: Int(month),
-            day: Int(day),
-            hour: Int(hour),
-            minute: Int(minute),
-            second: Int(second),
+            year: year,
+            month: month,
+            day: day,
+            hour: hour,
+            minute: minute,
+            second: second,
             offset: offset
         )
         return WHATWG.HTML.DateTime.Attribute(
@@ -74,45 +74,45 @@ extension WHATWG.HTML.DateTime.Attribute {
     }
 
     public static func utc(
-        year: some BinaryInteger,
-        month: some BinaryInteger,
-        day: some BinaryInteger,
-        hour: some BinaryInteger,
-        minute: some BinaryInteger,
-        second: some BinaryInteger = 0 as Int
+        year: Int,
+        month: Int,
+        day: Int,
+        hour: Int,
+        minute: Int,
+        second: Int = 0
     ) throws(ISO.`8601`.`1`.DateTime.Error) -> WHATWG.HTML.DateTime.Attribute {
         let dt = try ISO.`8601`.`1`.DateTime(
-            year: Int(year),
-            month: Int(month),
-            day: Int(day),
-            hour: Int(hour),
-            minute: Int(minute),
-            second: Int(second)
+            year: year,
+            month: month,
+            day: day,
+            hour: hour,
+            minute: minute,
+            second: second
         )
         return WHATWG.HTML.DateTime.Attribute(dateTime: dt)
     }
 
-    public static func yearMonth(year: some BinaryInteger, month: some BinaryInteger) -> WHATWG.HTML.DateTime.Attribute {
+    public static func yearMonth(year: Int, month: Int) -> WHATWG.HTML.DateTime.Attribute {
         WHATWG.HTML.DateTime.Attribute(
-            "\(Int(year).formatted(.decimal.padded(width: Cardinal(UInt(4)))))-\(Int(month).formatted(.decimal.padded(width: Cardinal(UInt(2)))))"
+            "\(year.formatted(.decimal.padded(width: Cardinal(UInt(4)))))-\(month.formatted(.decimal.padded(width: Cardinal(UInt(2)))))"
         )
     }
 
-    public static func year(_ year: some BinaryInteger) -> WHATWG.HTML.DateTime.Attribute {
-        WHATWG.HTML.DateTime.Attribute(Int(year).formatted(.decimal.padded(width: Cardinal(UInt(4)))))
+    public static func year(_ year: Int) -> WHATWG.HTML.DateTime.Attribute {
+        WHATWG.HTML.DateTime.Attribute(year.formatted(.decimal.padded(width: Cardinal(UInt(4)))))
     }
 
     public static func time(
-        hour: some BinaryInteger,
-        minute: some BinaryInteger,
-        second: some BinaryInteger = 0 as Int
+        hour: Int,
+        minute: Int,
+        second: Int = 0
     ) -> WHATWG.HTML.DateTime.Attribute {
-        let h = Int(hour).formatted(.decimal.padded(width: Cardinal(UInt(2))))
-        let m = Int(minute).formatted(.decimal.padded(width: Cardinal(UInt(2))))
+        let h = hour.formatted(.decimal.padded(width: Cardinal(UInt(2))))
+        let m = minute.formatted(.decimal.padded(width: Cardinal(UInt(2))))
         guard second > 0 else {
             return WHATWG.HTML.DateTime.Attribute("\(h):\(m)")
         }
-        let s = Int(second).formatted(.decimal.padded(width: Cardinal(UInt(2))))
+        let s = second.formatted(.decimal.padded(width: Cardinal(UInt(2))))
         return WHATWG.HTML.DateTime.Attribute("\(h):\(m):\(s)")
     }
 
