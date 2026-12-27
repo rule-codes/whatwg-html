@@ -93,6 +93,11 @@ import WHATWG_HTML_Cross_Origin_Opener_Policy
         #expect(try parse("same-origin;a=" + item) == Policy(.sameOrigin))
     }
 
+    @Test func `A key starts with a lowercase letter or an asterisk`() throws {
+        #expect(try parse("same-origin;*a=1;b=2") == Policy(.sameOrigin))
+        #expect(throws: Policy.Error.malformed(at: 12)) { try parse("same-origin;1=1") }
+    }
+
     @Test func `A literal endpoint outside printable ASCII stops the program`() async {
         await #expect(processExitsWith: .failure) { _ = Policy.Endpoint(stringLiteral: "\u{7F}") }
     }

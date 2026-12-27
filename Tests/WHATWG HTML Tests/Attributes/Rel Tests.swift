@@ -26,6 +26,7 @@ extension `Rel Tests` {
 
         @Test func `Rel secure external convenience`() {
             let secure: String = WHATWG.HTML.Rel.Attribute.secureExternal.rawValue
+            #expect(secure == "external noopener noreferrer")
             #expect(secure.contains("external"))
             #expect(secure.contains("noopener"))
             #expect(secure.contains("noreferrer"))

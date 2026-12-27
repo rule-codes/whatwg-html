@@ -33,6 +33,13 @@ extension `Href Tests` {
             )
         }
 
+        @Test func `a mail link carries only the parts it is given`() throws {
+            let address = try IETF.RFC.`6531`.Mailbox("a@example.com")
+            #expect(WHATWG.HTML.Href.Attribute.email(address).rawValue == "mailto:a@example.com")
+            #expect(WHATWG.HTML.Href.Attribute.email(address, subject: "b").rawValue == "mailto:a@example.com?subject=b")
+            #expect(WHATWG.HTML.Href.Attribute.email(address, body: "c").rawValue == "mailto:a@example.com?body=c")
+        }
+
         @Test func `a fragment on an empty or fragment-only base keeps its marker`() {
             #expect(WHATWG.HTML.Href.Attribute.fragment("", fragment: "top").rawValue == "#top")
             #expect(WHATWG.HTML.Href.Attribute.fragment("#old", fragment: "#top").rawValue == "#top")
