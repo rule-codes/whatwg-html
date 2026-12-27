@@ -1,5 +1,12 @@
 [
   {
+    "place": "Sources/WHATWG HTML/WHATWG.HTML.ColSpan.Attribute.swift init precondition",
+    "digest": "77b82fe174bb152a-ef6fa081bb732430",
+    "claim": "precondition",
+    "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither throw nor return nil. It is for a number written in the source; init(_:) takes any other Cardinal and gives nil outside 1 to 1000. The exit test 'a literal outside 1 to 1000 stops the program' holds it.",
+    "writer": 9966
+  },
+  {
     "place": "Sources/WHATWG HTML Form Data/WHATWG.HTML.Form.Data.Entry.List.swift subscript index",
     "digest": "cb3098d1766b9899-6cb25ee02e1fcf35",
     "claim": "precondition",
@@ -15,119 +22,119 @@
   },
   {
     "place": "Sources/WHATWG HTML/WHATWG.HTML.Class.Name.swift init precondition",
-    "digest": "93d46934e6c879f0-93256712c38d153c",
+    "digest": "93d46934e6c879f0-1cda0fab2d448ab9",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for text written in the source; init(rawValue:) takes any other text and gives nil. The exit test 'an empty literal or one with white space stops the program' holds it.",
     "writer": 10043
   },
   {
     "place": "Sources/WHATWG HTML Cross Origin Opener Policy/WHATWG.HTML.Opener.Policy.Endpoint.swift init precondition",
-    "digest": "a9c9f587987e8e24-16693a3c572b0beb",
+    "digest": "a9c9f587987e8e24-be7f8d87da195c45",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for a name written in the source; init(validating:) takes any other name and throws. The exit test 'A literal endpoint outside printable ASCII stops the program' holds it.",
     "writer": 10043
   },
   {
     "place": "Sources/WHATWG HTML/WHATWG.HTML.Font.Size.Attribute.swift init precondition",
-    "digest": "b639543fc44c3728-a5ec0622044be44d",
+    "digest": "3db541dd47ddd799-0bdc519ca1a9d70d",
     "claim": "precondition",
     "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither throw nor return nil. It is for a size written in the source; init(numericValue:) takes any other number and gives nil outside 1 to 7. The exit test 'a literal outside 1 to 7 stops the program' holds it.",
     "writer": 10043
   },
   {
     "place": "Sources/WHATWG HTML/WHATWG.HTML.RowSpan.Attribute.swift init precondition",
-    "digest": "41fedf7ae30bbdbd-bb5cbf5e3121961a",
+    "digest": "99ecc5cf0b3ec30d-9aafebbd9f98f4be",
     "claim": "precondition",
     "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither throw nor return nil. It is for a number written in the source; init(_:) takes any other Cardinal and gives nil above 65534. The exit test 'a literal outside 0 to 65534 stops the program' holds it.",
     "writer": 10043
   },
   {
     "place": "Sources/WHATWG HTML/WHATWG.HTML.Script.Text.swift init precondition",
-    "digest": "7ba217eef2418e97-160de5a262210b84",
+    "digest": "7ba217eef2418e97-8d4f825cb7eaec26",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for script text written in the source; init(validating:) takes any other text and throws. The exit test 'source text that breaks the restriction stops the program' holds it.",
     "writer": 10043
   },
   {
     "place": "Sources/WHATWG HTML/WHATWG.HTML.Span.Attribute.swift init precondition",
-    "digest": "234fbcaf0ad8e969-84f7d52a1f858892",
+    "digest": "0cb98258927088ed-fad736c220aeec0e",
     "claim": "precondition",
     "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither throw nor return nil. It is for a number written in the source; init(_:) takes any other Cardinal and gives nil outside 1 to 1000. The exit test 'a literal outside 1 to 1000 stops the program' holds it.",
     "writer": 10043
   },
   {
     "place": "Sources/WHATWG HTML Server Sent Events/WHATWG.HTML.Event.Stream.Event.Identifier.swift init precondition",
-    "digest": "e795bc6ee3652ec3-55c621c7f7fa6253",
+    "digest": "e795bc6ee3652ec3-5519bcbe9e926c3d",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for an ID written in the source; init(validating:) takes any other text and throws. The exit test 'a literal ID with a line break or NULL stops the program' holds it.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Server Sent Events/WHATWG.HTML.Event.Stream.Event.Name.swift init precondition",
-    "digest": "189a333253b309ac-54c1b95d6cda413c",
+    "digest": "189a333253b309ac-b799e7e95735243e",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for a name written in the source; init(validating:) takes any other text and throws. The exit test 'a literal name with a line break stops the program' holds it.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/Swift.Span.swift firstIndex unseen",
-    "digest": "03f3b7cd66c23c6d-c059a8887ba45c40",
+    "digest": "03f3b7cd66c23c6d-63d5ae807e67cd56",
     "claim": "safe",
     "reason": "The load reads 16 bytes from index. index starts at max(start, 0), and the condition of the loop, index <= count - 16, is tested before each load, so the 16 bytes lie inside the span.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/Swift.Span.swift firstIndex unseen",
-    "digest": "b84038ddb3a7cdf3-c059a8887ba45c40",
+    "digest": "b84038ddb3a7cdf3-63d5ae807e67cd56",
     "claim": "safe",
     "reason": "any(_:) of the standard library only reads the 16 lanes of a mask and takes every mask. The mask is the one that equal and either of this file make.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/Swift.Span.swift equal unseen",
-    "digest": "7a277ac802d9d6c8-d341f4986bf03de6",
+    "digest": "7a277ac802d9d6c8-2d08c32caf27be28",
     "claim": "safe",
     "reason": "The comparison of two vectors, lane by lane, takes every pair of bytes. Both are SIMD16<UInt8>, so they have the same 16 lanes.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/Swift.Span.swift either unseen",
-    "digest": "67c4c6d316c3c2ed-d341f4986bf03de6",
+    "digest": "67c4c6d316c3c2ed-2d08c32caf27be28",
     "claim": "safe",
     "reason": "The or of two masks, lane by lane, takes every pair of masks. Both are SIMDMask<SIMD16<Int8>>, so they have the same 16 lanes.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer+Fault.swift reportInput unseen",
-    "digest": "1fff8c1b6aa0a698-6594100fa4aa23a4",
+    "digest": "1fff8c1b6aa0a698-859fd50fe7a55bc2",
     "claim": "safe",
     "reason": "The UTF-8 parser of the standard library takes every sequence of bytes: a sequence that is not UTF-8 is its result .error, and the end is .emptyInput, and the switch here handles both. It is given the iterator of input, an array.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer+Position.swift position precondition",
-    "digest": "dba5f88dfc3c5aed-f85020b2c53cdb54",
+    "digest": "dba5f88dfc3c5aed-e26abe4889b8b146",
     "claim": "safe",
     "reason": "count comes from Tokenizer.count(of:leading:), which starts low at 0 and only sets it to middle + 1, with middle between low and high, so the count is never negative.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer.Names.swift isLast index",
-    "digest": "22cbf5bfc6b917a6-b17963d1cff774c6",
+    "digest": "22cbf5bfc6b917a6-b7291c28fef8b658",
     "claim": "safe",
     "reason": "earlier starts at the start of a finished name and index at start, and finishLast moves start past each finished name, so earlier begins below index. Both move by one, so earlier stays below index, which the loop keeps below bytes.count.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer.swift count index",
-    "digest": "63800a8a4cac16a2-e13df8ed1dcc4968",
+    "digest": "63800a8a4cac16a2-0c3f384b433fa272",
     "claim": "safe",
     "reason": "low starts at 0 and high at sorted.count, and the loop runs while low < high. middle is their mean rounded down, so 0 <= low <= middle < high <= sorted.count.",
     "writer": 10065
   },
   {
     "place": "Sources/WHATWG HTML Tokenizer/WHATWG.HTML.Tokenizer.swift range range",
-    "digest": "b55e22dc7f8e3e41-fa8d2b0f16604102",
+    "digest": "b55e22dc7f8e3e41-8c6d4450d8e493bc",
     "claim": "safe",
     "reason": "The upper bound is the larger of lower and another number, by Swift.max in the same expression, so it is never below lower.",
     "writer": 10065
