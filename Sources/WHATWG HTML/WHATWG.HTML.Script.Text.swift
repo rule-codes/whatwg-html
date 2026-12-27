@@ -66,7 +66,7 @@ extension WHATWG.HTML.Script.Text {
     private static func escaping(_ utf8: some Swift.Collection<UInt8>, lessThanSigns: Int) -> String {
         let escape: [UInt8] = [0x5C, 0x75, 0x30, 0x30, 0x33, 0x43]
         var bytes: [UInt8] = []
-        bytes.reserveCapacity(utf8.count - lessThanSigns + lessThanSigns * escape.count)
+        bytes.reserveCapacity(utf8.count &+ lessThanSigns &* (escape.count &- 1))
         for byte in utf8 {
             if byte == 0x3C {
                 bytes.append(contentsOf: escape)
