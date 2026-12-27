@@ -5,18 +5,20 @@ extension WHATWG.HTML.Tokenizer {
     mutating func markupDeclarationOpen() {
         comment = []
         if lookahead("--") {
-            index += 2
+            skip(2)
             state = .commentStart
         } else if lookahead("doctype") {
-            index += 7
+            skip(7)
             state = .doctype
-        } else if input[index...].starts(with: "[CDATA[".utf8) {
-            index += 7
+        } else if rest.starts(with: "[CDATA[".utf8) {
             guard sections == .forbidden else {
+                skip(7)
                 state = .section
                 return
             }
-            report(.cdataInHTMLContent)
+            skip(6)
+            report(.cdataInHTMLContent, at: index)
+            skip(1)
             comment = Array("[CDATA[".utf8)
             state = .bogusComment
         } else {
@@ -77,7 +79,7 @@ extension WHATWG.HTML.Tokenizer {
                 comment.append(contentsOf: Self.replacement)
 
             default:
-                comment.append(character)
+                unread()
                 takeComment()
             }
         }

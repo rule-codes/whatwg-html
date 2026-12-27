@@ -38,28 +38,15 @@ extension WHATWG.HTML.Event.Stream.Event {
     }
 
     static func lines(_ text: String) -> [ArraySlice<UInt8>] {
-        let bytes = Array(text.utf8)
+        var rest = ArraySlice(text.utf8)
         var lines: [ArraySlice<UInt8>] = []
-        var start = 0
-        var index = 0
-        while index < bytes.count {
-            switch bytes[index] {
-            case 0x0D:
-                lines.append(bytes[start..<index])
-                index += index + 1 < bytes.count && bytes[index + 1] == 0x0A ? 2 : 1
-                start = index
-
-            case 0x0A:
-                lines.append(bytes[start..<index])
-                index += 1
-                start = index
-
-            default:
-                index += 1
-            }
+        while true {
+            let line = rest.prefix { $0 != 0x0D && $0 != 0x0A }
+            lines.append(line)
+            rest = rest.dropFirst(line.count)
+            guard let end = rest.popFirst() else { return lines }
+            if end == 0x0D, rest.first == 0x0A { rest = rest.dropFirst() }
         }
-        lines.append(bytes[start..<bytes.count])
-        return lines
     }
 }
 

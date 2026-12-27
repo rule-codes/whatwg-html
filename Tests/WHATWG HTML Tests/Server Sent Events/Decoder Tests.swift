@@ -75,7 +75,7 @@ import WHATWG_HTML_Server_Sent_Events
 
     @Test func `The end of the stream discards an open event and an open line`() {
         var parser = Parser()
-        #expect(parser.parse(Array("data: lost\n".utf8)).isEmpty)
+        #expect(parser.parse(Array("data: lost\ndata".utf8)).isEmpty)
         let empty: [Byte] = []
         #expect(parser.end(empty.span) == nil)
         #expect(parser.parse(Array("data: kept\n\n".utf8)) == [Event(type: .message, data: "kept")])

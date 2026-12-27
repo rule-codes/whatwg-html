@@ -61,12 +61,12 @@ extension WHATWG.HTML.Tokenizer {
                 state = .data
                 return
             }
-            index -= 1
+            unread()
             if lookahead("public") {
-                index += 6
+                skip(6)
                 state = .afterDoctypePublicKeyword
             } else if lookahead("system") {
-                index += 6
+                skip(6)
                 state = .afterDoctypeSystemKeyword
             } else {
                 report(.invalidCharacterSequenceAfterDoctypeName, at: index)

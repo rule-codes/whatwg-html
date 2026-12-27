@@ -126,4 +126,19 @@ import WHATWG_HTML_Tokenizer
     @Test func `Plaintext content is text to the end of the input`() {
         #expect(tokens("<plaintext><a></plaintext>") == [.start(Tag(name: "plaintext")), .text("<a></plaintext>")])
     }
+
+    @Test func `A doctype after one with identifiers has none of them`() {
+        let first = Doctype(name: "a", publicIdentifier: "p", systemIdentifier: "s")
+        #expect(tokens("<!DOCTYPE a PUBLIC 'p' 's'><!DOCTYPE>") == [.doctype(first), .doctype(Doctype(forceQuirks: true))])
+        #expect(tokens("<!DOCTYPE a PUBLIC 'p' 's'><!DOCTYPE") == [.doctype(first), .doctype(Doctype(forceQuirks: true))])
+        #expect(tokens("<!DOCTYPE a PUBLIC 'p' 's'><!DOCTYPE b>") == [.doctype(first), .doctype(Doctype(name: "b"))])
+    }
+
+    @Test func `One dash after a comment opening in a script does not escape its text`() {
+        #expect(
+            tokens("<script><!-<script>a</script>b") == [
+                .start(Tag(name: "script")), .text("<!-<script>a"), .end(Tag(name: "script")), .text("b"),
+            ]
+        )
+    }
 }

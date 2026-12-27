@@ -116,4 +116,45 @@ import WHATWG_HTML_Tokenizer
     @Test func `CR LF and CR become LF`() {
         #expect(tokens("a\r\nb\rc") == [.text("a\nb\nc")])
     }
+
+    @Test func `A tag with exactly sixteen names drops a repeated seventeenth`() {
+        let names = (0..<16).map { "a\($0)" }
+        let expected = names.map { Attribute(name: $0, value: "") }
+        #expect(tokens("<p \((names + ["a3"]).joined(separator: " "))>") == [.start(Tag(name: "p", attributes: expected))])
+    }
+
+    @Test func `The names of one tag do not count as repeated in the next`() {
+        let names = (0..<20).map { "a\($0)" }
+        let tag = Tag(name: "p", attributes: names.map { Attribute(name: $0, value: "") })
+        let html = "<p \(names.joined(separator: " "))>"
+        #expect(tokens(html + html) == [.start(tag), .start(tag)])
+    }
+
+    @Test func `A name that ends at the end of the input or before an unquoted value is read`() {
+        #expect(tokens("x<p a") == [.text("x")])
+        #expect(tokens("x<p a=") == [.text("x")])
+        #expect(tokens("x<p a='") == [.text("x")])
+        #expect(tokens("<p a=b>") == [.start(Tag(name: "p", attributes: [Attribute(name: "a", value: "b")]))])
+    }
+
+    @Test func `A tag cut off after a reference in a value is dropped`() {
+        #expect(tokens("x<a b=&amp") == [.text("x")])
+        #expect(tokens("x<a b='&amp") == [.text("x")])
+    }
+
+    @Test func `An attribute's position is that of its name and of its value without quotes`() {
+        let html = #"<p a= 'x&amp;y' b="&lt;" c = d&gt; e f="g" h="">"#
+        var tokenizer = WHATWG.HTML.Tokenizer(html)
+        tokenizer.positions = []
+        #expect(tokenizer.next() != nil)
+        let bytes = Array(html.utf8)
+        let read = (tokenizer.positions ?? []).map { position in
+            [position.name, position.value].map { range in
+                range.map { String(decoding: bytes[$0], as: UTF8.self) }
+            }
+        }
+        #expect(
+            read == [["a", "x&amp;y"], ["b", "&lt;"], ["c", "d&gt;"], ["e", nil], ["f", "g"], ["h", ""]]
+        )
+    }
 }

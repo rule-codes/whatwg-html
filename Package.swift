@@ -108,6 +108,7 @@ let package = Package(
             dependencies: [
                 .target(name: "WHATWG HTML"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
+                .product(name: "IETF RFC 6838", package: "ietf-rfc-6838"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Stream", package: "stream"),
                 .product(name: "Product Macro", package: "product"),

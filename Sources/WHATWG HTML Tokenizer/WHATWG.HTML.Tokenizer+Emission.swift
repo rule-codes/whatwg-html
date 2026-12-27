@@ -25,7 +25,7 @@ extension WHATWG.HTML.Tokenizer {
     }
 
     static func lowercased(_ byte: UInt8) -> UInt8 {
-        isUppercase(byte) ? byte + 0x20 : byte
+        isUppercase(byte) ? byte | 0x20 : byte
     }
 
     static func isNoncharacter(_ value: UInt32) -> Bool {
@@ -47,7 +47,7 @@ extension WHATWG.HTML.Tokenizer {
     }
 
     mutating func reconsume(in next: State) {
-        index -= 1
+        unread()
         textEnd = Swift.min(textEnd, index)
         state = next
     }
@@ -64,7 +64,7 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func emit(_ token: WHATWG.HTML.Token) {
         flushText(before: mark)
-        tokens.append(Emitted(token: token, range: original(mark)..<original(index), start: mark, seams: []))
+        tokens.append(Emitted(token: token, range: range(from: mark, to: index), start: mark, seams: []))
     }
 
     mutating func extendText() {
@@ -80,7 +80,7 @@ extension WHATWG.HTML.Tokenizer {
 
     mutating func flushText(before end: Int) {
         guard !text.isEmpty else { return }
-        let range = original(textStart)..<original(Swift.min(textEnd, end))
+        let range = range(from: textStart, to: Swift.min(textEnd, end))
         tokens.append(
             Emitted(token: .text(string(text[0...])), range: range, start: textStart, seams: seams)
         )
@@ -108,12 +108,13 @@ extension WHATWG.HTML.Tokenizer {
         commitAttribute()
         hasAttribute = true
         value.removeAll(keepingCapacity: true)
-        namePlace = (index - 1)..<index
-        valuePlace = nil
+        nameStart = current
+        nameEnd = current
+        valueStart = nil
     }
 
     mutating func nameAttribute() {
-        namePlace = namePlace.lowerBound..<(index - 1)
+        nameEnd = current
         guard names.isLastRepeated() else { return }
         report(.duplicateAttribute)
         isDuplicate = true
@@ -205,8 +206,6 @@ extension WHATWG.HTML.Tokenizer {
     }
 
     func lookahead(_ word: String) -> Bool {
-        let bytes = Array(word.utf8)
-        guard input.count - index >= bytes.count else { return false }
-        return zip(input[index...], bytes).allSatisfy { Self.lowercased($0) == Self.lowercased($1) }
+        rest.starts(with: word.utf8) { Self.lowercased($0) == Self.lowercased($1) }
     }
 }

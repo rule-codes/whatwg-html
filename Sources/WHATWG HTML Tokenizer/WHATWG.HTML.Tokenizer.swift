@@ -23,6 +23,8 @@ extension WHATWG.HTML {
 
         var index: Int
 
+        private(set) var current: Int
+
         var mark: Int
 
         var state: State
@@ -59,9 +61,13 @@ extension WHATWG.HTML {
 
         var places: [WHATWG.HTML.Token.Attribute.Position]
 
-        var namePlace: Range<Int>
+        var nameStart: Int
 
-        var valuePlace: Range<Int>?
+        var nameEnd: Int
+
+        var valueStart: Int?
+
+        var valueEnd: Int
 
         var names: Names
 
@@ -104,6 +110,7 @@ extension WHATWG.HTML {
             self.range = 0..<0
             self.switching = switching
             self.index = 0
+            self.current = 0
             self.mark = 0
             self.state = State(content)
             self.returnState = .data
@@ -122,8 +129,10 @@ extension WHATWG.HTML {
             self.tagSelfClosing = false
             self.attributes = []
             self.places = []
-            self.namePlace = 0..<0
-            self.valuePlace = nil
+            self.nameStart = 0
+            self.nameEnd = 0
+            self.valueStart = nil
+            self.valueEnd = 0
             self.names = Names()
             self.value = []
             self.hasAttribute = false
@@ -174,7 +183,10 @@ extension WHATWG.HTML.Tokenizer {
         var dropped: [Int] = []
         input.reserveCapacity(given.count)
         var afterCarriageReturn = false
-        for byte in given[first...] {
+        var index = first
+        while index < given.count {
+            let byte = given[index]
+            index += 1
             if byte == 0x0D {
                 input.append(0x0A)
                 afterCarriageReturn = true
@@ -192,20 +204,57 @@ extension WHATWG.HTML.Tokenizer {
 
     func original(_ position: Int) -> Int {
         let position = Swift.min(position, input.count)
-        return position + Self.count(of: dropped) { $0 <= position }
+        guard let first = dropped.first, first <= position else { return position }
+        return position &+ Self.count(of: dropped) { $0 <= position }
     }
 
     static func count<Element>(of sorted: [Element], leading belongs: (Element) -> Bool) -> Int {
         var low = 0
         var high = sorted.count
         while low < high {
-            let middle = (low + high) / 2
+            let middle = (low &+ high) / 2
             if belongs(sorted[middle]) {
-                low = middle + 1
+                low = middle &+ 1
             } else {
                 high = middle
             }
         }
         return low
+    }
+
+    func range(from start: Int, to end: Int) -> Range<Int> {
+        let lower = original(start)
+        return lower..<Swift.max(lower, original(end))
+    }
+}
+
+extension WHATWG.HTML.Tokenizer {
+
+    mutating func read() -> UInt8? {
+        current = index
+        guard index < input.count else { return nil }
+        let character = input[index]
+        index += 1
+        return character
+    }
+
+    mutating func unread() {
+        index = current
+    }
+
+    mutating func skip(_ length: Int) {
+        move(to: index &+ length)
+    }
+
+    mutating func move(to end: Int) {
+        index = Swift.max(index, Swift.min(end, input.count))
+    }
+
+    var following: UInt8? { index < input.count ? input[index] : nil }
+
+    var rest: ArraySlice<UInt8> { input.dropFirst(index) }
+
+    func upcoming(to end: Int) -> ArraySlice<UInt8> {
+        input.prefix(Swift.max(end, index)).dropFirst(index)
     }
 }

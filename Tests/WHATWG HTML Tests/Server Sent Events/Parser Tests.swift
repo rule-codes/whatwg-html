@@ -121,6 +121,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(events("data: a\ndata: b\n\n") == [message("a\nb")])
         #expect(events("data: a\rdata: b\r\r") == [message("a\nb")])
         #expect(events("data: a\r\ndata: b\r\n\r\n") == [message("a\nb")])
+        #expect(events("data: a\r\n\n") == [message("a")])
         #expect(events("data: a\r\ndata: b\rdata: c\n\r") == [message("a\nb\nc")])
     }
 

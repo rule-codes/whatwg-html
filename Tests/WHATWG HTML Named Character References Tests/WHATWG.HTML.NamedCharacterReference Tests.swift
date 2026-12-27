@@ -22,4 +22,15 @@ import WHATWG_HTML_Named_Character_References
         #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "bogus;") == nil)
         #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "nothing;") == nil)
     }
+
+    @Test func `Every name gives its own characters`() {
+        let pairs = zip(WHATWG.HTML.NamedCharacterReference.names, WHATWG.HTML.NamedCharacterReference.replacements)
+        #expect(pairs.allSatisfy { WHATWG.HTML.NamedCharacterReference.characters(named: $0) == $1 })
+    }
+
+    @Test func `A name with NULL beside it is another name`() {
+        #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "amp\u{0}") == nil)
+        #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "\u{0}amp") == nil)
+        #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "") == nil)
+    }
 }

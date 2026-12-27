@@ -11,7 +11,7 @@ extension WHATWG.HTML.Tokenizer: Swift.Sequence, Swift.IteratorProtocol {
             step()
         }
         guard taken < tokens.count else {
-            range = original(input.count)..<original(input.count)
+            range = range(from: input.count, to: input.count)
             return nil
         }
         let next = tokens[taken]
@@ -32,79 +32,67 @@ extension WHATWG.HTML.Tokenizer {
         switch state {
         case .markupDeclarationOpen:
             markupDeclarationOpen()
-            return
 
         case .namedCharacterReference:
             namedCharacterReference()
-            return
 
         case .numericCharacterReferenceEnd:
             numericCharacterReferenceEnd()
-            return
 
-        default:
-            break
-        }
-        let character: UInt8? = index < input.count ? input[index] : nil
-        index += 1
-        switch state {
         case .data, .rcdata, .rawtext, .scriptData, .plaintext, .section:
-            textState(character)
+            textState(read())
 
         case .sectionBracket, .sectionEnd:
-            sectionState(character)
+            sectionState(read())
 
         case .rcdataLessThanSign, .rawtextLessThanSign, .scriptDataLessThanSign:
-            lessThanSignState(character)
+            lessThanSignState(read())
 
         case .rcdataEndTagOpen, .rawtextEndTagOpen, .scriptDataEndTagOpen, .scriptDataEscapedEndTagOpen:
-            endTagOpenState(character)
+            endTagOpenState(read())
 
         case .rcdataEndTagName, .rawtextEndTagName, .scriptDataEndTagName, .scriptDataEscapedEndTagName:
-            endTagNameState(character)
+            endTagNameState(read())
 
         case .scriptDataEscapeStart, .scriptDataEscapeStartDash, .scriptDataEscaped, .scriptDataEscapedDash,
             .scriptDataEscapedDashDash, .scriptDataEscapedLessThanSign:
-            scriptEscapedState(character)
+            scriptEscapedState(read())
 
         case .scriptDataDoubleEscapeStart, .scriptDataDoubleEscaped, .scriptDataDoubleEscapedDash,
             .scriptDataDoubleEscapedDashDash, .scriptDataDoubleEscapedLessThanSign, .scriptDataDoubleEscapeEnd:
-            scriptDoubleEscapedState(character)
+            scriptDoubleEscapedState(read())
 
         case .tagOpen, .endTagOpen, .tagName, .selfClosingStartTag:
-            tagState(character)
+            tagState(read())
 
         case .beforeAttributeName, .attributeName, .afterAttributeName, .beforeAttributeValue,
             .attributeValueDoubleQuoted, .attributeValueSingleQuoted, .attributeValueUnquoted,
             .afterAttributeValueQuoted:
-            attributeState(character)
+            attributeState(read())
 
         case .bogusComment, .commentStart, .commentStartDash, .comment, .commentLessThanSign,
             .commentLessThanSignBang, .commentLessThanSignBangDash, .commentLessThanSignBangDashDash,
             .commentEndDash, .commentEnd, .commentEndBang:
-            commentState(character)
+            commentState(read())
 
         case .doctype, .beforeDoctypeName, .doctypeName, .afterDoctypeName, .bogusDoctype:
-            doctypeState(character)
+            doctypeState(read())
 
         case .afterDoctypePublicKeyword, .beforeDoctypePublicIdentifier, .doctypePublicIdentifierDoubleQuoted,
             .doctypePublicIdentifierSingleQuoted, .afterDoctypePublicIdentifier,
             .betweenDoctypePublicAndSystemIdentifiers, .afterDoctypeSystemKeyword, .beforeDoctypeSystemIdentifier,
             .doctypeSystemIdentifierDoubleQuoted, .doctypeSystemIdentifierSingleQuoted,
             .afterDoctypeSystemIdentifier:
-            doctypeIdentifierState(character)
+            doctypeIdentifierState(read())
 
         case .processingInstructionOpen, .processingInstructionTarget, .afterProcessingInstructionTarget,
             .processingInstructionData, .processingInstructionQuestionable:
-            instructionState(character)
+            instructionState(read())
 
         case .characterReference, .ambiguousAmpersand, .numericCharacterReference,
             .hexadecimalCharacterReferenceStart, .decimalCharacterReferenceStart, .hexadecimalCharacterReference,
             .decimalCharacterReference:
-            referenceState(character)
-
-        case .markupDeclarationOpen, .namedCharacterReference, .numericCharacterReferenceEnd:
-            break
+            referenceState(read())
         }
     }
 }

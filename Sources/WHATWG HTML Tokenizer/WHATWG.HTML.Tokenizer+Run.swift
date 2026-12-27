@@ -11,24 +11,25 @@ extension WHATWG.HTML.Tokenizer {
             default: (UInt8(ascii: "<"), 0)
             }
         let end = input.span.firstIndex(from: index, of: (stops.0, stops.1, 0))
-        guard end > index else { return }
-        text.append(contentsOf: input[index..<end])
+        text.append(contentsOf: upcoming(to: end))
         textEnd = end
-        mark = end - 1
+        mark = end &- 1
         seamed = mark
-        index = end
+        move(to: end)
     }
 
     mutating func takeTagName() {
-        let end = end { Self.isWhitespace($0) || $0 == UInt8(ascii: "/") || $0 == UInt8(ascii: ">") || $0 == 0 }
-        for byte in input[index..<end] { tagName.append(Self.lowercased(byte)) }
-        index = end
+        while index < input.count, !Self.endsTagName(input[index]) {
+            tagName.append(Self.lowercased(input[index]))
+            index += 1
+        }
     }
 
     mutating func takeAttributeName() {
-        let end = end(where: Self.endsAttributeName)
-        for byte in input[index..<end] { names.append(Self.lowercased(byte)) }
-        index = end
+        while index < input.count, !Self.endsAttributeName(input[index]) {
+            names.append(Self.lowercased(input[index]))
+            index += 1
+        }
     }
 
     mutating func takeAttributeValue() {
@@ -51,46 +52,44 @@ extension WHATWG.HTML.Tokenizer {
                 }
             }
         }
-        value.append(contentsOf: input[index..<end])
-        index = end
+        value.append(contentsOf: upcoming(to: end))
+        move(to: end)
     }
 
-    mutating func takeQuotedAttribute() -> Bool {
-        let first = index - 1
-        let equals = end(from: first, where: Self.endsAttributeName)
-        guard equals > first, equals + 1 < input.count, input[equals] == UInt8(ascii: "=") else { return false }
-        let quote = input[equals + 1]
-        guard quote == UInt8(ascii: "\"") || quote == UInt8(ascii: "'") else { return false }
-        let opening = equals + 2
+    mutating func takeQuotedValue() {
+        guard index < input.count, input[index] == UInt8(ascii: "=") else { return }
+        let before = index + 1
+        guard before < input.count else { return }
+        let quote = input[before]
+        guard quote == UInt8(ascii: "\"") || quote == UInt8(ascii: "'") else { return }
+        let opening = before + 1
         let closing = input.span.firstIndex(from: opening, of: (quote, UInt8(ascii: "&"), 0))
-        guard closing < input.count, input[closing] == quote else { return false }
-        commitAttribute()
-        for byte in input[first..<equals] { names.append(Self.lowercased(byte)) }
-        guard !names.isLastRepeated() else {
-            names.dropLast()
-            return false
-        }
-        attributes.append(
-            WHATWG.HTML.Token.Attribute(
-                name: string(names.last),
-                value: string(input[opening..<closing])
-            )
-        )
+        guard opening <= closing, closing < input.count, input[closing] == quote else { return }
+        let value = input[opening..<closing]
+        _ = read()
+        nameAttribute()
+        enterValue()
+        guard !isDuplicate else { return }
+        hasAttribute = false
+        attributes.append(WHATWG.HTML.Token.Attribute(name: string(names.last), value: string(value)))
         names.finishLast()
         if positions != nil {
-            namePlace = first..<equals
-            valuePlace = opening..<closing
+            valueStart = opening
+            valueEnd = closing
             places.append(place)
         }
-        index = closing + 1
+        move(to: closing &+ 1)
         state = .afterAttributeValueQuoted
-        return true
     }
 
     mutating func takeComment() {
         let end = end { $0 == UInt8(ascii: "<") || $0 == UInt8(ascii: "-") || $0 == 0 }
-        comment.append(contentsOf: input[index..<end])
-        index = end
+        comment.append(contentsOf: upcoming(to: end))
+        move(to: end)
+    }
+
+    private static func endsTagName(_ byte: UInt8) -> Bool {
+        isWhitespace(byte) || byte == UInt8(ascii: "/") || byte == UInt8(ascii: ">") || byte == 0
     }
 
     private static func endsAttributeName(_ byte: UInt8) -> Bool {
@@ -105,12 +104,7 @@ extension WHATWG.HTML.Tokenizer {
 
     @inline(__always)
     private func end(where stops: (UInt8) -> Bool) -> Int {
-        end(from: index, where: stops)
-    }
-
-    @inline(__always)
-    private func end(from start: Int, where stops: (UInt8) -> Bool) -> Int {
-        var end = start
+        var end = index
         while end < input.count, !stops(input[end]) { end += 1 }
         return end
     }

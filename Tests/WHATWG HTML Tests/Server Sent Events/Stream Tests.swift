@@ -84,4 +84,19 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(try Event.Name(validating: "ping").rawValue == "ping")
         #expect(try Event.Identifier(validating: "abc-1").rawValue == "abc-1")
     }
+
+    @Test func `The content type is the one its type and subtype make`() throws {
+        #expect(try IETF.RFC.`2045`.ContentType(type: "text", subtype: "event-stream") == .textEventStream)
+    }
+
+    @Test func `a literal name with a line break stops the program`() async {
+        await #expect(processExitsWith: .failure) { _ = Event.Name(stringLiteral: "a\nb") }
+        await #expect(processExitsWith: .success) { _ = Event.Name(stringLiteral: "a\u{0}b") }
+    }
+
+    @Test func `a literal ID with a line break or NULL stops the program`() async {
+        await #expect(processExitsWith: .failure) { _ = Event.Identifier(stringLiteral: "a\r") }
+        await #expect(processExitsWith: .failure) { _ = Event.Identifier(stringLiteral: "\u{0}") }
+        await #expect(processExitsWith: .success) { _ = Event.Identifier(stringLiteral: "") }
+    }
 }

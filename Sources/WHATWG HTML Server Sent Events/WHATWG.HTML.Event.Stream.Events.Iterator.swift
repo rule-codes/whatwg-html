@@ -24,10 +24,10 @@ extension WHATWG.HTML.Event.Stream.Events.Iterator: AsyncIteratorProtocol {
     public typealias Element = WHATWG.HTML.Event.Stream.Event
 
     public mutating func next() async throws(Failure) -> WHATWG.HTML.Event.Stream.Event? {
-        while true {
-            if let event = pending.popFirst() { return event }
+        while pending.isEmpty {
             guard let chunk = try await advance() else { return nil }
             pending = ArraySlice(parser.parse(chunk))
         }
+        return pending.popFirst()
     }
 }

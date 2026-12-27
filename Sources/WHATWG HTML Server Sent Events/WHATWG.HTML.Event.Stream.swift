@@ -1,4 +1,5 @@
 public import IETF_RFC_2045
+import IETF_RFC_6838
 public import WHATWG_HTML
 
 extension WHATWG.HTML.Event {
@@ -13,11 +14,8 @@ extension WHATWG.HTML.Event.Stream {
 
 extension IETF.RFC.`2045`.ContentType {
 
-    public static let textEventStream: Self = {
-        do {
-            return try Self(type: "text", subtype: "event-stream")
-        } catch {
-            preconditionFailure("text/event-stream is a valid content type")
-        }
-    }()
+    public static let textEventStream = Self(
+        __unchecked: (),
+        mediaType: .init(type: .text, subtype: .init(__unchecked: (), rawValue: "event-stream"))
+    )
 }

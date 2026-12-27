@@ -1,4 +1,5 @@
 import WHATWG_HTML
+import WHATWG_HTML_Named_Character_References
 
 extension WHATWG.HTML.Tokenizer {
 
@@ -13,7 +14,6 @@ extension WHATWG.HTML.Tokenizer {
         } else {
             emit(buffer)
         }
-        buffer.removeAll(keepingCapacity: true)
     }
 
     mutating func referenceState(_ character: UInt8?) {
@@ -68,7 +68,7 @@ extension WHATWG.HTML.Tokenizer {
             let hexadecimal = state == .hexadecimalCharacterReference
             if let character, let digit = Self.digit(character, hexadecimal: hexadecimal) {
                 let radix: UInt32 = hexadecimal ? 16 : 10
-                code = Swift.min(code * radix + digit, 0x11_0000)
+                code = Swift.min(code &* radix &+ digit, 0x11_0000)
             } else if character == UInt8(ascii: ";") {
                 state = .numericCharacterReferenceEnd
             } else {
@@ -79,27 +79,24 @@ extension WHATWG.HTML.Tokenizer {
     }
 
     static func digit(_ byte: UInt8, hexadecimal: Bool) -> UInt32? {
-        if isDigit(byte) {
-            return UInt32(byte - UInt8(ascii: "0"))
-        }
-        guard hexadecimal else { return nil }
+        if byte >= 0x30, byte <= 0x39 { return UInt32(byte - 0x30) }
         let lower = lowercased(byte)
-        guard lower >= UInt8(ascii: "a"), lower <= UInt8(ascii: "f") else { return nil }
-        return UInt32(lower - UInt8(ascii: "a") + 10)
+        guard hexadecimal, lower >= 0x61, lower <= 0x66 else { return nil }
+        return UInt32(lower - 0x61 + 10)
     }
 
     mutating func namedCharacterReference() {
-        guard let match = Reference.longestMatch(in: input[index...]) else {
+        guard let match = WHATWG.HTML.NamedCharacterReference.longestMatch(in: rest) else {
             flushReference()
             state = .ambiguousAmpersand
             return
         }
-        let first = index
-        index += match.length
-        let isFinished = input[index - 1] == UInt8(ascii: ";")
-        let next: UInt8? = index < input.count ? input[index] : nil
-        if !isFinished, isInAttribute, let next, next == UInt8(ascii: "=") || Self.isAlphanumeric(next) {
-            buffer.append(contentsOf: input[first..<index])
+        let isFinished = match.name.last == UInt8(ascii: ";")
+        skip(match.name.count)
+        if !isFinished, isInAttribute, let next = following,
+            next == UInt8(ascii: "=") || Self.isAlphanumeric(next)
+        {
+            buffer.append(contentsOf: match.name)
             flushReference()
         } else {
             if !isFinished {

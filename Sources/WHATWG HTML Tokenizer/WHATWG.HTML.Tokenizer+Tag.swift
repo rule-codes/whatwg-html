@@ -26,7 +26,7 @@ extension WHATWG.HTML.Tokenizer {
                 report(.unexpectedNullCharacter)
                 tagName.append(contentsOf: Self.replacement)
             } else {
-                tagName.append(Self.lowercased(character))
+                unread()
                 takeTagName()
             }
 
@@ -108,9 +108,11 @@ extension WHATWG.HTML.Tokenizer {
                 startAttribute()
                 names.append(character)
                 state = .attributeName
-            } else if !takeQuotedAttribute() {
+            } else {
                 startAttribute()
                 reconsume(in: .attributeName)
+                takeAttributeName()
+                takeQuotedValue()
             }
 
         case .attributeName:
@@ -135,7 +137,7 @@ extension WHATWG.HTML.Tokenizer {
                 names.append(character)
 
             default:
-                names.append(Self.lowercased(character))
+                unread()
                 takeAttributeName()
             }
 
@@ -166,11 +168,11 @@ extension WHATWG.HTML.Tokenizer {
             switch character {
             case UInt8(ascii: "\""):
                 state = .attributeValueDoubleQuoted
-                valuePlace = index..<index
+                startValue()
 
             case UInt8(ascii: "'"):
                 state = .attributeValueSingleQuoted
-                valuePlace = index..<index
+                startValue()
 
             case UInt8(ascii: ">"):
                 report(.missingAttributeValue)
@@ -178,7 +180,7 @@ extension WHATWG.HTML.Tokenizer {
 
             default:
                 reconsume(in: .attributeValueUnquoted)
-                valuePlace = index..<index
+                startValue()
             }
 
         case .afterAttributeValueQuoted:
@@ -237,7 +239,7 @@ extension WHATWG.HTML.Tokenizer {
             value.append(character)
 
         default:
-            value.append(character)
+            unread()
             takeAttributeValue()
         }
     }

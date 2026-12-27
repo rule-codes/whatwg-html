@@ -42,7 +42,8 @@ extension WHATWG.HTML.Tokenizer {
             emit(Self.replacement)
 
         default:
-            emit(character)
+            extendText()
+            unread()
             takeText()
         }
     }
@@ -129,7 +130,7 @@ extension WHATWG.HTML.Tokenizer {
         case .rawtextLessThanSign, .rawtextEndTagOpen, .rawtextEndTagName:
             .rawtext
 
-        case .scriptDataEscapedLessThanSign, .scriptDataEscapedEndTagOpen, .scriptDataEscapedEndTagName:
+        case .scriptDataEscapedEndTagOpen, .scriptDataEscapedEndTagName:
             .scriptDataEscaped
 
         default:
@@ -141,7 +142,6 @@ extension WHATWG.HTML.Tokenizer {
         switch textStateOfEndTag {
         case .rcdata: .rcdataEndTagOpen
         case .rawtext: .rawtextEndTagOpen
-        case .scriptDataEscaped: .scriptDataEscapedEndTagOpen
         default: .scriptDataEndTagOpen
         }
     }
