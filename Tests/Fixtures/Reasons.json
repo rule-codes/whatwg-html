@@ -22,7 +22,7 @@
   },
   {
     "place": "Sources/WHATWG HTML Cross Origin Opener Policy/WHATWG.HTML.Opener.Policy.Endpoint.swift init precondition",
-    "digest": "a9c9f587987e8e24-45ea5dba52b9e003",
+    "digest": "a9c9f587987e8e24-d93bcc71a5b9bf7c",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for a name written in the source; init(validating:) takes any other name and throws. The exit test 'A literal endpoint outside printable ASCII stops the program' holds it.",
     "writer": 10043
@@ -43,7 +43,7 @@
   },
   {
     "place": "Sources/WHATWG HTML/WHATWG.HTML.Script.Text.swift init precondition",
-    "digest": "7ba217eef2418e97-ab18860412bd4872",
+    "digest": "7ba217eef2418e97-6adbdc60cef90541",
     "claim": "precondition",
     "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for script text written in the source; init(validating:) takes any other text and throws. The exit test 'source text that breaks the restriction stops the program' holds it.",
     "writer": 10043
