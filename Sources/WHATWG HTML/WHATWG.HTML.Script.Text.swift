@@ -9,6 +9,30 @@ extension WHATWG.HTML.Script {
             self.rawValue = text
         }
 
+        public init(lessThanSignsOnlyInLiterals text: String) {
+            var lessThanSigns = 0
+            for byte in text.utf8 where byte == 0x3C {
+                lessThanSigns += 1
+            }
+            guard lessThanSigns > 0 else {
+                self.rawValue = text
+                return
+            }
+            self.rawValue = Self.escaping(text.utf8, lessThanSigns: lessThanSigns)
+        }
+
+        public init(lessThanSignsOnlyInLiterals utf8: [UInt8]) {
+            var lessThanSigns = 0
+            for byte in utf8 where byte == 0x3C {
+                lessThanSigns += 1
+            }
+            guard lessThanSigns > 0 else {
+                self.rawValue = String(decoding: utf8, as: UTF8.self)
+                return
+            }
+            self.rawValue = Self.escaping(utf8, lessThanSigns: lessThanSigns)
+        }
+
         init(unchecked text: String) { self.rawValue = text }
     }
 }
@@ -38,6 +62,20 @@ extension WHATWG.HTML.Script.Text: ExpressibleByStringLiteral {
 extension WHATWG.HTML.Script.Text: ExpressibleByStringInterpolation {}
 
 extension WHATWG.HTML.Script.Text {
+
+    private static func escaping(_ utf8: some Swift.Collection<UInt8>, lessThanSigns: Int) -> String {
+        let escape: [UInt8] = [0x5C, 0x75, 0x30, 0x30, 0x33, 0x43]
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(utf8.count - lessThanSigns + lessThanSigns * escape.count)
+        for byte in utf8 {
+            if byte == 0x3C {
+                bytes.append(contentsOf: escape)
+            } else {
+                bytes.append(byte)
+            }
+        }
+        return String(decoding: bytes, as: UTF8.self)
+    }
 
     static func check(_ text: String) throws(Error) {
         if let failure = Self.failure(in: text.utf8.span) { throw failure }

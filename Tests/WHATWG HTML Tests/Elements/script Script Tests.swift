@@ -20,6 +20,20 @@ extension `script Script Tests` {
             #expect(try Text(validating: text).rawValue == text)
         }
 
+        @Test(arguments: ["a = \"</script\"", "a = \"<!--\"", "a = \"<script\""])
+        func `less-than signs inside literals are escaped, so the text meets the restriction`(_ text: String) throws {
+            let expected = text.replacing("<", with: "\\u003C")
+
+            #expect(Text(lessThanSignsOnlyInLiterals: text).rawValue == expected)
+            #expect(Text(lessThanSignsOnlyInLiterals: Array(text.utf8)).rawValue == expected)
+            #expect(try Text(validating: expected).rawValue == expected)
+        }
+
+        @Test func `text without a less-than sign is kept by both ways of escaping`() {
+            #expect(Text(lessThanSignsOnlyInLiterals: "a = 'é'").rawValue == "a = 'é'")
+            #expect(Text(lessThanSignsOnlyInLiterals: Array("a = 'é'".utf8)).rawValue == "a = 'é'")
+        }
+
         @Test func `an end tag in any letter case is refused`() {
             #expect(throws: Text.Error.end(at: 1)) { try Text(validating: "a</SCRIPT>b") }
             #expect(throws: Text.Error.end(at: 0)) { try Text(validating: "</script ") }
