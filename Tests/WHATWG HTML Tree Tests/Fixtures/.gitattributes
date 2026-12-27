@@ -1,0 +1,2 @@
+# The tests read these files byte by byte: a checkout keeps their line endings.
+* -text
