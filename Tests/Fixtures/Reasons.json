@@ -1,0 +1,58 @@
+[
+  {
+    "place": "Sources/WHATWG HTML Form Data/WHATWG.HTML.Form.Data.Entry.List.swift subscript index",
+    "digest": "cb3098d1766b9899-6cb25ee02e1fcf35",
+    "claim": "precondition",
+    "reason": "Collection's subscript can neither throw nor return nothing. It hands the position to the array of entries, so an index outside startIndex..<endIndex stops the program, as Collection states for every conformance. The exit test 'an index past the last entry stops the program' holds it.",
+    "writer": 10043
+  },
+  {
+    "place": "Sources/WHATWG HTML Form Data/WHATWG.HTML.Form.Data.Entry.List.swift index arithmetic",
+    "digest": "008e723dda8a95f3-6cb25ee02e1fcf35",
+    "claim": "precondition",
+    "reason": "Collection's index(after:) can neither throw nor return nothing, and it takes a valid index below endIndex, whose successor always fits. Only Int.max, which is never a valid index, stops the program; the exit test 'an index past the last entry stops the program' holds it.",
+    "writer": 10043
+  },
+  {
+    "place": "Sources/WHATWG HTML/WHATWG.HTML.Class.Name.swift init precondition",
+    "digest": "93d46934e6c879f0-93256712c38d153c",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for text written in the source; init(rawValue:) takes any other text and gives nil. The exit test 'an empty literal or one with white space stops the program' holds it.",
+    "writer": 10043
+  },
+  {
+    "place": "Sources/WHATWG HTML Cross Origin Opener Policy/WHATWG.HTML.Opener.Policy.Endpoint.swift init precondition",
+    "digest": "a9c9f587987e8e24-45ea5dba52b9e003",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for a name written in the source; init(validating:) takes any other name and throws. The exit test 'A literal endpoint outside printable ASCII stops the program' holds it.",
+    "writer": 10043
+  },
+  {
+    "place": "Sources/WHATWG HTML/WHATWG.HTML.Font.Size.Attribute.swift init precondition",
+    "digest": "b639543fc44c3728-a5ec0622044be44d",
+    "claim": "precondition",
+    "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither throw nor return nil. It is for a size written in the source; init(numericValue:) takes any other number and gives nil outside 1 to 7. The exit test 'a literal outside 1 to 7 stops the program' holds it.",
+    "writer": 10043
+  },
+  {
+    "place": "Sources/WHATWG HTML/WHATWG.HTML.RowSpan.Attribute.swift init precondition",
+    "digest": "41fedf7ae30bbdbd-bb5cbf5e3121961a",
+    "claim": "precondition",
+    "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither throw nor return nil. It is for a number written in the source; init(_:) takes any other Cardinal and gives nil above 65534. The exit test 'a literal outside 0 to 65534 stops the program' holds it.",
+    "writer": 10043
+  },
+  {
+    "place": "Sources/WHATWG HTML/WHATWG.HTML.Script.Text.swift init precondition",
+    "digest": "7ba217eef2418e97-ab18860412bd4872",
+    "claim": "precondition",
+    "reason": "ExpressibleByStringLiteral fixes init(stringLiteral:), which can neither throw nor return nil. It is for script text written in the source; init(validating:) takes any other text and throws. The exit test 'source text that breaks the restriction stops the program' holds it.",
+    "writer": 10043
+  },
+  {
+    "place": "Sources/WHATWG HTML/WHATWG.HTML.Span.Attribute.swift init precondition",
+    "digest": "234fbcaf0ad8e969-84f7d52a1f858892",
+    "claim": "precondition",
+    "reason": "ExpressibleByIntegerLiteral fixes init(integerLiteral:), which can neither throw nor return nil. It is for a number written in the source; init(_:) takes any other Cardinal and gives nil outside 1 to 1000. The exit test 'a literal outside 1 to 1000 stops the program' holds it.",
+    "writer": 10043
+  }
+]
