@@ -26,6 +26,14 @@
             #expect(document.tree.html(of: paragraph) == "<p>a<b>c</b></p>")
         }
 
+        @Test func `an element of another vocabulary is written with its prefix`() {
+            var tree = WHATWG.HTML.Tree()
+            let document = tree.forest.create(WHATWG.DOM.Document(.xml))
+            let name = WHATWG.DOM.Name(local: "a", prefix: "b", namespace: WHATWG.DOM.Namespace("fake"))
+            let element = tree.forest.create(name, in: document)
+            #expect(tree.html(of: element) == "<b:a></b:a>")
+        }
+
         @Test func `the content of a template is written inside it`() {
             let html = "<html><head><template><p>x</p><template>y</template></template></head><body></body></html>"
             let document = WHATWG.HTML.Parser().document(html)

@@ -15,13 +15,12 @@
             guard isFostering, target.isHTML(oneOf: [.table, .tbody, .tfoot, .thead, .tr]) else {
                 return inside(target)
             }
-            guard let position = stack.last(oneOf: [.template, .table]) else { return inside(stack.elements[0]) }
-            let found = stack.elements[position]
-            if found.name.known == .template { return inside(found) }
-            if let parent = tree.forest.parent(of: found.node) {
+            let found = stack.last(oneOf: [.template, .table]).flatMap { stack[$0] }
+            if let found, found.name.known == .template { return inside(found) }
+            if let found, let parent = tree.forest.parent(of: found.node) {
                 return WHATWG.HTML.Parser.Location(parent, before: found.node)
             }
-            return inside(stack.elements[position - 1])
+            return WHATWG.HTML.Parser.Location(root)
         }
 
         private func inside(_ element: WHATWG.HTML.Parser.Opened) -> WHATWG.HTML.Parser.Location {
@@ -64,7 +63,6 @@
             let location = place
             if location != pending?.location {
                 flush()
-                guard location.parent != root || context != nil else { return }
                 pending = (location, String(text), pieces)
             } else {
                 pending?.data += text
@@ -169,15 +167,17 @@
         mutating func merge(_ tag: WHATWG.HTML.Parser.Tag, into node: WHATWG.DOM.Node) {
             var added: [WHATWG.HTML.Token.Attribute.Position] = []
             defer { positions?[node]?.repeats(at: tokenizer.range, adding: added) }
-            for (index, attribute) in tag.attributes.enumerated()
-            where tree.forest.attribute(attribute.name, in: nil, of: node) == nil {
+            var places = tokenizer.positions?.makeIterator()
+            for attribute in tag.attributes {
+                let place = places?.next()
+                guard tree.forest.attribute(attribute.name, in: nil, of: node) == nil else { continue }
+                let name = WHATWG.DOM.Name(local: attribute.name)
                 do throws(WHATWG.DOM.Error) {
-                    let name = WHATWG.DOM.Name(local: attribute.name)
                     try tree.forest.set(WHATWG.DOM.Attribute(name, attribute.value), of: node)
-                    if let positions = tokenizer.positions { added.append(positions[index]) }
                 } catch {
                     return
                 }
+                if let place { added.append(place) }
             }
         }
     }
@@ -189,11 +189,11 @@
         }
 
         func isCurrent(_ name: WHATWG.HTML.Parser.Name.Known) -> Bool {
-            stack.current?.isHTML(name) ?? false
+            stack.current?.isHTML(name) == true
         }
 
         func isCurrent(oneOf names: WHATWG.HTML.Parser.Names) -> Bool {
-            stack.current?.isHTML(oneOf: names) ?? false
+            stack.current?.isHTML(oneOf: names) == true
         }
 
         mutating func closeImplied(except name: WHATWG.HTML.Parser.Name.Known? = nil) {
@@ -208,7 +208,7 @@
 
         mutating func close(to position: Int, except name: WHATWG.HTML.Parser.Name.Known? = nil) {
             closeImplied(except: name)
-            if stack.elements[(position + 1)...].first != nil {
+            if stack.elements.count &- 1 > position {
                 report()
             }
             stack.pop(through: position)

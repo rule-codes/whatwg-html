@@ -28,12 +28,10 @@
             return all
         }
 
-        var each: some Swift.Sequence<WHATWG.HTML.Parser.Name.Known> {
-            sequence(state: bits) { rest in
-                guard rest != 0 else { return nil }
-                defer { rest &= rest - 1 }
-                return WHATWG.HTML.Parser.Name.Known(rawValue: UInt8(rest.trailingZeroBitCount))
-            }
+        mutating func popFirst() -> WHATWG.HTML.Parser.Name.Known? {
+            guard bits != 0 else { return nil }
+            defer { bits &= bits &- 1 }
+            return WHATWG.HTML.Parser.Name.Known(rawValue: UInt8(truncatingIfNeeded: bits.trailingZeroBitCount))
         }
 
         private static func bit(_ name: WHATWG.HTML.Parser.Name.Known) -> UInt128 {

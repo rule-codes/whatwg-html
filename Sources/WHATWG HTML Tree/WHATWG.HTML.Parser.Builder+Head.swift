@@ -111,12 +111,10 @@
         }
 
         mutating func annotate(_ event: WHATWG.HTML.Parser.Event) -> WHATWG.HTML.Parser.Step {
-            switch event {
-            case .comment(let data): insert(comment: data)
-            case .instruction(let instruction): insert(instruction)
-            case .space(let text), .characters(let text): insert(text)
-            case .doctype, .start, .end, .null, .finish: break
-            }
+            if case .comment(let data) = event { insert(comment: data) }
+            if case .instruction(let instruction) = event { insert(instruction) }
+            if case .space(let text) = event { insert(text) }
+            if case .characters(let text) = event { insert(text) }
             return .done
         }
 
@@ -135,7 +133,7 @@
                 closeTemplate()
                 return .done
 
-            case .end(let tag) where tag.name.known != .head && !Self.reopening.contains(tag.name.known):
+            case .end(let tag) where !Self.reopening.contains(tag.name.known):
                 return reported()
 
             case .end(let tag) where tag.name.known == .head:
@@ -183,7 +181,7 @@
 
             case .template:
                 open(tag)
-                formatting.append(nil)
+                formatting.mark()
                 isFramesetAllowed = false
                 mode = .inTemplate
                 templates.append(.inTemplate)
@@ -200,7 +198,6 @@
         }
 
         private mutating func declareEncoding(_ tag: WHATWG.HTML.Parser.Tag) {
-            guard sniffed?.confidence == .tentative else { return }
             if let label = tag[attribute: "charset"], let found = WHATWG.Encoding.Encoding(label: label) {
                 change = sniffed?.change(to: found)
             } else if tag[attribute: "http-equiv"]?.matches("content-type") ?? false,
@@ -220,8 +217,8 @@
                 report()
             }
             stack.pop(through: position)
-            clearFormatting()
-            templates.removeLast()
+            formatting.clear()
+            _ = templates.popLast()
             resetMode()
         }
 
@@ -304,10 +301,11 @@
 
             case .base, .basefont, .bgsound, .link, .meta, .noframes, .script, .style, .template, .title:
                 report()
-                guard let head else { return .done }
-                stack.push(WHATWG.HTML.Parser.Opened(head, WHATWG.HTML.Parser.Name(.head), .html, integration: nil))
+                if let head {
+                    stack.push(WHATWG.HTML.Parser.Opened(head, WHATWG.HTML.Parser.Name(.head), .html, integration: nil))
+                }
                 let step = inHead(event)
-                stack.remove(head)
+                if let head { stack.remove(head) }
                 return step
 
             case .head:

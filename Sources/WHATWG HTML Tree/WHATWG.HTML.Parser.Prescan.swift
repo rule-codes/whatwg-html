@@ -6,13 +6,10 @@
 
         struct Prescan {
 
-            let bytes: [UInt8]
+            private var rest: ArraySlice<UInt8>
 
-            var position: Int
-
-            init(_ bytes: [UInt8]) {
-                self.bytes = bytes
-                self.position = 0
+            init(_ bytes: some Swift.Sequence<UInt8>) {
+                self.rest = ArraySlice(bytes)
             }
         }
     }
@@ -20,57 +17,50 @@
     extension WHATWG.HTML.Parser.Prescan {
 
         mutating func encoding() -> WHATWG.Encoding.Encoding? {
-            if bytes.starts(with: [0x3C, 0x00, 0x3F, 0x00, 0x78, 0x00]) { return .utf16le }
-            if bytes.starts(with: [0x00, 0x3C, 0x00, 0x3F, 0x00, 0x78]) { return .utf16be }
-            while position < bytes.count {
-                if bytes[position] != UInt8(ascii: "<") {
-                    position += 1
+            if rest.starts(with: [0x3C, 0x00, 0x3F, 0x00, 0x78, 0x00]) { return .utf16le }
+            if rest.starts(with: [0x00, 0x3C, 0x00, 0x3F, 0x00, 0x78]) { return .utf16be }
+            while let first = rest.first {
+                let second = byte(at: 1)
+                if first != UInt8(ascii: "<") {
+                    advance()
                 } else if starts(with: "<!--") {
-                    guard let end = position(after: "-->", from: position + 2) else { return nil }
-                    position = end
+                    rest = rest.dropFirst(2)
+                    guard skip(through: "-->") else { return nil }
                 } else if starts(with: "<meta"), let next = byte(at: 5), next.isHTMLWhitespace || next == UInt8(ascii: "/") {
-                    position += 5
+                    rest = rest.dropFirst(5)
                     if let found = meta() { return found }
-                    position += 1
-                } else if byte(at: 1)?.isHTMLLetter ?? false
-                    || (byte(at: 1) == UInt8(ascii: "/") && byte(at: 2)?.isHTMLLetter ?? false)
+                } else if second?.isHTMLLetter ?? false
+                    || (second == UInt8(ascii: "/") && byte(at: 2)?.isHTMLLetter ?? false)
                 {
-                    while let next = byte(at: 0), !next.isHTMLWhitespace, next != UInt8(ascii: ">") { position += 1 }
+                    rest = rest.drop { !$0.isHTMLWhitespace && $0 != UInt8(ascii: ">") }
                     while attribute() != nil {}
-                    position += 1
-                } else if let next = byte(at: 1),
-                    next == UInt8(ascii: "!") || next == UInt8(ascii: "/") || next == UInt8(ascii: "?")
-                {
-                    guard let end = position(after: ">", from: position) else { return nil }
-                    position = end
+                } else if second == UInt8(ascii: "!") || second == UInt8(ascii: "/") || second == UInt8(ascii: "?") {
+                    guard skip(through: ">") else { return nil }
                 } else {
-                    position += 1
+                    advance()
                 }
             }
             return nil
         }
 
         static func declaration(_ bytes: [UInt8]) -> WHATWG.Encoding.Encoding? {
-            var scan = Self(bytes)
-            guard bytes.starts(with: "<?xml".utf8), let end = bytes.firstIndex(of: UInt8(ascii: ">")),
-                let word = scan.position(after: "encoding", from: 0), word <= end
+            guard bytes.starts(with: "<?xml".utf8), bytes.contains(UInt8(ascii: ">")) else { return nil }
+            var scan = Self(bytes.prefix { $0 != UInt8(ascii: ">") })
+            guard scan.skip(through: "encoding") else { return nil }
+            scan.skipControls()
+            guard scan.rest.popFirst() == UInt8(ascii: "=") else { return nil }
+            scan.skipControls()
+            guard let quote = scan.rest.popFirst(), quote == UInt8(ascii: "\"") || quote == UInt8(ascii: "'"),
+                scan.rest.contains(quote)
             else { return nil }
-            scan.position = word
-            scan.skipControls()
-            guard scan.byte(at: 0) == UInt8(ascii: "=") else { return nil }
-            scan.position += 1
-            scan.skipControls()
-            guard let quote = scan.byte(at: 0), quote == UInt8(ascii: "\"") || quote == UInt8(ascii: "'") else { return nil }
-            let rest = bytes[(scan.position + 1)...]
-            guard let close = rest.firstIndex(of: quote) else { return nil }
-            let label = rest[..<close]
+            let label = scan.rest.prefix { $0 != quote }
             guard label.allSatisfy({ $0 > 0x20 }) else { return nil }
             let found = WHATWG.Encoding.Encoding(label: String(decoding: label, as: UTF8.self))
             return found == .utf16be || found == .utf16le ? .utf8 : found
         }
 
         private mutating func skipControls() {
-            while let next = byte(at: 0), next <= 0x20 { position += 1 }
+            rest = rest.drop { $0 <= 0x20 }
         }
 
         private mutating func meta() -> WHATWG.Encoding.Encoding? {
@@ -92,57 +82,60 @@
                     needsPragma = false
                 }
             }
-            guard position < bytes.count, let needsPragma, !needsPragma || hasPragma else { return nil }
+            guard !rest.isEmpty, let needsPragma, !needsPragma || hasPragma else { return nil }
             return charset?.declared
         }
 
         private mutating func attribute() -> (name: [UInt8], value: [UInt8])? {
-            while let next = byte(at: 0), next.isHTMLWhitespace || next == UInt8(ascii: "/") { position += 1 }
-            guard let first = byte(at: 0), first != UInt8(ascii: ">") else { return nil }
+            rest = rest.drop { $0.isHTMLWhitespace || $0 == UInt8(ascii: "/") }
+            guard let first = rest.first, first != UInt8(ascii: ">") else { return nil }
             var name: [UInt8] = []
-            while let next = byte(at: 0), !next.isHTMLWhitespace, next != UInt8(ascii: "=") || name.isEmpty {
+            while let next = rest.first, !next.isHTMLWhitespace, next != UInt8(ascii: "=") || name.isEmpty {
                 if next == UInt8(ascii: "/") || next == UInt8(ascii: ">") { return (name, []) }
                 name.append(next.lowercasedHTML)
-                position += 1
+                advance()
             }
-            while let next = byte(at: 0), next.isHTMLWhitespace { position += 1 }
-            guard byte(at: 0) == UInt8(ascii: "=") else { return (name, []) }
-            position += 1
-            while let next = byte(at: 0), next.isHTMLWhitespace { position += 1 }
+            rest = rest.drop(while: \.isHTMLWhitespace)
+            guard rest.first == UInt8(ascii: "=") else { return (name, []) }
+            advance()
+            rest = rest.drop(while: \.isHTMLWhitespace)
             return (name, value())
         }
 
         private mutating func value() -> [UInt8] {
-            var value: [UInt8] = []
-            guard let first = byte(at: 0) else { return value }
-            if first == UInt8(ascii: "\"") || first == UInt8(ascii: "'") {
-                position += 1
-                while let next = byte(at: 0), next != first {
-                    value.append(next.lowercasedHTML)
-                    position += 1
-                }
-                position += 1
-            } else {
-                while let next = byte(at: 0), !next.isHTMLWhitespace, next != UInt8(ascii: ">") {
-                    value.append(next.lowercasedHTML)
-                    position += 1
-                }
+            let quote = rest.first
+            guard quote == UInt8(ascii: "\"") || quote == UInt8(ascii: "'") else {
+                return take { !$0.isHTMLWhitespace && $0 != UInt8(ascii: ">") }
             }
-            return value
+            advance()
+            defer { advance() }
+            return take { $0 != quote }
+        }
+
+        private mutating func take(while belongs: (UInt8) -> Bool) -> [UInt8] {
+            let taken = rest.prefix(while: belongs)
+            rest = rest.dropFirst(taken.count)
+            return taken.map(\.lowercasedHTML)
+        }
+
+        private mutating func advance() {
+            rest = rest.dropFirst()
         }
 
         private func byte(at distance: Int) -> UInt8? {
-            position + distance < bytes.count ? bytes[position + distance] : nil
+            rest.dropFirst(distance).first
         }
 
         private func starts(with word: String) -> Bool {
-            bytes[position...].prefix(word.utf8.count).elementsEqual(word.utf8) { $0.lowercasedHTML == $1 }
+            rest.prefix(word.utf8.count).elementsEqual(word.utf8) { $0.lowercasedHTML == $1 }
         }
 
-        private func position(after word: String, from start: Int) -> Int? {
-            let length = word.utf8.count
-            guard start + length <= bytes.count else { return nil }
-            return (start...(bytes.count - length)).first { bytes[$0...].starts(with: word.utf8) }.map { $0 + length }
+        private mutating func skip(through word: String) -> Bool {
+            while !rest.starts(with: word.utf8) {
+                guard rest.popFirst() != nil else { return false }
+            }
+            rest = rest.dropFirst(word.utf8.count)
+            return true
         }
     }
 #endif

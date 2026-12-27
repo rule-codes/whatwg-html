@@ -74,11 +74,19 @@
 
         @Test func `a copy of a formatting element has the start tag of the element it copies`() {
             #expect(parts("<b c><p>x</b>y") == ["-", "-", "-", "<b c> -", "<p> -", "<b c> </b>", "x", "y"])
+            #expect(
+                parts("<b><i><p></b>x")
+                    == ["-", "-", "-", "<b> -", "<i> -", "<i> -", "<p> -", "<b> </b>", "x"]
+            )
             #expect(parts("<p><i>x</p>y") == ["-", "-", "-", "<p> </p>", "<i> -", "x", "<i> -", "y"])
         }
 
         @Test func `an end tag that makes a node gives it no position`() {
             #expect(parts("<body></p></br>") == ["-", "-", "<body> -", "-", "-"])
+        }
+
+        @Test func `the end tags of a document with frames belong to their elements`() {
+            #expect(parts("<html><frameset></frameset></html>") == ["<html> </html>", "-", "<frameset> </frameset>"])
         }
 
         @Test func `an end tag closes the element it names and none between them`() {

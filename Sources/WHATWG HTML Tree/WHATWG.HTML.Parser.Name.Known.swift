@@ -133,6 +133,7 @@
 
         private static let texts = allCases.map { "\($0)" }
 
-        private static let names = Dictionary(uniqueKeysWithValues: zip(texts, allCases).dropFirst())
+        private static let names = zip(texts, allCases).dropFirst()
+            .reduce(into: [String: Self]()) { names, name in names[name.0] = name.1 }
     }
 #endif

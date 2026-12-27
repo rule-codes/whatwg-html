@@ -10,14 +10,14 @@
             switch event {
             case .null:
                 report()
-                pieces = pieces.map { WHATWG.HTML.Position.Piece(range: $0.range, count: 3) }
+                pieces = pieces.map { WHATWG.HTML.Position.Piece($0.range, 3) }
                 insert("\u{FFFD}")
 
             case .characters:
                 isFramesetAllowed = false
                 return annotate(event)
 
-            case .space, .comment, .instruction:
+            case .space, .comment, .instruction, .finish:
                 return annotate(event)
 
             case .doctype:
@@ -38,16 +38,13 @@
 
             case .end(let tag):
                 return endForeign(tag)
-
-            case .finish:
-                break
             }
             return .done
         }
 
         private mutating func breakOut() -> WHATWG.HTML.Parser.Step {
             report()
-            stack.pop(through: stack.island + 1)
+            stack.pop(through: stack.island &+ 1)
             return .direct
         }
 
@@ -55,17 +52,10 @@
             if let current = stack.current, !current.name.text.matches(tag.name.text) {
                 report()
             }
-            var position = stack.elements.count
-            guard position > 1 else { return .done }
-            while position > 0 {
-                position -= 1
-                let element = stack.elements[position]
-                if element.space == .html { return .direct }
-                if element.name.text.matches(tag.name.text) {
-                    stack.pop(through: position)
-                    return .done
-                }
-            }
+            guard stack.elements.count > 1 else { return .done }
+            let position = stack.elements.lastIndex { $0.space == .html || $0.name.text.matches(tag.name.text) }
+            guard let position, let element = stack[position], element.space != .html else { return .direct }
+            stack.pop(through: position)
             return .done
         }
     }

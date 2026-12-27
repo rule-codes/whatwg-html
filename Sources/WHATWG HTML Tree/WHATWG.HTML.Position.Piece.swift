@@ -11,8 +11,12 @@
             public let count: Int
 
             public init(range: Range<Int>, count: Cardinal) {
+                self.init(range, Int(clamping: count))
+            }
+
+            init(_ range: Range<Int>, _ count: Int) {
                 self.range = range
-                self.count = Int(clamping: count)
+                self.count = count
             }
         }
     }

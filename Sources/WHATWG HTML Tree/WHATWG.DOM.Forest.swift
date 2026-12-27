@@ -5,9 +5,10 @@
 
     extension WHATWG.DOM.Forest {
 
-        func mode(of node: WHATWG.DOM.Node) -> WHATWG.DOM.Document.Mode {
-            guard case .document(let document) = self[document(of: node)] else { return .standard }
-            return document.mode
+        func isQuirks(_ node: WHATWG.DOM.Node) -> Bool {
+            var isQuirks = false
+            if case .document(let document) = self[document(of: node)] { isQuirks = document.mode == .quirks }
+            return isQuirks
         }
     }
 #endif

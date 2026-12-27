@@ -31,7 +31,7 @@
 
             var stack: Stack
 
-            var formatting: [Formatting?]
+            var formatting: Formatting.List
 
             var head: WHATWG.DOM.Node?
 
@@ -76,7 +76,7 @@
                 self.original = .initial
                 self.templates = []
                 self.stack = Stack()
-                self.formatting = []
+                self.formatting = Formatting.List()
                 self.head = nil
                 self.form = nil
                 self.outer = nil
@@ -147,13 +147,12 @@
                 var offset = 0
                 var rest = Substring(text)
                 if skipsNewline, rest.utf8.first == 0x0A {
-                    rest = rest[rest.utf8.index(after: rest.startIndex)...]
+                    rest = Substring(rest.utf8.dropFirst())
                     offset = 1
                 }
                 while let first = rest.utf8.first {
-                    let end = end(ofRun: rest, first)
-                    let run = rest[..<end]
-                    rest = rest[end...]
+                    let run = run(in: rest, first)
+                    rest = Substring(rest.utf8.dropFirst(run.utf8.count))
                     offset = cover(from: offset, run, isLast: rest.isEmpty)
                     process(first == 0 ? .null : first.isHTMLWhitespace ? .space(run) : .characters(run))
                 }
@@ -173,18 +172,16 @@
             positions?[node]?.close(tokenizer.range)
         }
 
-        private func end(ofRun text: Substring, _ first: UInt8) -> Substring.Index {
+        private func run(in text: Substring, _ first: UInt8) -> Substring {
             let bytes = text.utf8
-            if first == 0 { return bytes.index(after: text.startIndex) }
-            if first.isHTMLWhitespace {
-                return bytes.firstIndex { !$0.isHTMLWhitespace } ?? text.endIndex
-            }
+            if first == 0 { return Substring(bytes.prefix(1)) }
+            if first.isHTMLWhitespace { return Substring(bytes.prefix(while: \.isHTMLWhitespace)) }
             return switch mode {
             case .inFrameset, .afterFrameset, .afterAfterFrameset, .inColumnGroup:
-                bytes.firstIndex { $0 == 0 || $0.isHTMLWhitespace } ?? text.endIndex
+                Substring(bytes.prefix { $0 != 0 && !$0.isHTMLWhitespace })
 
             default:
-                bytes.index(bytes.startIndex, offsetBy: bytes.span.firstIndex(from: 0, of: (0, 0, 0)))
+                Substring(bytes.prefix(bytes.span.firstIndex(from: 0, of: (0, 0, 0))))
             }
         }
 
@@ -266,14 +263,18 @@
         }
 
         mutating func resetMode() {
-            if let position = stack.last(oneOf: Self.resetting), position > 0 {
-                mode = mode(for: stack.elements[position], isLast: false)
+            if let element = stack.last(oneOf: Self.resetting).flatMap({ stack[$0] }) {
+                enter(mode(for: element, isLast: false))
             } else if let first = context ?? stack.elements.first {
-                mode = mode(for: first, isLast: true)
+                enter(mode(for: first, isLast: true))
             }
         }
 
-        private func mode(for element: WHATWG.HTML.Parser.Opened, isLast: Bool) -> WHATWG.HTML.Parser.Mode {
+        private mutating func enter(_ mode: WHATWG.HTML.Parser.Mode?) {
+            if let mode { self.mode = mode }
+        }
+
+        private func mode(for element: WHATWG.HTML.Parser.Opened, isLast: Bool) -> WHATWG.HTML.Parser.Mode? {
             guard element.space == .html else { return .inBody }
             return switch element.name.known {
             case .td, .th: isLast ? .inBody : .inCell
@@ -282,7 +283,7 @@
             case .caption: .inCaption
             case .colgroup: .inColumnGroup
             case .table: .inTable
-            case .template: templates.last ?? .inBody
+            case .template: templates.last
             case .head: isLast ? .inBody : .inHead
             case .body: .inBody
             case .frameset: .inFrameset

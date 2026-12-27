@@ -74,10 +74,6 @@
             space == .html && self.name.known == name
         }
 
-        func isHTML(_ name: WHATWG.HTML.Parser.Name) -> Bool {
-            space == .html && self.name.isIdentical(to: name)
-        }
-
         func isHTML(oneOf names: WHATWG.HTML.Parser.Names) -> Bool {
             space == .html && names.contains(name.known)
         }

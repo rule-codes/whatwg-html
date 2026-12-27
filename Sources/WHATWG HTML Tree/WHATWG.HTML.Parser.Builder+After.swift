@@ -30,15 +30,14 @@
                 guard let position = stack.last(.template) else { return .done }
                 report()
                 stack.pop(through: position)
-                clearFormatting()
-                templates.removeLast()
+                _ = templates.popLast()
                 resetMode()
                 return .again
             }
         }
 
         private mutating func resume(in mode: WHATWG.HTML.Parser.Mode) -> WHATWG.HTML.Parser.Step {
-            templates.removeLast()
+            _ = templates.popLast()
             templates.append(mode)
             self.mode = mode
             return .again
@@ -50,11 +49,11 @@
                 return inBody(event)
 
             case .comment(let data):
-                insert(comment: data, at: WHATWG.HTML.Parser.Location(stack.elements[0].node))
+                insert(comment: data, at: stack.elements.first.map { WHATWG.HTML.Parser.Location($0.node) })
                 return .done
 
             case .instruction(let instruction):
-                insert(instruction, at: WHATWG.HTML.Parser.Location(stack.elements[0].node))
+                insert(instruction, at: stack.elements.first.map { WHATWG.HTML.Parser.Location($0.node) })
                 return .done
 
             case .doctype:

@@ -7,130 +7,100 @@
     extension WHATWG.HTML.Parser.Builder {
 
         mutating func format(_ node: WHATWG.DOM.Node, _ tag: WHATWG.HTML.Parser.Tag) {
-            var alike = 0
-            var position = formatting.count
-            var earliest = position
-            while position > 0, let entry = formatting[position - 1] {
-                position -= 1
-                guard entry.resembles(tag) else { continue }
-                alike += 1
-                earliest = position
-            }
-            if alike >= 3 {
-                formatting.remove(at: earliest)
-            }
             formatting.append(WHATWG.HTML.Parser.Formatting(node: node, tag: tag))
         }
 
         mutating func reconstruct() {
-            var position = formatting.count
-            while position > 0, let entry = formatting[position - 1], !stack.contains(entry.node) { position -= 1 }
-            while position < formatting.count {
-                if let entry = formatting[position] {
-                    let node = push(entry.tag)
-                    place(node, as: entry.node)
-                    formatting[position] = WHATWG.HTML.Parser.Formatting(node: node, tag: entry.tag)
-                }
+            var position = formatting.firstMissing(in: stack)
+            while let entry = formatting[position] {
+                let node = push(entry.tag)
+                place(node, as: entry.node)
+                formatting.replace(at: position, with: WHATWG.HTML.Parser.Formatting(node: node, tag: entry.tag))
                 position += 1
             }
         }
 
-        mutating func clearFormatting() {
-            while let entry = formatting.popLast(), entry != nil {}
-        }
-
-        func formattingPosition(_ name: WHATWG.HTML.Parser.Name.Known) -> Int? {
-            var position = formatting.count
-            while position > 0, let entry = formatting[position - 1] {
-                position -= 1
-                if entry.tag.name.known == name { return position }
-            }
-            return nil
-        }
-
-        func formattingPosition(of node: WHATWG.DOM.Node) -> Int? {
-            formatting.lastIndex { $0?.node == node }
-        }
-
         mutating func adopt(_ tag: WHATWG.HTML.Parser.Tag) {
-            flush()
-            if let current = stack.current, current.isHTML(tag.name), formattingPosition(of: current.node) == nil {
+            if let current = stack.current, current.isHTML(tag.name.known), formatting[current.node] == nil {
                 stack.pop()
                 return
             }
             for _ in 0..<8 {
-                guard let position = formattingPosition(tag.name.known), let entry = formatting[position] else {
+                guard let entry = formatting.last(tag.name.known) else {
                     endOther(tag)
                     return
                 }
-                guard let opened = stack.position(of: entry.node) else {
+                guard stack.contains(entry.node) else {
                     report()
-                    formatting.remove(at: position)
+                    formatting.remove(entry.node)
                     return
                 }
-                guard opened >= stack.floor(.element) else {
+                guard let opened = stack.position(of: entry.node, in: .element) else {
                     report()
                     return
                 }
                 if stack.current?.node != entry.node {
                     report()
                 }
-                guard let block = stack.elements[opened...].firstIndex(where: \.isSpecial) else {
+                guard stack.isUnderSpecial(opened) else {
                     stack.pop(through: opened)
-                    formatting.remove(at: position)
+                    formatting.remove(entry.node)
                     return
                 }
-                adopt(entry, at: opened, below: block)
+                var above = stack.take(through: entry.node)
+                var between: [WHATWG.HTML.Parser.Opened] = []
+                while let element = above.popLast() {
+                    if element.isSpecial {
+                        adopt(entry, around: between, element)
+                        break
+                    }
+                    between.append(element)
+                }
+                for element in above.reversed() { stack.push(element) }
             }
         }
 
-        private mutating func adopt(_ entry: WHATWG.HTML.Parser.Formatting, at opened: Int, below block: Int) {
-            let elements = stack.elements
-            let furthest = elements[block]
+        private mutating func adopt(
+            _ entry: WHATWG.HTML.Parser.Formatting,
+            around between: [WHATWG.HTML.Parser.Opened],
+            _ furthest: WHATWG.HTML.Parser.Opened
+        ) {
             var kept: [WHATWG.HTML.Parser.Opened] = []
             var last = furthest.node
             var bookmark: WHATWG.DOM.Node?
             var count = 0
-            for element in elements[(opened + 1)..<block].reversed() {
+            for element in between.reversed() {
                 count += 1
-                guard let position = formattingPosition(of: element.node), let formatted = formatting[position] else {
-                    continue
-                }
+                guard let formatted = formatting[element.node] else { continue }
                 guard count <= 3 else {
-                    formatting.remove(at: position)
+                    formatting.remove(element.node)
                     continue
                 }
-                let node = create(formatted.tag, in: elements[opened - 1].node)
+                let node = create(formatted.tag, in: furthest.node)
                 place(node, as: formatted.node)
-                formatting[position] = WHATWG.HTML.Parser.Formatting(node: node, tag: formatted.tag)
+                formatting.replace(formatted.node, with: WHATWG.HTML.Parser.Formatting(node: node, tag: formatted.tag))
                 kept.append(WHATWG.HTML.Parser.Opened(node, formatted.tag.name, .html, integration: nil))
                 bookmark = bookmark ?? node
-                move(last, to: WHATWG.HTML.Parser.Location(node))
+                insert(last, at: WHATWG.HTML.Parser.Location(node))
                 last = node
             }
-            move(last, to: place(in: elements[opened - 1]))
+            insert(last, at: place)
             let node = create(entry.tag, in: furthest.node)
             place(node, as: entry.node)
             while let child = tree.forest.first(in: furthest.node) {
-                move(child, to: WHATWG.HTML.Parser.Location(node))
+                insert(child, at: WHATWG.HTML.Parser.Location(node))
             }
-            move(node, to: WHATWG.HTML.Parser.Location(furthest.node))
+            insert(node, at: WHATWG.HTML.Parser.Location(furthest.node))
             let replacement = WHATWG.HTML.Parser.Formatting(node: node, tag: entry.tag)
-            if let bookmark, let position = formattingPosition(of: bookmark) {
-                formatting.insert(replacement, at: position + 1)
-                if let old = formattingPosition(of: entry.node) {
-                    formatting.remove(at: old)
-                }
-            } else if let old = formattingPosition(of: entry.node) {
-                formatting[old] = replacement
+            if let bookmark {
+                formatting.insert(replacement, after: bookmark)
+                formatting.remove(entry.node)
+            } else {
+                formatting.replace(entry.node, with: replacement)
             }
-            let added = WHATWG.HTML.Parser.Opened(node, entry.tag.name, .html, integration: nil)
-            stack.replace(from: opened, with: Array(kept.reversed()) + [furthest, added] + elements[(block + 1)...])
-        }
-
-        private mutating func move(_ node: WHATWG.DOM.Node, to location: WHATWG.HTML.Parser.Location) {
-            tree.forest.remove(node)
-            insert(node, at: location)
+            for element in kept.reversed() { stack.push(element) }
+            stack.push(furthest)
+            stack.push(WHATWG.HTML.Parser.Opened(node, entry.tag.name, .html, integration: nil))
         }
     }
 #endif

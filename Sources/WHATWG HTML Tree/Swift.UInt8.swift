@@ -10,7 +10,7 @@
         }
 
         var lowercasedHTML: UInt8 {
-            0x41...0x5A ~= self ? self + 0x20 : self
+            0x41...0x5A ~= self ? self | 0x20 : self
         }
     }
 #endif

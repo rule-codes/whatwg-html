@@ -52,15 +52,14 @@
 
             case .body:
                 report()
-                guard stack.elements.count > 1, stack.elements[1].isHTML(.body), stack.last(.template) == nil else { break }
+                guard let body = stack[1], body.isHTML(.body), stack.last(.template) == nil else { break }
                 isFramesetAllowed = false
-                merge(tag, into: stack.elements[1].node)
+                merge(tag, into: body.node)
 
             case .frameset:
                 report()
-                guard isFramesetAllowed, stack.elements.count > 1, stack.elements[1].isHTML(.body) else { break }
-                flush()
-                tree.forest.remove(stack.elements[1].node)
+                guard isFramesetAllowed, let body = stack[1], body.isHTML(.body) else { break }
+                tree.forest.remove(body.node)
                 stack.pop(through: 1)
                 open(tag)
                 mode = .inFrameset
@@ -116,7 +115,7 @@
                 format(open(tag), tag)
 
             case .table:
-                if tree.forest.mode(of: root) != .quirks {
+                if !tree.forest.isQuirks(root) {
                     closeParagraph()
                 }
                 open(tag)
@@ -153,7 +152,6 @@
             case .button:
                 if let position = stack.last(.button, in: .element) {
                     report()
-                    closeImplied()
                     stack.pop(through: position)
                 }
                 reconstruct()
@@ -163,7 +161,7 @@
             case .applet, .marquee, .object:
                 reconstruct()
                 open(tag)
-                formatting.append(nil)
+                formatting.mark()
                 isFramesetAllowed = false
 
             case .area, .br, .embed, .img, .keygen, .wbr:
@@ -213,7 +211,7 @@
                 let isBase = tag.name.known == .rb || tag.name.known == .rtc
                 if stack.last(.ruby, in: .element) != nil {
                     closeImplied(except: isBase ? nil : .rtc)
-                    if !isCurrent(.ruby), isBase || !isCurrent(.rtc) {
+                    if !isCurrent(oneOf: [.ruby, .rtc]) {
                         report()
                     }
                 }
@@ -279,19 +277,17 @@
         private mutating func openItem(_ tag: WHATWG.HTML.Parser.Tag, closing names: WHATWG.HTML.Parser.Names) {
             isFramesetAllowed = false
             if let position = stack.last(oneOf: names), position >= stack.barrier {
-                close(to: position, except: stack.elements[position].name.known)
+                close(to: position, except: stack[position]?.name.known)
             }
             closeParagraph()
             open(tag)
         }
 
         private mutating func openAnchor(_ tag: WHATWG.HTML.Parser.Tag) {
-            if let position = formattingPosition(.a), let existing = formatting[position] {
+            if let existing = formatting.last(.a) {
                 report()
                 adopt(tag)
-                if let left = formattingPosition(of: existing.node) {
-                    formatting.remove(at: left)
-                }
+                formatting.remove(existing.node)
                 stack.remove(existing.node)
             }
             reconstruct()
@@ -357,7 +353,7 @@
             case .applet, .marquee, .object:
                 guard let position = stack.last(tag.name, in: .element) else { return reported() }
                 close(to: position)
-                clearFormatting()
+                formatting.clear()
 
             case .br:
                 report()
@@ -380,7 +376,7 @@
             }
             let node = form
             form = nil
-            guard let node, let position = stack.position(of: node), position >= stack.floor(.element) else {
+            guard let node, stack.position(of: node, in: .element) != nil else {
                 report()
                 return
             }
@@ -392,7 +388,7 @@
         }
 
         mutating func endOther(_ tag: WHATWG.HTML.Parser.Tag) {
-            guard let position = stack.last(tag.name), position >= stack.special else {
+            guard let position = stack.last(tag.name), !stack.isUnderSpecial(position) else {
                 report()
                 return
             }

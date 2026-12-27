@@ -75,6 +75,11 @@
             #expect(box == WHATWG.DOM.Attribute(WHATWG.DOM.Name(local: "viewBox"), "0 0 1 1"))
             let definition = Foreign.attribute(WHATWG.HTML.Token.Attribute(name: "definitionurl"), in: .mathml)
             #expect(definition.name.qualified == "definitionURL")
+            #expect(
+                html("<svg xmlns=a xmlns:xlink=b xml:lang=c xml:space=d>") == """
+                    <html><head></head><body><svg xmlns="a" xmlns:xlink="b" xml:lang="c" xml:space="d"></svg></body></html>
+                    """
+            )
             let link = Foreign.attribute(WHATWG.HTML.Token.Attribute(name: "xlink:href"), in: .svg)
             #expect(link.name.namespace == .xlink)
         }
@@ -134,6 +139,36 @@
             #expect(try fragment("<td>x", in: .init(local: "div", namespace: html)) == "x")
             #expect(try fragment("<b>x", in: .init(local: "title", namespace: html)) == "&lt;b&gt;x")
             #expect(try fragment("<![CDATA[x]]><g/>", in: .init(local: "svg", namespace: .svg)) == "x<g></g>")
+        }
+
+        @Test func `a control belongs to the form that is open where it stands`() throws {
+            let text = """
+                <input id=a><form id=f><input id=b><p id=c><button id=d></button><input id=e form=g><img id=h form=g>\
+                <template><input id=i></template></form><input id=j>
+                """
+            let document = WHATWG.HTML.Parser().document(text)
+            let forest = document.tree.forest
+            let form = try #require(forest.element(id: "f", in: document.node))
+            let owned = ["b", "d", "h"].map { forest.element(id: $0, in: document.node) }
+            #expect(document.forms.count == 3)
+            #expect(owned.allSatisfy { control in control.flatMap { document.forms[$0] } == form })
+        }
+
+        @Test func `a control in a fragment does not belong to the form around its context`() throws {
+            var tree = WHATWG.HTML.Tree()
+            let document = tree.forest.create(WHATWG.DOM.Document(.html))
+            let form = try tree.forest.create(element: "form", in: document)
+            let context = try tree.forest.create(element: "div", in: document)
+            try tree.forest.append(context, to: form)
+            let fragment = try WHATWG.HTML.Parser().fragment("<form><input></form><input>", in: context, of: &tree)
+            #expect(tree.html(in: fragment.node) == "<input><input>")
+            #expect(fragment.forms.isEmpty)
+        }
+
+        @Test func `a fragment in noscript is text with scripting and elements without`() throws {
+            let name = WHATWG.DOM.Name(local: "noscript", namespace: .html)
+            #expect(try fragment("<b>x", in: name, scripting: .enabled) == "&lt;b&gt;x")
+            #expect(try fragment("<b>x", in: name) == "<b>x</b>")
         }
 
         @Test func `an HTML integration point is read from the encoding of its context`() throws {

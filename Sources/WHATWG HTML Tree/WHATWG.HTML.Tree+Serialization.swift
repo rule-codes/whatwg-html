@@ -11,10 +11,7 @@
         }
 
         public func html(of node: WHATWG.DOM.Node, scripting: WHATWG.HTML.Scripting = .disabled) -> String {
-            switch forest[node] {
-            case .document, .fragment: html(in: node, scripting: scripting)
-            case .doctype, .element, .text, .section, .instruction, .comment: write(from: node, through: .node, scripting)
-            }
+            write(from: node, through: .node, scripting)
         }
 
         private func child(of node: WHATWG.DOM.Node) -> WHATWG.DOM.Node? {
@@ -29,28 +26,22 @@
         ) -> String {
             var bytes: [UInt8] = []
             var next = start
-            var opened: [(node: WHATWG.DOM.Node, name: String)] = []
+            var opened: [(node: WHATWG.DOM.Node, end: String)] = []
             while true {
-                guard let node = next else {
-                    guard let (node, name) = opened.popLast() else { break }
-                    bytes.append(contentsOf: "</\(name)>".utf8)
-                    next = opened.isEmpty && extent == .node ? nil : forest.next(after: node)
-                    continue
-                }
-                if case .element(let element) = forest[node] {
-                    let name = element.tag
-                    write(element, name, into: &bytes)
-                    if !element.isVoid {
-                        opened.append((node, name))
+                if let node = next {
+                    if let end = write(node, scripting, into: &bytes) {
+                        opened.append((node, end))
                         next = child(of: node)
-                        continue
+                    } else {
+                        next = opened.isEmpty && extent == .node ? nil : forest.next(after: node)
                     }
+                } else if let (node, end) = opened.popLast() {
+                    bytes.append(contentsOf: end.utf8)
+                    next = opened.isEmpty && extent == .node ? nil : forest.next(after: node)
                 } else {
-                    write(node, scripting, into: &bytes)
+                    return String(decoding: bytes, as: UTF8.self)
                 }
-                next = opened.isEmpty && extent == .node ? nil : forest.next(after: node)
             }
-            return String(decoding: bytes, as: UTF8.self)
         }
 
         private func write(_ element: WHATWG.DOM.Element, _ name: String, into bytes: inout [UInt8]) {
@@ -66,7 +57,11 @@
             bytes.append(UInt8(ascii: ">"))
         }
 
-        private func write(_ node: WHATWG.DOM.Node, _ scripting: WHATWG.HTML.Scripting, into bytes: inout [UInt8]) {
+        private func write(
+            _ node: WHATWG.DOM.Node,
+            _ scripting: WHATWG.HTML.Scripting,
+            into bytes: inout [UInt8]
+        ) -> String? {
             switch forest[node] {
             case .text(let data), .section(let data):
                 if let parent = forest.parent(of: node), case .element(let element) = forest[parent],
@@ -86,9 +81,15 @@
             case .doctype(let doctype):
                 bytes.append(contentsOf: "<!DOCTYPE \(doctype.name)>".utf8)
 
-            case .document, .fragment, .element:
-                break
+            case .document, .fragment:
+                return ""
+
+            case .element(let element):
+                let name = element.tag
+                write(element, name, into: &bytes)
+                return element.isVoid ? nil : "</\(name)>"
             }
+            return nil
         }
     }
 #endif

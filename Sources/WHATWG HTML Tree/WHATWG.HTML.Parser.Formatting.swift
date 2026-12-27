@@ -22,7 +22,8 @@
                 $0.name.isIdentical(to: $1.name) && $0.value.isIdentical(to: $1.value)
             }
             guard !isSame, tag.attributes.count > 1 else { return isSame }
-            let values = Dictionary(uniqueKeysWithValues: other.attributes.map { (Array($0.name.utf8), $0.value) })
+            var values: [[UInt8]: String] = [:]
+            for attribute in other.attributes { values[Array(attribute.name.utf8)] = attribute.value }
             return tag.attributes.allSatisfy { values[Array($0.name.utf8)]?.isIdentical(to: $0.value) ?? false }
         }
     }

@@ -11,13 +11,15 @@
             }
         }
 
-        init?(content: some Swift.Collection<UInt8>) {
-            var rest = content.dropFirst(0)
+        init?(content: some Swift.Sequence<UInt8>) {
+            var rest = ArraySlice(content)
             while true {
-                guard let word = Self.position(of: "charset", in: rest) else { return nil }
-                rest = rest[word...].dropFirst(7).drop { $0.isHTMLWhitespace }
+                while !Self.isCharset(rest.prefix(7)) {
+                    guard rest.popFirst() != nil else { return nil }
+                }
+                rest = rest.dropFirst(7).drop(while: \.isHTMLWhitespace)
                 guard rest.first == UInt8(ascii: "=") else { continue }
-                rest = rest.dropFirst().drop { $0.isHTMLWhitespace }
+                rest = rest.dropFirst().drop(while: \.isHTMLWhitespace)
                 guard let first = rest.first else { return nil }
                 if first == UInt8(ascii: "\"") || first == UInt8(ascii: "'") {
                     rest = rest.dropFirst()
@@ -31,13 +33,8 @@
             }
         }
 
-        private static func position<Bytes: Swift.Collection<UInt8>>(
-            of word: String,
-            in bytes: Bytes
-        ) -> Bytes.Index? {
-            bytes.indices.first { start in
-                bytes[start...].prefix(word.utf8.count).elementsEqual(word.utf8) { $0 | 0x20 == $1 }
-            }
+        private static func isCharset(_ word: ArraySlice<UInt8>) -> Bool {
+            word.elementsEqual("charset".utf8) { $0 | 0x20 == $1 }
         }
     }
 #endif

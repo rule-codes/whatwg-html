@@ -223,8 +223,11 @@ extension WHATWG.HTML.Tokenizer {
     }
 
     func range(from start: Int, to end: Int) -> Range<Int> {
-        let lower = original(start)
-        return lower..<Swift.max(lower, original(end))
+        Self.range(original(start), reaching: original(end))
+    }
+
+    package static func range(_ lower: Int, reaching upper: Int) -> Range<Int> {
+        lower..<Swift.max(lower, upper)
     }
 }
 
