@@ -11,7 +11,8 @@ extension WHATWG.HTML.Script {
 
         public init(lessThanSignsOnlyInLiterals text: String) {
             var lessThanSigns = 0
-            for byte in text.utf8 where byte == 0x3C {
+            let scanned = text.utf8.span
+            for index in scanned.indices where scanned[index] == 0x3C {
                 lessThanSigns += 1
             }
             guard lessThanSigns > 0 else {
