@@ -15,6 +15,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "WHATWG HTML Cross Origin Opener Policy", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Named Character References", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Tokenizer", package: "whatwg-html")`
+- `.product(name: "WHATWG HTML Tree", package: "whatwg-html")`, which needs `traits: ["Tree"]` on the `.package` line
 
 ## Products
 
@@ -24,6 +25,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG HTML Cross Origin Opener Policy` (library)
 - `WHATWG HTML Named Character References` (library)
 - `WHATWG HTML Tokenizer` (library)
+- `WHATWG HTML Tree` (library)
+
+## Traits
+
+- `Tree`
 
 ## Platforms
 
@@ -233,6 +239,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG.HTML.EncType.Attribute` (struct)
 - `WHATWG.HTML.Enterkeyhint` (enum)
 - `WHATWG.HTML.Enterkeyhint.Attribute` (struct)
+- `WHATWG.HTML.Escaping` (enum)
 - `WHATWG.HTML.Exportparts` (enum)
 - `WHATWG.HTML.Exportparts.Attribute` (struct)
 - `WHATWG.HTML.Exportparts.Attribute.PartMapping` (struct)
@@ -702,6 +709,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG.HTML.Form.Data.File.MIMEType` (enum)
 - `WHATWG.HTML.Form.Data.Value` (enum)
 
+### WHATWG_HTML_Named_Character_References
+
+- `WHATWG.HTML.NamedCharacterReference` (enum)
+
 ### WHATWG_HTML_Server_Sent_Events
 
 - `WHATWG.HTML.Event` (enum)
@@ -720,20 +731,35 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `WHATWG.HTML.Event.Stream.Events.Iterator.Element` (typealias)
 - `WHATWG.HTML.Event.Stream.Parser` (struct)
 - `WHATWG.HTML.Event.Stream.Parser.Failure` (typealias)
+- `WHATWG.HTML.Event.Stream.Parser.Form` (enum)
 - `WHATWG.HTML.Event.Stream.Parser.Message` (typealias)
 - `WHATWG.HTML.Event.Stream.Part` (enum)
 
-### WHATWG_HTML_Named_Character_References
-
-- `WHATWG.HTML.NamedCharacterReference` (enum)
-
 ### WHATWG_HTML_Tokenizer
 
+- `WHATWG.HTML.Fault` (struct)
+- `WHATWG.HTML.Fault.Name` (enum)
 - `WHATWG.HTML.Token` (enum)
 - `WHATWG.HTML.Token.Attribute` (struct)
+- `WHATWG.HTML.Token.Attribute.Position` (struct)
 - `WHATWG.HTML.Token.Doctype` (struct)
 - `WHATWG.HTML.Token.Instruction` (struct)
 - `WHATWG.HTML.Token.Tag` (struct)
 - `WHATWG.HTML.Token.Tag.Display` (enum)
 - `WHATWG.HTML.Tokenizer` (struct)
+- `WHATWG.HTML.Tokenizer.Content` (enum)
 - `WHATWG.HTML.Tokenizer.Reference` (enum)
+- `WHATWG.HTML.Tokenizer.Sections` (enum)
+
+### WHATWG_HTML_Tree
+
+- `WHATWG.HTML.Document` (struct)
+- `WHATWG.HTML.Fragment` (struct)
+- `WHATWG.HTML.Parser` (struct)
+- `WHATWG.HTML.Parser.Foreign` (enum)
+- `WHATWG.HTML.Parser.Recording` (enum)
+- `WHATWG.HTML.Position` (enum)
+- `WHATWG.HTML.Position.Piece` (struct)
+- `WHATWG.HTML.Position.Tags` (struct)
+- `WHATWG.HTML.Scripting` (enum)
+- `WHATWG.HTML.Tree` (struct)
