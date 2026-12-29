@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_HTML
 
@@ -37,7 +38,7 @@ extension `FontSize Tests` {
             #expect(WHATWG.HTML.Font.Size.Attribute(value: "-" + digits).size == 1)
         }
 
-        @Test func `a literal outside 1 to 7 stops the program`() async {
+        @Test(.hang) func `a literal outside 1 to 7 stops the program`() async {
             #expect(WHATWG.HTML.Font.Size.Attribute(integerLiteral: 1).rawValue == "1")
             #expect(WHATWG.HTML.Font.Size.Attribute(integerLiteral: 7).rawValue == "7")
             await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.Font.Size.Attribute(integerLiteral: 0) }

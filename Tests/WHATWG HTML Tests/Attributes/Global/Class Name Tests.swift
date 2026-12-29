@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_HTML
 
@@ -12,7 +13,7 @@ extension `Class Name Tests` {
             #expect(WHATWG.HTML.Class.Name(rawValue: "a\tb") == nil)
         }
 
-        @Test func `an empty literal or one with white space stops the program`() async {
+        @Test(.hang) func `an empty literal or one with white space stops the program`() async {
             await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.Class.Name(stringLiteral: "") }
             await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.Class.Name(stringLiteral: "a b") }
         }

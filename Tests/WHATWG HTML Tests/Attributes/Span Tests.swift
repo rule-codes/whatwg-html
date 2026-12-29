@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_HTML
 
@@ -29,7 +30,7 @@ extension `Span Tests` {
             #expect(WHATWG.HTML.Span.Attribute(value: value).width == 1000)
         }
 
-        @Test func `a literal outside 1 to 1000 stops the program`() async {
+        @Test(.hang) func `a literal outside 1 to 1000 stops the program`() async {
             #expect(WHATWG.HTML.Span.Attribute(integerLiteral: 1).width == 1)
             #expect(WHATWG.HTML.Span.Attribute(integerLiteral: 1000).width == 1000)
             await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.Span.Attribute(integerLiteral: 0) }

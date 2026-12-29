@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_HTML
 
@@ -19,7 +20,7 @@ extension `ColSpan Tests` {
             #expect(colSpan.description == "2")
         }
 
-        @Test func `a literal outside 1 to 1000 stops the program`() async {
+        @Test(.hang) func `a literal outside 1 to 1000 stops the program`() async {
             #expect(WHATWG.HTML.ColSpan.Attribute(integerLiteral: 1).width == 1)
             #expect(WHATWG.HTML.ColSpan.Attribute(integerLiteral: 1000).width == 1000)
             await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.ColSpan.Attribute(integerLiteral: 0) }

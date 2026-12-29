@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_HTML
 
@@ -290,7 +291,7 @@ import WHATWG_HTML
 }
 
 extension `EntryList Tests` {
-    @Test func `an index past the last entry stops the program`() async {
+    @Test(.hang) func `an index past the last entry stops the program`() async {
         await #expect(processExitsWith: .failure) {
             let list = WHATWG.HTML.Form.Data.Entry.List(entries: [.init(name: "a", stringValue: "b")])
             _ = list[list.endIndex]

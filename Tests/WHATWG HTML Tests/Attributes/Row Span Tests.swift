@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_HTML
 
@@ -14,7 +15,7 @@ extension `RowSpan Tests` {
             #expect(rowspan.rawValue == "3")
         }
 
-        @Test func `a literal outside 0 to 65534 stops the program`() async {
+        @Test(.hang) func `a literal outside 0 to 65534 stops the program`() async {
             #expect(WHATWG.HTML.RowSpan.Attribute(integerLiteral: 0).height == 0)
             #expect(WHATWG.HTML.RowSpan.Attribute(integerLiteral: 65534).height == 65534)
             await #expect(processExitsWith: .failure) { _ = WHATWG.HTML.RowSpan.Attribute(integerLiteral: -1) }

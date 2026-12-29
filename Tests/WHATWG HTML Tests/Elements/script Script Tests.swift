@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_HTML
 
@@ -46,7 +47,7 @@ extension `script Script Tests` {
             #expect(text.rawValue == "document.documentElement.classList.add(\"js\")")
         }
 
-        @Test func `source text that breaks the restriction stops the program`() async {
+        @Test(.hang) func `source text that breaks the restriction stops the program`() async {
             await #expect(processExitsWith: .failure) { _ = Text(stringLiteral: "</script>") }
         }
 
