@@ -47,3 +47,6 @@ extension WHATWG.HTML.Event.Stream.Event.Serializer: Serializing {
         }
     }
 }
+
+extension WHATWG.HTML.Event.Stream.Event.Serializer: Swift.Equatable where Buffer: Swift.Equatable {}
+extension WHATWG.HTML.Event.Stream.Event.Serializer: Swift.Hashable where Buffer: Swift.Hashable {}
