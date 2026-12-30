@@ -1,10 +1,12 @@
 # whatwg-html
 
+An independent implementation of WHATWG HTML. Not affiliated with, endorsed by or certified by the WHATWG.
+
 Use this package when you need the HTML elements and attributes of the WHATWG Living Standard as Swift types, for example for a validator or form handling. It holds the standard only; rendering is in rule-codes/html.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -16,6 +18,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "WHATWG HTML Named Character References", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Tokenizer", package: "whatwg-html")`
 - `.product(name: "WHATWG HTML Tree", package: "whatwg-html")`, which needs `traits: ["Tree"]` on the `.package` line
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
