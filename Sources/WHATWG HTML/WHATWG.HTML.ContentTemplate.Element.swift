@@ -29,5 +29,5 @@ extension WHATWG.HTML.ContentTemplate.Element {
     public static let categories: Set<WHATWG.HTML.Content.Category> = [
         .metadata, .flow, .phrasing, .`script-supporting`,
     ]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(model: .nothing)
 }

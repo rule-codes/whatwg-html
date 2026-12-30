@@ -25,5 +25,7 @@ extension WHATWG.HTML.Details.Element {
     public static let categories: Set<WHATWG.HTML.Content.Category> = [
         .flow, .interactive, .palpable,
     ]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["summary"], categories: [.flow])
+    )
 }

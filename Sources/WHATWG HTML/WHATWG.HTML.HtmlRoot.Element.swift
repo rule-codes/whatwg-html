@@ -16,5 +16,7 @@ extension WHATWG.HTML.HtmlRoot.Element {
 
     @inlinable public static var tag: String { "html" }
     public static let categories: Set<WHATWG.HTML.Content.Category> = []
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["head", "body"], categories: [])
+    )
 }

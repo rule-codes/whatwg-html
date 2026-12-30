@@ -18,5 +18,7 @@ extension WHATWG.HTML.Picture.Element {
     public static let categories: Set<WHATWG.HTML.Content.Category> = [
         .flow, .phrasing, .embedded, .palpable,
     ]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["source", "img"], categories: [.`script-supporting`])
+    )
 }

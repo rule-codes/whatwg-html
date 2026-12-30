@@ -31,7 +31,7 @@ extension WHATWG.HTML.Audio.Element {
     public static let categories: Set<WHATWG.HTML.Content.Category> = [
         .flow, .phrasing, .embedded,
     ]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(model: .transparent)
 }
 
 extension WHATWG.HTML.Audio.Element {

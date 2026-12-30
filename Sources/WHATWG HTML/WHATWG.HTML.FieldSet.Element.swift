@@ -26,5 +26,7 @@ extension WHATWG.HTML.FieldSet.Element {
     @inlinable public static var tag: String { "fieldset" }
 
     public static let categories: Set<WHATWG.HTML.Content.Category> = [.flow, .palpable]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["legend"], categories: [.flow])
+    )
 }

@@ -13,6 +13,8 @@ private let models: [(WHATWG.HTML.Content.Model, Bool, Bool)] = [
     (.metadata, false, false),
     ([.phrasing], true, true),
     (.category(.embedded), false, false),
+    (.elements(["li"], categories: [.`script-supporting`]), false, false),
+    (.elements(["rt"], categories: [.phrasing]), true, true),
 ]
 
 private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? { Value(text) }
@@ -32,6 +34,12 @@ private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? 
     @Test func `The transparent elements are named`() {
         #expect(WHATWG.HTML.Content.isTransparent("a"))
         #expect(!WHATWG.HTML.Content.isTransparent("div"))
+    }
+
+    @Test func `An element that serializes as void has no end tag`() {
+        #expect(WHATWG.HTML.Content.serializesAsVoid("br"))
+        #expect(!WHATWG.HTML.Content.serializesAsVoid("iframe"))
+        #expect(!WHATWG.HTML.Content.serializesAsVoid("template"))
     }
 
     @Test func `An audio controls list names what is off`() {

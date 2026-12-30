@@ -16,5 +16,7 @@ extension WHATWG.HTML.Table.Element {
 
     @inlinable public static var tag: String { "table" }
     public static let categories: Set<WHATWG.HTML.Content.Category> = [.flow, .palpable]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["caption", "colgroup", "thead", "tbody", "tr", "tfoot"], categories: [.`script-supporting`])
+    )
 }

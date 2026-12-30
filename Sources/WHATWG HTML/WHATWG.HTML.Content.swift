@@ -21,6 +21,18 @@ extension WHATWG.HTML.Content {
 
 extension WHATWG.HTML.Content {
 
+    public static let voidSerializedElements: Set<String> = [
+        "area", "base", "basefont", "bgsound", "br", "col", "embed", "frame", "hr", "img", "input", "keygen", "link",
+        "meta", "param", "source", "track", "wbr",
+    ]
+
+    @inlinable public static func serializesAsVoid(_ element: String) -> Bool {
+        voidSerializedElements.contains(element)
+    }
+}
+
+extension WHATWG.HTML.Content {
+
     public static let paragraphStraddlingElements: Set<String> = ["a", "ins", "del", "map"]
 }
 
@@ -31,6 +43,7 @@ extension WHATWG.HTML.Content.Model {
         case .nothing: return false
         case .text: return false
         case .categories(let allowed): return allowed.contains(category)
+        case .elements(_, categories: let allowed): return allowed.contains(category)
 
         case .transparent:
 
@@ -43,7 +56,7 @@ extension WHATWG.HTML.Content.Model {
         case .nothing: return false
         case .text: return true
 
-        case .categories(let categories):
+        case .categories(let categories), .elements(_, let categories):
             return categories.contains(.phrasing) || categories.contains(.flow)
 
         case .transparent: return true

@@ -18,5 +18,7 @@ extension WHATWG.HTML.Ruby.Element {
     public static let categories: Set<WHATWG.HTML.Content.Category> = [
         .flow, .phrasing, .palpable,
     ]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["rt", "rp"], categories: [.phrasing])
+    )
 }

@@ -10,6 +10,8 @@ extension WHATWG.HTML.Content {
         case categories(Set<WHATWG.HTML.Content.Category>)
 
         case transparent
+
+        case elements(Set<Swift.String>, categories: Set<WHATWG.HTML.Content.Category>)
     }
 }
 

@@ -10,5 +10,7 @@ extension WHATWG.HTML.Menu.Element {
     @inlinable public static var tag: String { "menu" }
 
     public static let categories: Set<WHATWG.HTML.Content.Category> = [.flow]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["li"], categories: [.`script-supporting`])
+    )
 }

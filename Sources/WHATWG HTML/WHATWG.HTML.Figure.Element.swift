@@ -16,5 +16,7 @@ extension WHATWG.HTML.Figure.Element {
 
     @inlinable public static var tag: String { "figure" }
     public static let categories: Set<WHATWG.HTML.Content.Category> = [.flow, .palpable]
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["figcaption"], categories: [.flow])
+    )
 }

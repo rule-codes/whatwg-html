@@ -13,7 +13,7 @@
         }
 
         var isVoid: Bool {
-            name.namespace == .html && Self.voids.contains(name.local)
+            name.namespace == .html && WHATWG.HTML.Content.serializesAsVoid(name.local)
         }
 
         func isRaw(_ scripting: WHATWG.HTML.Scripting) -> Bool {
@@ -24,10 +24,5 @@
             default: false
             }
         }
-
-        private static let voids: Set<String> = [
-            "area", "base", "basefont", "bgsound", "br", "col", "embed", "frame", "hr", "img", "input", "keygen", "link",
-            "meta", "param", "source", "track", "wbr",
-        ]
     }
 #endif
