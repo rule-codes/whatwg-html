@@ -1,3 +1,4 @@
+import Byte
 import Testing
 import WHATWG_HTML
 import WHATWG_HTML_Server_Sent_Events
@@ -21,14 +22,14 @@ extension `WHATWG.HTML.Event.Stream.Parser.Form Tests` {
 
     @Test func `the written form gives back each event of a stream as it was written`() {
         var parser = Parser(form: .written)
-        #expect(parser.parse(Self.events.flatMap(\.bytes)) == Self.events)
+        #expect(parser.parse(Self.events.flatMap(\.bytes).map(\.bitPattern)) == Self.events)
         #expect(parser.lastEventID == "2")
         #expect(parser.parse(Array(": a\n\n\nother: b\n\n".utf8)).isEmpty)
     }
 
     @Test func `the dispatched form gives the type message and the last ID where a block has none`() {
         var parser = Parser()
-        let events = parser.parse(Self.events.flatMap(\.bytes))
+        let events = parser.parse(Self.events.flatMap(\.bytes).map(\.bitPattern))
         #expect(events.map(\.type) == ["update", .message, .message, .message])
         #expect(events.map(\.id) == ["1", "1", .empty, .empty])
     }

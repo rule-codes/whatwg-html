@@ -1,3 +1,4 @@
+import Byte
 import Testing
 import WHATWG_HTML
 import WHATWG_HTML_Server_Sent_Events
@@ -332,21 +333,21 @@ import WHATWG_HTML_Server_Sent_Events
 
     @Test func `What the serializer writes, the parser reads back to the same event`() {
         for event in Self.written {
-            #expect(events(event.bytes) == [read(event)], "\(event)")
+            #expect(events(event.bytes.map(\.bitPattern)) == [read(event)], "\(event)")
         }
     }
 
     @Test func `What the serializer writes without data, the parser reads as no event`() {
         var parser = Parser()
-        #expect(parser.parse(Event().bytes).isEmpty)
-        #expect(parser.parse(Event(comments: ["keep-alive"]).bytes).isEmpty)
-        #expect(parser.parse(Event(type: "update", id: "9", retry: 20).bytes).isEmpty)
+        #expect(parser.parse(Event().bytes.map(\.bitPattern)).isEmpty)
+        #expect(parser.parse(Event(comments: ["keep-alive"]).bytes.map(\.bitPattern)).isEmpty)
+        #expect(parser.parse(Event(type: "update", id: "9", retry: 20).bytes.map(\.bitPattern)).isEmpty)
         #expect(parser.lastEventID == "9")
         #expect(parser.reconnectionTime == 20)
     }
 
     @Test func `A written stream reads back to the same events, with each ID kept until the next`() {
-        let bytes = Self.written.flatMap(\.bytes)
+        let bytes = Self.written.flatMap(\.bytes).map(\.bitPattern)
         var id: Event.Identifier?
         let expected = Self.written.map { event in
             var event = read(event)
@@ -364,7 +365,7 @@ import WHATWG_HTML_Server_Sent_Events
 extension `Parser Tests` {
     @Test func `an event writes each field it holds`() {
         let event = Event(type: "a", data: "d", id: "1", retry: 5)
-        #expect(String(decoding: event.bytes, as: UTF8.self) == "event: a\nid: 1\nretry: 5\ndata: d\n\n")
+        #expect(String(decoding: event.bytes.map(\.bitPattern), as: UTF8.self) == "event: a\nid: 1\nretry: 5\ndata: d\n\n")
     }
 
     @Test func `a line without a colon at the end of a chunk is a field with an empty value`() {

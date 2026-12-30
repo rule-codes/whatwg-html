@@ -1,3 +1,4 @@
+import Byte
 import IETF_RFC_2045
 import Testing
 import WHATWG_HTML
@@ -8,7 +9,7 @@ import WHATWG_HTML_Server_Sent_Events
     typealias Event = WHATWG.HTML.Event.Stream.Event
 
     func text(_ event: Event) -> String {
-        String(decoding: [UInt8](event), as: UTF8.self)
+        String(decoding: event.bytes.map(\.bitPattern), as: UTF8.self)
     }
 
     @Test func `The content type is text/event-stream`() {
@@ -33,9 +34,24 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(text(Event(data: "one\n")) == "data: one\ndata:\n\n")
     }
 
+    @Test func `Data given as bytes is written as the same text is`() {
+        for data in ["{\"a\":1}", "", "one\r\ntwo\rthree\n", " indented", "\r\n\r\n", "é\n"] {
+            var written: [Byte] = []
+            Event.Serializer().serialize(Event(type: "update"), data: Array(data.utf8), into: &written)
+            #expect(written == Event(type: "update", data: data).bytes)
+        }
+    }
+
+    @Test func `An event is appended to what the buffer holds`() {
+        var written: ArraySlice<Byte> = []
+        Event.Serializer().serialize(Event(data: "one"), into: &written)
+        Event.Serializer().serialize(Event(data: "two"), into: &written)
+        #expect(Array(written) == Event(data: "one").bytes + Event(data: "two").bytes)
+    }
+
     @Test func `No carriage return is written`() {
-        let bytes = [UInt8](Event(data: "a\r\nb\rc", comments: ["x\r\ny"]))
-        #expect(!bytes.contains(0x0D))
+        let bytes = Event(data: "a\r\nb\rc", comments: ["x\r\ny"]).bytes
+        #expect(!bytes.contains(Byte(bitPattern: 0x0D)))
     }
 
     @Test func `An empty data field is written with no value`() {
@@ -63,11 +79,11 @@ import WHATWG_HTML_Server_Sent_Events
     }
 
     @Test func `An event with no fields is a blank line`() {
-        #expect([UInt8](Event()) == [0x0A])
+        #expect(Event().bytes == [Byte(bitPattern: 0x0A)])
     }
 
     @Test func `Data is written in UTF-8`() {
-        #expect([UInt8](Event(data: "é")) == Array("data: é\n\n".utf8))
+        #expect(Event(data: "é").bytes == [Byte](utf8: "data: é\n\n"))
     }
 
     @Test func `A name with a line break is refused`() {
