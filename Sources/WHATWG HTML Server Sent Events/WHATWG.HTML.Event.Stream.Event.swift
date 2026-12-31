@@ -4,7 +4,7 @@ public import WHATWG_HTML
 extension WHATWG.HTML.Event.Stream {
 
     @Memberwise
-    @frozen public struct Event: Sendable, Hashable {
+    @frozen public struct Event: Hashable {
 
         public var type: Name?
 

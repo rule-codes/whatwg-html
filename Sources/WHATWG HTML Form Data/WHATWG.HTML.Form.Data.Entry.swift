@@ -2,7 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Form.Data {
 
-    @frozen public struct Entry: Sendable, Hashable {
+    @frozen public struct Entry: Hashable {
 
         public let name: String
 

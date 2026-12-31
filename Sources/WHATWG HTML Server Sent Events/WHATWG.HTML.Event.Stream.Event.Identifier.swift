@@ -2,7 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Event.Stream.Event {
 
-    @frozen public struct Identifier: Sendable, Hashable {
+    @frozen public struct Identifier: Hashable {
 
         public let rawValue: String
 

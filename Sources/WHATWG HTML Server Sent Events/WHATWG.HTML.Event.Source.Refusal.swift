@@ -4,7 +4,7 @@ public import WHATWG_HTML
 extension WHATWG.HTML.Event.Source {
 
     // UNFROZEN: an error; cases and details will be added
-    public enum Refusal: Swift.Error, Sendable, Hashable {
+    public enum Refusal: Swift.Error, Hashable {
 
         case status(IETF.RFC.`9110`.Status)
 

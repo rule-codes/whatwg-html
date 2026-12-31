@@ -2,7 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Token {
 
-    @frozen public struct Attribute: Sendable, Hashable {
+    @frozen public struct Attribute: Hashable {
 
         public var name: String
 

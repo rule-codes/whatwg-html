@@ -2,7 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Token.Attribute {
 
-    @frozen public struct Position: Sendable, Hashable {
+    @frozen public struct Position: Hashable {
 
         public let name: Range<Int>
 

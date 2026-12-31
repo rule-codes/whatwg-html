@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Class {
 
-    @frozen public struct Name: RawRepresentable, Hashable, Sendable {
+    @frozen public struct Name: RawRepresentable, Hashable {
 
         public let rawValue: String
 

@@ -1,6 +1,6 @@
 extension WHATWG.HTML.Script {
 
-    @frozen public struct Text: Sendable, Hashable {
+    @frozen public struct Text: Hashable {
 
         public let rawValue: String
 

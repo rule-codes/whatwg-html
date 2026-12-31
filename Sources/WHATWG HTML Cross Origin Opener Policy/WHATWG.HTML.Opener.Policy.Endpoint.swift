@@ -2,7 +2,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Opener.Policy {
 
-    @frozen public struct Endpoint: Sendable, Hashable {
+    @frozen public struct Endpoint: Hashable {
 
         public let rawValue: String
 

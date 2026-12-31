@@ -3,7 +3,7 @@ public import WHATWG_HTML
 
 extension WHATWG.HTML.Form.Data.Entry {
 
-    @frozen public struct List: Sendable {
+    @frozen public struct List {
 
         @usableFromInline internal var entries: [WHATWG.HTML.Form.Data.Entry]
 

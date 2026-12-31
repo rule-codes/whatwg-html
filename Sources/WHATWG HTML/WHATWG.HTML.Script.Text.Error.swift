@@ -1,7 +1,7 @@
 extension WHATWG.HTML.Script.Text {
 
     // UNFROZEN: an error; cases and details will be added
-    public enum Error: Swift.Error, Sendable, Hashable {
+    public enum Error: Swift.Error, Hashable {
 
         case end(at: Int)
 
