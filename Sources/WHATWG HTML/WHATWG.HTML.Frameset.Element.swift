@@ -21,5 +21,7 @@ extension WHATWG.HTML.Frameset {
 extension WHATWG.HTML.Frameset.Element {
     @inlinable public static var tag: String { "frameset" }
     public static let categories: Set<WHATWG.HTML.Content.Category> = []
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["frameset", "frame", "noframes"], categories: [])
+    )
 }

@@ -13,5 +13,7 @@ extension WHATWG.HTML.Directory {
 extension WHATWG.HTML.Directory.Element {
     @inlinable public static var tag: String { "dir" }
     public static let categories: Set<WHATWG.HTML.Content.Category> = []
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.flow]))
+    public static let content: WHATWG.HTML.Content = .init(
+        model: .elements(["li"], categories: [.`script-supporting`])
+    )
 }
