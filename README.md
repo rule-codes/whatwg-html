@@ -734,6 +734,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `WHATWG.HTML.Event.Stream.Event.Error` (enum)
 - `WHATWG.HTML.Event.Stream.Event.Identifier` (struct)
 - `WHATWG.HTML.Event.Stream.Event.Name` (struct)
+- `WHATWG.HTML.Event.Stream.Event.Serializer` (struct)
 - `WHATWG.HTML.Event.Stream.Events` (struct)
 - `WHATWG.HTML.Event.Stream.Events.AsyncIterator` (typealias)
 - `WHATWG.HTML.Event.Stream.Events.Element` (typealias)
