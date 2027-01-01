@@ -5,8 +5,13 @@ enum `base Document Base URL Tests` {}
 
 extension `base Document Base URL Tests` {
     @Suite struct `Document Base URL Tests` {
+        @Test(.tags(.`section the-base-element`)) func `base has the categories and the content model of its section`() {
+            #expect(WHATWG.HTML.Base.Element.tag == "base")
+            #expect(WHATWG.HTML.Base.Element.categories == [.metadata])
+            #expect(WHATWG.HTML.Base.Element.content.model == .nothing)
+        }
 
-        @Test func `Basic base element creation with href`() {
+        @Test(.tags(.`section the-base-element`)) func `Basic base element creation with href`() {
             let href = WHATWG.HTML.Href.Attribute("https://example.com/")
             let base = WHATWG.HTML.Base.Element(href: href)
             #expect(WHATWG.HTML.Base.Element.tag == "base")
@@ -14,7 +19,7 @@ extension `base Document Base URL Tests` {
             #expect(base.target == nil)
         }
 
-        @Test func `Basic base element creation with target`() {
+        @Test(.tags(.`section the-base-element`)) func `Basic base element creation with target`() {
             let target = WHATWG.HTML.Target.Attribute.blank
             let base = WHATWG.HTML.Base.Element(target: target)
             #expect(WHATWG.HTML.Base.Element.tag == "base")
@@ -22,7 +27,7 @@ extension `base Document Base URL Tests` {
             #expect(base.target == target)
         }
 
-        @Test func `Basic base element creation with both href and target`() {
+        @Test(.tags(.`section the-base-element`)) func `Basic base element creation with both href and target`() {
             let href = WHATWG.HTML.Href.Attribute("https://example.com/")
             let target = WHATWG.HTML.Target.Attribute.blank
             let base = WHATWG.HTML.Base.Element(href: href, target: target)
@@ -43,7 +48,7 @@ extension `base Document Base URL Tests` {
 extension `base Document Base URL Tests`.`Document Base URL Tests` {
     @Suite struct `Configuration Tests` {
 
-        @Test func `Configuration with href only`() {
+        @Test(.tags(.`section the-base-element`)) func `Configuration with href only`() {
             let href = WHATWG.HTML.Href.Attribute("https://example.com/")
             let configuration = WHATWG.HTML.Base.Element.Configuration.href(href)
             let base = WHATWG.HTML.Base.Element(configuration: configuration)
@@ -53,7 +58,7 @@ extension `base Document Base URL Tests`.`Document Base URL Tests` {
             #expect(base.target == nil)
         }
 
-        @Test func `Configuration with target only`() {
+        @Test(.tags(.`section the-base-element`)) func `Configuration with target only`() {
             let target = WHATWG.HTML.Target.Attribute.blank
             let configuration = WHATWG.HTML.Base.Element.Configuration.target(target)
             let base = WHATWG.HTML.Base.Element(configuration: configuration)
@@ -63,7 +68,7 @@ extension `base Document Base URL Tests`.`Document Base URL Tests` {
             #expect(base.target == target)
         }
 
-        @Test func `Configuration with both href and target`() {
+        @Test(.tags(.`section the-base-element`)) func `Configuration with both href and target`() {
             let href = WHATWG.HTML.Href.Attribute("https://example.com/")
             let target = WHATWG.HTML.Target.Attribute.blank
             let configuration = WHATWG.HTML.Base.Element.Configuration.both(

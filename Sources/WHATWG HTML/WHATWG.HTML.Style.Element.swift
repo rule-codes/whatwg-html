@@ -28,6 +28,6 @@ extension WHATWG.HTML.Style {
 extension WHATWG.HTML.Style.Element {
 
     @inlinable public static var tag: String { "style" }
-    public static let categories: Set<WHATWG.HTML.Content.Category> = [.metadata]
+    public static let categories: Set<WHATWG.HTML.Content.Category> = [.metadata, .flow]
     public static let content: WHATWG.HTML.Content = .init(model: .text)
 }

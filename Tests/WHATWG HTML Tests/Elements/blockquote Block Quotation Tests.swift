@@ -5,6 +5,11 @@ enum `blockquote Block Quotation Tests` {}
 
 extension `blockquote Block Quotation Tests` {
     @Suite struct `Block Quotation Tests` {
+        @Test(.tags(.`section the-blockquote-element`)) func `blockquote has the categories and the content model of its section`() {
+            #expect(WHATWG.HTML.BlockQuote.Element.tag == "blockquote")
+            #expect(WHATWG.HTML.BlockQuote.Element.categories == [.flow, .palpable])
+            #expect(WHATWG.HTML.BlockQuote.Element.content.model == .categories([.flow]))
+        }
 
         @Test func `Basic BlockQuote element creation`() {
             let blockquote = WHATWG.HTML.BlockQuote.Element()
@@ -23,14 +28,14 @@ extension `blockquote Block Quotation Tests` {
 extension `blockquote Block Quotation Tests`.`Block Quotation Tests` {
     @Suite struct `Cite Attribute Tests` {
 
-        @Test func `BlockQuote with cite URL`() {
+        @Test(.tags(.`section the-blockquote-element`)) func `BlockQuote with cite URL`() {
             let cite = WHATWG.HTML.Cite.Attribute(value: "https://example.com/source")
             let blockquote = WHATWG.HTML.BlockQuote.Element(cite: cite)
             #expect(blockquote.cite?.rawValue == "https://example.com/source")
             #expect(WHATWG.HTML.BlockQuote.Element.tag == "blockquote")
         }
 
-        @Test func `BlockQuote without cite attribute`() {
+        @Test(.tags(.`section the-blockquote-element`)) func `BlockQuote without cite attribute`() {
             let blockquote = WHATWG.HTML.BlockQuote.Element()
             #expect(blockquote.cite == nil)
             #expect(WHATWG.HTML.BlockQuote.Element.tag == "blockquote")

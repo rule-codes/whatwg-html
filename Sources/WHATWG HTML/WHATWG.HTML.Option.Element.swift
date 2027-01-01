@@ -31,6 +31,6 @@ extension WHATWG.HTML.Option.Element {
 
     public static let categories: Set<WHATWG.HTML.Content.Category> = []
     public static let content: WHATWG.HTML.Content = .init(
-        model: .categories([.`option element inner content`])
+        model: .elements(["div"], categories: [.phrasing])
     )
 }

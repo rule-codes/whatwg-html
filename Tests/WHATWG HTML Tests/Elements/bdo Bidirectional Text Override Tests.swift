@@ -5,8 +5,13 @@ enum `bdo Bidirectional Text Override Tests` {}
 
 extension `bdo Bidirectional Text Override Tests` {
     @Suite struct `Bidirectional Text Override Tests` {
+        @Test(.tags(.`section the-bdo-element`)) func `bdo has the categories and the content model of its section`() {
+            #expect(WHATWG.HTML.BidirectionalTextOverride.Element.tag == "bdo")
+            #expect(WHATWG.HTML.BidirectionalTextOverride.Element.categories == [.flow, .phrasing, .palpable])
+            #expect(WHATWG.HTML.BidirectionalTextOverride.Element.content.model == .categories([.phrasing]))
+        }
 
-        @Test func `Basic BDO element creation with required dir attribute`() {
+        @Test(.tags(.`section the-bdo-element`)) func `Basic BDO element creation with required dir attribute`() {
             let bdo = WHATWG.HTML.BidirectionalTextOverride.Element(dir: .ltr)
             #expect(WHATWG.HTML.BidirectionalTextOverride.Element.tag == "bdo")
             #expect(bdo.dir.rawValue == "ltr")
@@ -23,13 +28,13 @@ extension `bdo Bidirectional Text Override Tests` {
 extension `bdo Bidirectional Text Override Tests`.`Bidirectional Text Override Tests` {
     @Suite struct `Direction Attribute Tests` {
 
-        @Test func `BDO with left-to-right direction`() {
+        @Test(.tags(.`section the-bdo-element`)) func `BDO with left-to-right direction`() {
             let bdo = WHATWG.HTML.BidirectionalTextOverride.Element(dir: .ltr)
             #expect(bdo.dir.rawValue == "ltr")
             #expect(WHATWG.HTML.BidirectionalTextOverride.Element.tag == "bdo")
         }
 
-        @Test func `BDO with right-to-left direction`() {
+        @Test(.tags(.`section the-bdo-element`)) func `BDO with right-to-left direction`() {
             let bdo = WHATWG.HTML.BidirectionalTextOverride.Element(dir: .rtl)
             #expect(bdo.dir.rawValue == "rtl")
             #expect(WHATWG.HTML.BidirectionalTextOverride.Element.tag == "bdo")

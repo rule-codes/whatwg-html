@@ -33,19 +33,3 @@ extension WHATWG.HTML.Audio.Element {
     ]
     public static let content: WHATWG.HTML.Content = .init(model: .transparent)
 }
-
-extension WHATWG.HTML.Audio.Element {
-}
-
-extension WHATWG.HTML.Audio.Element.ControlsList {
-
-    public var description: String {
-        var values: [String] = []
-
-        if nodownload { values.append("nodownload") }
-        if nofullscreen { values.append("nofullscreen") }
-        if noremoteplayback { values.append("noremoteplayback") }
-
-        return values.joined(separator: " ")
-    }
-}

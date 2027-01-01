@@ -42,15 +42,6 @@ private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? 
         #expect(!WHATWG.HTML.Content.serializesAsVoid("template"))
     }
 
-    @Test func `An audio controls list names what is off`() {
-        let list = WHATWG.HTML.Audio.Element.ControlsList(
-            nodownload: true,
-            nofullscreen: true,
-            noremoteplayback: true
-        )
-        #expect(list.description == "nodownload nofullscreen noremoteplayback")
-    }
-
     @Test func `A boolean attribute reads as its value`() {
         let open = WHATWG.HTML.Open.Attribute(rawValue: true)
         #expect(open[dynamicMember: \.self])

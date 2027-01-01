@@ -24,6 +24,9 @@ extension WHATWG.HTML.OptionGroup.Element {
 
     public static let categories: Set<WHATWG.HTML.Content.Category> = []
     public static let content: WHATWG.HTML.Content = .init(
-        model: .categories([.`optgroup element inner content`])
+        model: .elements(
+            ["legend", "option", "noscript", "div"],
+            categories: [.`script-supporting`]
+        )
     )
 }

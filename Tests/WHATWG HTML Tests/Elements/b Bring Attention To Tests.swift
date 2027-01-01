@@ -5,6 +5,11 @@ enum `b Bring Attention To Tests` {}
 
 extension `b Bring Attention To Tests` {
     @Suite struct `Bring Attention To Tests` {
+        @Test(.tags(.`section the-b-element`)) func `b has the categories and the content model of its section`() {
+            #expect(WHATWG.HTML.B.Element.tag == "b")
+            #expect(WHATWG.HTML.B.Element.categories == [.flow, .phrasing, .palpable])
+            #expect(WHATWG.HTML.B.Element.content.model == .categories([.phrasing]))
+        }
 
         @Test func `Basic B element creation`() {
             _ = WHATWG.HTML.B.Element()

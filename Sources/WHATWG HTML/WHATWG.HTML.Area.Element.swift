@@ -38,7 +38,7 @@ extension WHATWG.HTML.Area {
 
 extension WHATWG.HTML.Area.Element {
     @inlinable public static var tag: String { "area" }
-    public static let categories: Set<WHATWG.HTML.Content.Category> = []
+    public static let categories: Set<WHATWG.HTML.Content.Category> = [.flow, .phrasing]
     public static let content: WHATWG.HTML.Content = .init(model: .nothing)
 
     public var coords: String? {

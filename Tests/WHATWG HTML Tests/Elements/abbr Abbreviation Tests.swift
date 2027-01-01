@@ -7,6 +7,11 @@ import WHATWG_HTML
 #endif
 
 @Suite struct `Abbreviation Tests` {
+    @Test(.tags(.`section the-abbr-element`)) func `abbr has the categories and the content model of its section`() {
+        #expect(WHATWG.HTML.Abbreviation.Element.tag == "abbr")
+        #expect(WHATWG.HTML.Abbreviation.Element.categories == [.flow, .phrasing, .palpable])
+        #expect(WHATWG.HTML.Abbreviation.Element.content.model == .categories([.phrasing]))
+    }
 
     @Test func `Basic abbreviation creation`() {
         _ = WHATWG.HTML.Abbreviation.Element()

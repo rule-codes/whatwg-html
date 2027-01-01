@@ -5,6 +5,11 @@ enum `bdi Bidirectional Isolate Tests` {}
 
 extension `bdi Bidirectional Isolate Tests` {
     @Suite struct `Bidirectional Isolate Tests` {
+        @Test(.tags(.`section the-bdi-element`)) func `bdi has the categories and the content model of its section`() {
+            #expect(WHATWG.HTML.BidirectionalIsolate.Element.tag == "bdi")
+            #expect(WHATWG.HTML.BidirectionalIsolate.Element.categories == [.flow, .phrasing, .palpable])
+            #expect(WHATWG.HTML.BidirectionalIsolate.Element.content.model == .categories([.phrasing]))
+        }
 
         @Test func `Basic BDI element creation`() {
             _ = WHATWG.HTML.BidirectionalIsolate.Element()

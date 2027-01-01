@@ -2,6 +2,11 @@ import Testing
 import WHATWG_HTML
 
 @Suite struct `Aside Tests` {
+    @Test(.tags(.`section the-aside-element`)) func `aside has the categories and the content model of its section`() {
+        #expect(WHATWG.HTML.Aside.Element.tag == "aside")
+        #expect(WHATWG.HTML.Aside.Element.categories == [.flow, .sectioning, .palpable])
+        #expect(WHATWG.HTML.Aside.Element.content.model == .categories([.flow]))
+    }
 
     @Test func `Basic aside creation`() {
         _ = WHATWG.HTML.Aside.Element()

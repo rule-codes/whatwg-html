@@ -2,6 +2,11 @@ import Testing
 import WHATWG_HTML
 
 @Suite struct `Anchor Tests` {
+    @Test(.tags(.`section the-a-element`)) func `a has the categories and the content model of its section`() {
+        #expect(WHATWG.HTML.Anchor.Element.tag == "a")
+        #expect(WHATWG.HTML.Anchor.Element.categories == [.flow, .phrasing, .palpable])
+        #expect(WHATWG.HTML.Anchor.Element.content.model == .transparent)
+    }
 
     @Test func `Basic anchor creation`() {
         let anchor = WHATWG.HTML.Anchor.Element()
@@ -11,43 +16,43 @@ import WHATWG_HTML
         #expect(anchor.rel == nil)
     }
 
-    @Test func `Anchor with href`() {
+    @Test(.tags(.`section the-a-element`)) func `Anchor with href`() {
         let href = WHATWG.HTML.Href.Attribute("https://example.com")
         let anchor = WHATWG.HTML.Anchor.Element(href: href)
         #expect(anchor.href == href)
     }
 
-    @Test func `Anchor with target`() {
+    @Test(.tags(.`section the-a-element`)) func `Anchor with target`() {
         let target = WHATWG.HTML.Target.Attribute.blank
         let anchor = WHATWG.HTML.Anchor.Element(target: target)
         #expect(anchor.target == target)
     }
 
-    @Test func `Anchor with rel`() {
+    @Test(.tags(.`section the-a-element`)) func `Anchor with rel`() {
         let rel = WHATWG.HTML.Rel.Attribute("noopener noreferrer")
         let anchor = WHATWG.HTML.Anchor.Element(rel: rel)
         #expect(anchor.rel == rel)
     }
 
-    @Test func `Anchor with download`() {
+    @Test(.tags(.`section the-a-element`)) func `Anchor with download`() {
         let download = WHATWG.HTML.Download.Attribute("filename.pdf")
         let anchor = WHATWG.HTML.Anchor.Element(download: download)
         #expect(anchor.download == download)
     }
 
-    @Test func `Anchor with hreflang`() {
+    @Test(.tags(.`section the-a-element`)) func `Anchor with hreflang`() {
         let hreflang = WHATWG.HTML.Hreflang.Attribute("en")
         let anchor = WHATWG.HTML.Anchor.Element(hreflang: hreflang)
         #expect(anchor.hreflang == hreflang)
     }
 
-    @Test func `Anchor with ping`() {
+    @Test(.tags(.`section the-a-element`)) func `Anchor with ping`() {
         let ping = WHATWG.HTML.Ping.Attribute("https://analytics.example.com/ping")
         let anchor = WHATWG.HTML.Anchor.Element(ping: ping)
         #expect(anchor.ping == ping)
     }
 
-    @Test func `Anchor with referrer policy`() {
+    @Test(.tags(.`section the-a-element`)) func `Anchor with referrer policy`() {
         let policy = WHATWG.HTML.ReferrerPolicy.Attribute.noReferrer
         let anchor = WHATWG.HTML.Anchor.Element(referrerpolicy: policy)
         #expect(anchor.referrerpolicy == policy)

@@ -2,6 +2,11 @@ import Testing
 import WHATWG_HTML
 
 @Suite struct `Audio Tests` {
+    @Test(.tags(.`section the-audio-element`)) func `audio has the categories and the content model of its section`() {
+        #expect(WHATWG.HTML.Audio.Element.tag == "audio")
+        #expect(WHATWG.HTML.Audio.Element.categories == [.flow, .phrasing, .embedded])
+        #expect(WHATWG.HTML.Audio.Element.content.model == .transparent)
+    }
 
     @Test func `Basic audio creation`() {
         let audio = WHATWG.HTML.Audio.Element()
@@ -23,37 +28,37 @@ import WHATWG_HTML
         #expect(type(of: element).tag == "audio")
     }
 
-    @Test func `Audio with src attribute`() {
+    @Test(.tags(.`section the-audio-element`)) func `Audio with src attribute`() {
         let src = WHATWG.HTML.Src.Attribute("audio-file.mp3")
         let audio = WHATWG.HTML.Audio.Element(src: src)
         #expect(audio.src == src)
     }
 
-    @Test func `Audio with controls`() {
+    @Test(.tags(.`section the-audio-element`)) func `Audio with controls`() {
         let controls = WHATWG.HTML.Controls.Attribute()
         let audio = WHATWG.HTML.Audio.Element(controls: controls)
         #expect(audio.controls == controls)
     }
 
-    @Test func `Audio with autoplay`() {
+    @Test(.tags(.`section the-audio-element`)) func `Audio with autoplay`() {
         let autoplay = WHATWG.HTML.Autoplay.Attribute()
         let audio = WHATWG.HTML.Audio.Element(autoplay: autoplay)
         #expect(audio.autoplay == autoplay)
     }
 
-    @Test func `Audio with loop`() {
+    @Test(.tags(.`section the-audio-element`)) func `Audio with loop`() {
         let loop = WHATWG.HTML.Loop.Attribute()
         let audio = WHATWG.HTML.Audio.Element(loop: loop)
         #expect(audio.loop == loop)
     }
 
-    @Test func `Audio with muted`() {
+    @Test(.tags(.`section the-audio-element`)) func `Audio with muted`() {
         let muted = WHATWG.HTML.Muted.Attribute()
         let audio = WHATWG.HTML.Audio.Element(muted: muted)
         #expect(audio.muted == muted)
     }
 
-    @Test func `Audio with crossorigin`() {
+    @Test(.tags(.`section the-audio-element`)) func `Audio with crossorigin`() {
         let crossorigin = WHATWG.HTML.Crossorigin.Attribute.anonymous
         let audio = WHATWG.HTML.Audio.Element(crossorigin: crossorigin)
         #expect(audio.crossorigin == crossorigin)
@@ -105,21 +110,21 @@ import WHATWG_HTML
 extension `Audio Tests` {
     @Suite struct `Preload Options` {
 
-        @Test func `Preload none`() {
+        @Test(.tags(.`section the-audio-element`)) func `Preload none`() {
             let preload = WHATWG.HTML.Preload.Attribute.none
             let audio = WHATWG.HTML.Audio.Element(preload: preload)
             #expect(audio.preload == preload)
             #expect(preload.rawValue == "none")
         }
 
-        @Test func `Preload metadata`() {
+        @Test(.tags(.`section the-audio-element`)) func `Preload metadata`() {
             let preload = WHATWG.HTML.Preload.Attribute.metadata
             let audio = WHATWG.HTML.Audio.Element(preload: preload)
             #expect(audio.preload == preload)
             #expect(preload.rawValue == "metadata")
         }
 
-        @Test func `Preload auto`() {
+        @Test(.tags(.`section the-audio-element`)) func `Preload auto`() {
             let preload = WHATWG.HTML.Preload.Attribute.auto
             let audio = WHATWG.HTML.Audio.Element(preload: preload)
             #expect(audio.preload == preload)

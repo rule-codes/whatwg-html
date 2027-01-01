@@ -20,12 +20,6 @@ extension WHATWG.HTML.Content {
         case palpable
 
         case `script-supporting`
-
-        case `select element inner content`
-
-        case `optgroup element inner content`
-
-        case `option element inner content`
     }
 }
 

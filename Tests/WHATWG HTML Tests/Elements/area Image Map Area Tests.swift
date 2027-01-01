@@ -5,6 +5,11 @@ enum `area Image Map Area Tests` {}
 
 extension `area Image Map Area Tests` {
     @Suite struct `Image Map Area Tests` {
+        @Test(.tags(.`section the-area-element`)) func `area has the categories and the content model of its section`() {
+            #expect(WHATWG.HTML.Area.Element.tag == "area")
+            #expect(WHATWG.HTML.Area.Element.categories == [.flow, .phrasing])
+            #expect(WHATWG.HTML.Area.Element.content.model == .nothing)
+        }
 
         @Test func `Basic area creation`() {
             let area = WHATWG.HTML.Area.Element()
@@ -20,7 +25,7 @@ extension `area Image Map Area Tests` {
             #expect(type(of: element).tag == "area")
         }
 
-        @Test func `Area with rectangular shape`() {
+        @Test(.tags(.`section the-area-element`)) func `Area with rectangular shape`() {
             let shape = WHATWG.HTML.Area.Element.Shape.rect(coords: "0,0,100,100")
             let href = WHATWG.HTML.Href.Attribute("page1.html")
             let alt = WHATWG.HTML.Alt.Attribute("Rectangle area")
@@ -32,7 +37,7 @@ extension `area Image Map Area Tests` {
             #expect(area.coords == "0,0,100,100")
         }
 
-        @Test func `Area with circular shape`() {
+        @Test(.tags(.`section the-area-element`)) func `Area with circular shape`() {
             let shape = WHATWG.HTML.Area.Element.Shape.circle(coords: "50,50,30")
             let href = WHATWG.HTML.Href.Attribute("page2.html")
             let alt = WHATWG.HTML.Alt.Attribute("Circle area")
@@ -44,7 +49,7 @@ extension `area Image Map Area Tests` {
             #expect(area.coords == "50,50,30")
         }
 
-        @Test func `Area with polygon shape`() {
+        @Test(.tags(.`section the-area-element`)) func `Area with polygon shape`() {
             let shape = WHATWG.HTML.Area.Element.Shape.poly(coords: "0,0,50,0,25,43")
             let href = WHATWG.HTML.Href.Attribute("page3.html")
             let alt = WHATWG.HTML.Alt.Attribute("Triangle area")
@@ -56,7 +61,7 @@ extension `area Image Map Area Tests` {
             #expect(area.coords == "0,0,50,0,25,43")
         }
 
-        @Test func `Area with default shape`() {
+        @Test(.tags(.`section the-area-element`)) func `Area with default shape`() {
             let shape = WHATWG.HTML.Area.Element.Shape.default
             let href = WHATWG.HTML.Href.Attribute("default.html")
             let alt = WHATWG.HTML.Alt.Attribute("Default area")
@@ -68,7 +73,7 @@ extension `area Image Map Area Tests` {
             #expect(area.coords == nil)
         }
 
-        @Test func `Area with all attributes`() {
+        @Test(.tags(.`section the-area-element`)) func `Area with all attributes`() {
             let shape = WHATWG.HTML.Area.Element.Shape.rect(coords: "10,10,90,90")
             let alt = WHATWG.HTML.Alt.Attribute("Complete area")
             let href = WHATWG.HTML.Href.Attribute("complete.html")
@@ -104,22 +109,22 @@ extension `area Image Map Area Tests` {
 extension `area Image Map Area Tests`.`Image Map Area Tests` {
     @Suite struct `Shape Tests` {
 
-        @Test func `Rectangle shape label`() {
+        @Test(.tags(.`section the-area-element`)) func `Rectangle shape label`() {
             let shape = WHATWG.HTML.Area.Element.Shape.rect(coords: "0,0,100,100")
             #expect(shape.label == "rect")
         }
 
-        @Test func `Circle shape label`() {
+        @Test(.tags(.`section the-area-element`)) func `Circle shape label`() {
             let shape = WHATWG.HTML.Area.Element.Shape.circle(coords: "50,50,25")
             #expect(shape.label == "circle")
         }
 
-        @Test func `Polygon shape label`() {
+        @Test(.tags(.`section the-area-element`)) func `Polygon shape label`() {
             let shape = WHATWG.HTML.Area.Element.Shape.poly(coords: "0,0,50,0,25,43")
             #expect(shape.label == "poly")
         }
 
-        @Test func `Default shape label`() {
+        @Test(.tags(.`section the-area-element`)) func `Default shape label`() {
             let shape = WHATWG.HTML.Area.Element.Shape.default
             #expect(shape.label == "default")
         }
@@ -145,7 +150,7 @@ extension `area Image Map Area Tests`.`Image Map Area Tests` {
 
     @Suite struct `Convenience Creators` {
 
-        @Test func `Rectangle creator`() {
+        @Test(.tags(.`section the-area-element`)) func `Rectangle creator`() {
             let href = WHATWG.HTML.Href.Attribute("rect.html")
             let alt = WHATWG.HTML.Alt.Attribute("Rectangle link")
             let target = WHATWG.HTML.Target.Attribute.blank
@@ -172,7 +177,7 @@ extension `area Image Map Area Tests`.`Image Map Area Tests` {
             }
         }
 
-        @Test func `Circle creator`() {
+        @Test(.tags(.`section the-area-element`)) func `Circle creator`() {
             let href = WHATWG.HTML.Href.Attribute("circle.html")
             let alt = WHATWG.HTML.Alt.Attribute("Circle link")
 
@@ -195,7 +200,7 @@ extension `area Image Map Area Tests`.`Image Map Area Tests` {
             }
         }
 
-        @Test func `Polygon creator`() {
+        @Test(.tags(.`section the-area-element`)) func `Polygon creator`() {
             let href = WHATWG.HTML.Href.Attribute("poly.html")
             let alt = WHATWG.HTML.Alt.Attribute("Polygon link")
             let points = [(0, 0), (50, 0), (25, 43)]
@@ -213,7 +218,7 @@ extension `area Image Map Area Tests`.`Image Map Area Tests` {
             }
         }
 
-        @Test func `Default area creator`() {
+        @Test(.tags(.`section the-area-element`)) func `Default area creator`() {
             let href = WHATWG.HTML.Href.Attribute("default.html")
             let alt = WHATWG.HTML.Alt.Attribute("Default link")
             let target = WHATWG.HTML.Target.Attribute.`self`

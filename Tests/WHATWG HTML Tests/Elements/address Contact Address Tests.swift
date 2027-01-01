@@ -5,6 +5,11 @@ enum `address Contact Address Tests` {}
 
 extension `address Contact Address Tests` {
     @Suite struct `Contact Address Tests` {
+        @Test(.tags(.`section the-address-element`)) func `address has the categories and the content model of its section`() {
+            #expect(WHATWG.HTML.Address.Element.tag == "address")
+            #expect(WHATWG.HTML.Address.Element.categories == [.flow, .palpable])
+            #expect(WHATWG.HTML.Address.Element.content.model == .categories([.flow]))
+        }
 
         @Test func `Basic address creation`() {
             let address = WHATWG.HTML.Address.Element()

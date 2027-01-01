@@ -30,6 +30,9 @@ extension WHATWG.HTML.Select.Element {
         .flow, .phrasing, .interactive, .palpable,
     ]
     public static let content: WHATWG.HTML.Content = .init(
-        model: .categories([.`select element inner content`])
+        model: .elements(
+            ["button", "option", "optgroup", "hr", "noscript", "div"],
+            categories: [.`script-supporting`]
+        )
     )
 }

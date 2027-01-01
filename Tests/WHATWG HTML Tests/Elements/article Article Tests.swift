@@ -2,6 +2,11 @@ import Testing
 import WHATWG_HTML
 
 @Suite struct `Article Tests` {
+    @Test(.tags(.`section the-article-element`)) func `article has the categories and the content model of its section`() {
+        #expect(WHATWG.HTML.Article.Element.tag == "article")
+        #expect(WHATWG.HTML.Article.Element.categories == [.flow, .sectioning, .palpable])
+        #expect(WHATWG.HTML.Article.Element.content.model == .categories([.flow]))
+    }
 
     @Test func `Basic article creation`() {
         _ = WHATWG.HTML.Article.Element()

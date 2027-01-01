@@ -47,10 +47,6 @@ private let elements: [(any WHATWG.HTML.Element, [String])] = [
         ["src=/s", "type=image/png", "width=1", "height=2"]
     ),
     (
-        WHATWG.HTML.FencedFrame.Element(allow: "fullscreen", height: 2, width: 1),
-        ["allow=fullscreen", "height=2", "width=1"]
-    ),
-    (
         WHATWG.HTML.FieldSet.Element(disabled: true, form: "f", name: "n"),
         ["disabled=", "form=f", "name=n"]
     ),

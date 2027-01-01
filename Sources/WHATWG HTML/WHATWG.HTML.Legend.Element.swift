@@ -17,5 +17,5 @@ extension WHATWG.HTML.Legend.Element {
     @inlinable public static var tag: String { "legend" }
 
     public static let categories: Set<WHATWG.HTML.Content.Category> = []
-    public static let content: WHATWG.HTML.Content = .init(model: .categories([.phrasing]))
+    public static let content: WHATWG.HTML.Content = .init(model: .categories([.phrasing, .heading]))
 }
