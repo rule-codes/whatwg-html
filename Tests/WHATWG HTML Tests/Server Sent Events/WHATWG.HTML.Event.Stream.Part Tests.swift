@@ -13,7 +13,7 @@ import WHATWG_HTML_Server_Sent_Events
         return parser.parts(Array(text.utf8))
     }
 
-    @Test func `A comment comes at the end of its line, with every character after the colon`() {
+    @Test(.tags(.`rule comment`, .`rule colon`, .`rule any-char`)) func `A comment comes at the end of its line, with every character after the colon`() {
         #expect(parts(":\n") == [.comment("")])
         #expect(parts(": note\n") == [.comment(" note")])
         #expect(parts(":a:b\r") == [.comment("a:b")])
@@ -21,7 +21,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parts(": cut").isEmpty)
     }
 
-    @Test func `A comment inside an event comes before the event and leaves it whole`() {
+    @Test(.tags(.`rule event`, .`rule comment`)) func `A comment inside an event comes before the event and leaves it whole`() {
         #expect(
             parts("data: one\n:x\ndata: two\n\n") == [
                 .comment("x"),
@@ -30,7 +30,7 @@ import WHATWG_HTML_Server_Sent_Events
         )
     }
 
-    @Test func `The example of the standard gives its comment and its three events`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `The example of the standard gives its comment and its three events`() {
         let stream = ": test stream\n\ndata: first event\nid: 1\n\ndata:second event\nid\n\ndata:  third event\n\n"
         #expect(
             parts(stream) == [
@@ -79,7 +79,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(lazy == whole)
     }
 
-    @Test func `A parser that starts from an ID gives it to the events until the stream sets another`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `A parser that starts from an ID gives it to the events until the stream sets another`() {
         var parser = Parser(lastEventID: "7")
         #expect(parser.lastEventID == "7")
         #expect(parser.parse(Array("data: a\n\nid: 8\ndata: b\n\n".utf8)).map(\.id) == ["7", "8"])

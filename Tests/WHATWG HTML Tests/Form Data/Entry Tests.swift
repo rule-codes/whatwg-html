@@ -5,7 +5,7 @@ import WHATWG_HTML
 
 @Suite struct `Entry Tests` {
 
-    @Test func `Entry initialization with name and value`() {
+    @Test(.tags(.`section constructing-form-data-set`)) func `Entry initialization with name and value`() {
         let value = WHATWG.HTML.Form.Data.Value.string("test value")
         let entry = WHATWG.HTML.Form.Data.Entry(name: "field_name", value: value)
 
@@ -21,7 +21,7 @@ import WHATWG_HTML
         #expect(entry.value.isString == true)
     }
 
-    @Test func `Entry convenience init with file`() {
+    @Test(.tags(.`section constructing-form-data-set`)) func `Entry convenience init with file`() {
         let file = WHATWG.HTML.Form.Data.File(
             name: "avatar.png",
             type: "image/png",

@@ -41,7 +41,8 @@ import WHATWG_HTML_Server_Sent_Events
         + Array(": comment\r\nevent: é€😀\r\ndata: één\rdata: twee 😀\r\nid: ü1\n\r\n".utf8)
         + Array("retry: 250\r\rdata\n\n:\r\ndata:  x\r\n\r\nid\ndata: last\r\n\r\ndata: lost".utf8)
 
-    @Test func `The sample stream gives its events in one chunk`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`section event-stream-interpretation`, .`rule stream`, .`rule event`, .`rule comment`, .`rule field`, .`rule end-of-line`))
+    func `The sample stream gives its events in one chunk`() {
         let expected: [Event] = [
             Event(type: "é€😀", data: "één\ntwee 😀", id: "ü1"),
             message("", id: "ü1"),
@@ -51,7 +52,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(events(Self.sample) == expected)
     }
 
-    @Test func `A stream split at any byte gives the same events as one chunk`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `A stream split at any byte gives the same events as one chunk`() {
         let whole = events(Self.sample)
         for offset in boundaries(Self.sample) {
             #expect(events(Self.sample, splitAt: [offset]) == whole, "split at \(offset)")
@@ -85,7 +86,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parser.parse(Array("ta: x\n\n".utf8)) == [message("x")])
     }
 
-    @Test func `A split inside a CRLF pair gives one line end`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule end-of-line`)) func `A split inside a CRLF pair gives one line end`() {
         var parser = Parser()
         #expect(parser.parse(Array("data: a\r".utf8)).isEmpty)
         #expect(parser.parse(Array("\ndata: b\r".utf8)).isEmpty)
@@ -94,12 +95,12 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parser.parse(Array("data: c\n\n".utf8)) == [message("c")])
     }
 
-    @Test func `A CR at the end of a chunk ends the event without the next chunk`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`section event-stream-interpretation`, .`rule end-of-line`)) func `A CR at the end of a chunk ends the event without the next chunk`() {
         var parser = Parser()
         #expect(parser.parse(Array("data: a\r\r".utf8)) == [message("a")])
     }
 
-    @Test func `A split inside a multi-byte UTF-8 character gives the same character`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`section event-stream-interpretation`)) func `A split inside a multi-byte UTF-8 character gives the same character`() {
         let bytes = Array("data: 😀\n\n".utf8)
         for offset in [6, 7, 8, 9, 10] {
             #expect(events(bytes, splitAt: [offset]) == [message("😀")], "split at \(offset)")
@@ -114,11 +115,11 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parser.parse(Array("\n\n".utf8)) == [message("a")])
     }
 
-    @Test func `Several events in one chunk come out in order`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule stream`, .`rule event`)) func `Several events in one chunk come out in order`() {
         #expect(events("data: 1\n\ndata: 2\n\ndata: 3\n\n") == [message("1"), message("2"), message("3")])
     }
 
-    @Test func `Lines end at LF, CR or CRLF`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`section event-stream-interpretation`, .`rule end-of-line`)) func `Lines end at LF, CR or CRLF`() {
         #expect(events("data: a\ndata: b\n\n") == [message("a\nb")])
         #expect(events("data: a\rdata: b\r\r") == [message("a\nb")])
         #expect(events("data: a\r\ndata: b\r\n\r\n") == [message("a\nb")])
@@ -126,67 +127,67 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(events("data: a\r\ndata: b\rdata: c\n\r") == [message("a\nb\nc")])
     }
 
-    @Test func `LF then CR is two line ends`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`section event-stream-interpretation`, .`rule end-of-line`)) func `LF then CR is two line ends`() {
         #expect(events("data: a\n\rdata: b\n\r") == [message("a"), message("b")])
     }
 
-    @Test func `An event with no blank line after it is not dispatched`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule event`)) func `An event with no blank line after it is not dispatched`() {
         #expect(events("data: a\n").isEmpty)
         #expect(events("data: a\n\ndata: b\n") == [message("a")])
     }
 
-    @Test func `Blank lines alone give no event`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule event`)) func `Blank lines alone give no event`() {
         #expect(events("\n\n\r\n\r\r\n").isEmpty)
     }
 
-    @Test func `A line that starts with a colon is a comment and gives no event`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule comment`)) func `A line that starts with a colon is a comment and gives no event`() {
         #expect(events(": keep-alive\n\n").isEmpty)
         #expect(events(":\n\n").isEmpty)
         #expect(events(":data: no\n\n").isEmpty)
     }
 
-    @Test func `A comment between fields does not end the event`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule event`, .`rule comment`)) func `A comment between fields does not end the event`() {
         let expected = [Event(type: "a", data: "one\ntwo")]
         #expect(events("event: a\n: note\ndata: one\n:\ndata: two\n\n") == expected)
     }
 
-    @Test func `An event without an event field has the type message`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `An event without an event field has the type message`() {
         #expect(events("data: a\n\n") == [Event(type: .message, data: "a")])
         #expect(events("data: a\n\n").first?.type?.rawValue == "message")
     }
 
-    @Test func `An empty event field gives the type message`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `An empty event field gives the type message`() {
         #expect(events("event:\ndata: a\n\n") == [message("a")])
         #expect(events("event\ndata: a\n\n") == [message("a")])
     }
 
-    @Test func `An event field gives the type and the last one counts`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `An event field gives the type and the last one counts`() {
         #expect(events("event: add\ndata: a\n\n") == [Event(type: "add", data: "a")])
         #expect(events("event: add\nevent: remove\ndata: a\n\n") == [Event(type: "remove", data: "a")])
     }
 
-    @Test func `The type does not stay for the next event`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `The type does not stay for the next event`() {
         #expect(events("event: add\ndata: a\n\ndata: b\n\n") == [Event(type: "add", data: "a"), message("b")])
         #expect(events("event: add\n\ndata: b\n\n") == [message("b")])
     }
 
-    @Test func `Several data lines give one event whose data joins them with LF`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `Several data lines give one event whose data joins them with LF`() {
         #expect(events("data: one\ndata: two\ndata: three\n\n") == [message("one\ntwo\nthree")])
         #expect(events("data: one\ndata:\ndata: three\n\n") == [message("one\n\nthree")])
         #expect(events("data: one\ndata:\n\n") == [message("one\n")])
     }
 
-    @Test func `An event with no data is not dispatched`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `An event with no data is not dispatched`() {
         #expect(events("event: add\nid: 1\nretry: 5\n\n").isEmpty)
     }
 
-    @Test func `An empty data field gives an event with empty data`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule field`)) func `An empty data field gives an event with empty data`() {
         #expect(events("data:\n\n") == [message("")])
         #expect(events("data\n\n") == [message("")])
         #expect(events("data\ndata\n\n") == [message("\n")])
     }
 
-    @Test func `One space after the colon is dropped and no more`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule field`, .`rule space`, .`rule colon`)) func `One space after the colon is dropped and no more`() {
         #expect(events("data:a\n\n") == [message("a")])
         #expect(events("data: a\n\n") == [message("a")])
         #expect(events("data:  a\n\n") == [message(" a")])
@@ -194,50 +195,50 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(events("data: \n\n") == [message("")])
     }
 
-    @Test func `The value keeps the colons after the first`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule field`, .`rule colon`, .`rule any-char`)) func `The value keeps the colons after the first`() {
         #expect(events("data: a: b:c\n\n") == [message("a: b:c")])
         #expect(events("data::\n\n") == [message(":")])
     }
 
-    @Test func `A field with another name is ignored`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule name-char`)) func `A field with another name is ignored`() {
         #expect(events("Data: a\n\n").isEmpty)
         #expect(events("data : a\n\n").isEmpty)
         #expect(events(" data: a\n\n").isEmpty)
         #expect(events("datax\nfoo: bar\ndata: a\n\n") == [message("a")])
     }
 
-    @Test func `Bytes that are not UTF-8 become the replacement character`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`section event-stream-interpretation`)) func `Bytes that are not UTF-8 become the replacement character`() {
         #expect(events(Array("data: ".utf8) + [0xFF, 0x0A, 0x0A]) == [message("\u{FFFD}")])
         #expect(events(Array("data: ".utf8) + [0xE2, 0x82, 0x0A, 0x0A]) == [message("\u{FFFD}")])
     }
 
-    @Test func `NULL in the data is kept`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule any-char`)) func `NULL in the data is kept`() {
         #expect(events("data: a\u{0}b\n\n") == [message("a\u{0}b")])
     }
 
-    @Test func `An ID is given with its event and with the events after it`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `An ID is given with its event and with the events after it`() {
         let expected = [message("a", id: "1"), message("b", id: "1"), message("c", id: "2")]
         #expect(events("id: 1\ndata: a\n\ndata: b\n\nid: 2\ndata: c\n\n") == expected)
     }
 
-    @Test func `The ID is nil until the stream has an id field`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `The ID is nil until the stream has an id field`() {
         var parser = Parser()
         #expect(parser.lastEventID == nil)
         #expect(parser.parse(Array("data: a\n\n".utf8)) == [message("a")])
         #expect(parser.lastEventID == nil)
     }
 
-    @Test func `An empty id field gives the empty ID`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `An empty id field gives the empty ID`() {
         #expect(events("id: 1\ndata: a\n\nid\ndata: b\n\n") == [message("a", id: "1"), message("b", id: .empty)])
         #expect(events("id:\ndata: b\n\n") == [message("b", id: .empty)])
     }
 
-    @Test func `An ID that holds NUL is ignored`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `An ID that holds NUL is ignored`() {
         #expect(events("id: a\u{0}b\ndata: a\n\n") == [message("a")])
         #expect(events("id: 1\ndata: a\n\nid: \u{0}\ndata: b\n\n") == [message("a", id: "1"), message("b", id: "1")])
     }
 
-    @Test func `The last event ID changes at the blank line, also with no data`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `The last event ID changes at the blank line, also with no data`() {
         var parser = Parser()
         #expect(parser.parse(Array("id: 7\n".utf8)).isEmpty)
         #expect(parser.lastEventID == nil)
@@ -246,7 +247,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parser.parse(Array("data: a\n\n".utf8)) == [message("a", id: "7")])
     }
 
-    @Test func `A retry field sets the reconnection time and is given with its event`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `A retry field sets the reconnection time and is given with its event`() {
         var parser = Parser()
         #expect(parser.reconnectionTime == nil)
         #expect(parser.parse(Array("retry: 3000\n".utf8)).isEmpty)
@@ -256,13 +257,13 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parser.reconnectionTime == 3000)
     }
 
-    @Test func `A retry field with no data sets the reconnection time and gives no event`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `A retry field with no data sets the reconnection time and gives no event`() {
         var parser = Parser()
         #expect(parser.parse(Array("retry: 10\n\ndata: a\n\n".utf8)) == [message("a")])
         #expect(parser.reconnectionTime == 10)
     }
 
-    @Test func `A retry that is not all digits is ignored`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `A retry that is not all digits is ignored`() {
         for value in ["1s", "-1", "+1", "1.5", " 1", "1 ", "0x10", "", "١"] {
             var parser = Parser()
             #expect(parser.parse(Array("retry: 5\nretry: \(value)\ndata: a\n\n".utf8)) == [message("a", retry: 5)])
@@ -270,7 +271,7 @@ import WHATWG_HTML_Server_Sent_Events
         }
     }
 
-    @Test func `A retry with leading zeros is its number`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `A retry with leading zeros is its number`() {
         #expect(events("retry: 007\ndata: a\n\n") == [message("a", retry: 7)])
         #expect(events("retry: 0\ndata: a\n\n") == [message("a", retry: 0)])
     }
@@ -282,19 +283,19 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(parser.reconnectionTime == .max)
     }
 
-    @Test func `A leading byte order mark is dropped`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule stream`, .`rule bom`)) func `A leading byte order mark is dropped`() {
         #expect(events([0xEF, 0xBB, 0xBF] + Array("data: a\n\n".utf8)) == [message("a")])
         #expect(events([0xEF, 0xBB, 0xBF]).isEmpty)
     }
 
-    @Test func `A byte order mark split across chunks is dropped`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule bom`)) func `A byte order mark split across chunks is dropped`() {
         let bytes = [0xEF, 0xBB, 0xBF] + Array("data: a\n\n".utf8)
         #expect(events(bytes, splitAt: [1]) == [message("a")])
         #expect(events(bytes, splitAt: [2]) == [message("a")])
         #expect(events(bytes, splitAt: [1, 2, 3]) == [message("a")])
     }
 
-    @Test func `Only one byte order mark is dropped, and only at the start`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule stream`, .`rule bom`)) func `Only one byte order mark is dropped, and only at the start`() {
         let mark: [UInt8] = [0xEF, 0xBB, 0xBF]
         #expect(events(mark + mark + Array("data: a\n\n".utf8)).isEmpty)
         #expect(events(Array("data: a\n\n".utf8) + mark + Array("data: b\n\n".utf8)) == [message("a")])
@@ -331,7 +332,7 @@ import WHATWG_HTML_Server_Sent_Events
         Event(data: "a\u{0}b", retry: .max),
     ]
 
-    @Test func `What the serializer writes, the parser reads back to the same event`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`rule event`, .`rule field`)) func `What the serializer writes, the parser reads back to the same event`() {
         for event in Self.written {
             #expect(events(event.bytes.map(\.bitPattern)) == [read(event)], "\(event)")
         }
@@ -363,12 +364,12 @@ import WHATWG_HTML_Server_Sent_Events
 }
 
 extension `Parser Tests` {
-    @Test func `an event writes each field it holds`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`rule event`, .`rule field`)) func `an event writes each field it holds`() {
         let event = Event(type: "a", data: "d", id: "1", retry: 5)
         #expect(String(decoding: event.bytes.map(\.bitPattern), as: UTF8.self) == "event: a\nid: 1\nretry: 5\ndata: d\n\n")
     }
 
-    @Test func `a line without a colon at the end of a chunk is a field with an empty value`() {
+    @Test(.tags(.`section event-stream-interpretation`, .`rule field`)) func `a line without a colon at the end of a chunk is a field with an empty value`() {
         var parser = WHATWG.HTML.Event.Stream.Parser()
         #expect(parser.parse(Array("data\n\n".utf8)).map(\.data) == [""])
     }

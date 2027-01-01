@@ -4,7 +4,7 @@ import WHATWG_HTML_Named_Character_References
 
 @Suite struct `WHATWG.HTML.NamedCharacterReference Tests` {
 
-    @Test func `The table has every entry of entities.json in order`() {
+    @Test(.tags(.`section named-character-references`)) func `The table has every entry of entities.json in order`() {
         #expect(WHATWG.HTML.NamedCharacterReference.names.count == 2231)
         #expect(WHATWG.HTML.NamedCharacterReference.replacements.count == 2231)
         #expect(WHATWG.HTML.NamedCharacterReference.names.filter { !$0.hasSuffix(";") }.count == 106)
@@ -12,7 +12,7 @@ import WHATWG_HTML_Named_Character_References
         #expect(pairs.allSatisfy { $0.utf8.lexicographicallyPrecedes($1.utf8) })
     }
 
-    @Test func `The table gives the characters of a name`() {
+    @Test(.tags(.`section named-character-references`)) func `The table gives the characters of a name`() {
         #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "amp;") == "&")
         #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "amp") == "&")
         #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "AElig;") == "Æ")
@@ -23,7 +23,7 @@ import WHATWG_HTML_Named_Character_References
         #expect(WHATWG.HTML.NamedCharacterReference.characters(named: "nothing;") == nil)
     }
 
-    @Test func `Every name gives its own characters`() {
+    @Test(.tags(.`section named-character-references`)) func `Every name gives its own characters`() {
         let pairs = zip(WHATWG.HTML.NamedCharacterReference.names, WHATWG.HTML.NamedCharacterReference.replacements)
         #expect(pairs.allSatisfy { WHATWG.HTML.NamedCharacterReference.characters(named: $0) == $1 })
     }

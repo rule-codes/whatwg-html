@@ -33,7 +33,7 @@ import WHATWG_HTML_Server_Sent_Events
         ]
     }
 
-    @Test(arguments: endings)
+    @Test(.tags(.`section event-stream-interpretation`, .`rule end-of-line`), arguments: endings)
     func `The same events come out however the bytes are cut`(ending: String) async {
         #expect(await Stream.Laws.pieces(of: Parser(), samples(ending)) == nil)
     }
@@ -59,7 +59,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(await Stream.Laws.surrender(of: Parser(), samples(ending)[0]) == nil)
     }
 
-    @Test(arguments: endings)
+    @Test(.tags(.`section event-stream-interpretation`), arguments: endings)
     func `An event without its closing empty line gives no event and no error at the end`(ending: String) async {
         let input = samples(ending)[0].bytes + [Byte](utf8: "data: lost" + ending)
         let pair = Stream.Memory.pair(capacity: Cardinal(UInt(input.count + 1)))
@@ -74,7 +74,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(got == [samples(ending)[0].message])
     }
 
-    @Test func `The end of the stream discards an open event and an open line`() {
+    @Test(.tags(.`section event-stream-interpretation`)) func `The end of the stream discards an open event and an open line`() {
         var parser = Parser()
         #expect(parser.parse(Array("data: lost\ndata".utf8)).isEmpty)
         let empty: [Byte] = []

@@ -12,17 +12,17 @@ import WHATWG_HTML_Server_Sent_Events
         String(decoding: event.bytes.map(\.bitPattern), as: UTF8.self)
     }
 
-    @Test func `The content type is text/event-stream`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`section text/event-stream`)) func `The content type is text/event-stream`() {
         #expect(WHATWG.HTML.Event.Stream.contentType == .textEventStream)
         #expect(WHATWG.HTML.Event.Stream.contentType.headerValue == "text/event-stream")
     }
 
-    @Test func `An event with every field writes comments, event, id, retry and data`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`rule event`, .`rule comment`, .`rule field`)) func `An event with every field writes comments, event, id, retry and data`() {
         let event = Event(type: "update", data: "{\"a\":1}", id: "42", retry: 3000, comments: ["hello"])
         #expect(text(event) == ": hello\nevent: update\nid: 42\nretry: 3000\ndata: {\"a\":1}\n\n")
     }
 
-    @Test func `Data with line feeds becomes one data line for each line`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`rule field`, .`rule end-of-line`)) func `Data with line feeds becomes one data line for each line`() {
         #expect(text(Event(data: "one\ntwo\nthree")) == "data: one\ndata: two\ndata: three\n\n")
     }
 
@@ -34,7 +34,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(text(Event(data: "one\n")) == "data: one\ndata:\n\n")
     }
 
-    @Test func `Data given as bytes is written as the same text is`() {
+    @Test(.tags(.`section parsing-an-event-stream`, .`rule field`)) func `Data given as bytes is written as the same text is`() {
         for data in ["{\"a\":1}", "", "one\r\ntwo\rthree\n", " indented", "\r\n\r\n", "é\n"] {
             var written: [Byte] = []
             Event.Serializer().serialize(Event(type: "update"), data: Array(data.utf8), into: &written)
@@ -54,23 +54,23 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(!bytes.contains(Byte(bitPattern: 0x0D)))
     }
 
-    @Test func `An empty data field is written with no value`() {
+    @Test(.tags(.`rule field`, .`rule colon`)) func `An empty data field is written with no value`() {
         #expect(text(Event(data: "")) == "data:\n\n")
     }
 
-    @Test func `A comment alone is an event`() {
+    @Test(.tags(.`rule event`, .`rule comment`)) func `A comment alone is an event`() {
         #expect(text(Event(comments: ["keep-alive"])) == ": keep-alive\n\n")
     }
 
-    @Test func `An empty comment is a bare colon`() {
+    @Test(.tags(.`rule comment`)) func `An empty comment is a bare colon`() {
         #expect(text(Event(comments: [""])) == ":\n\n")
     }
 
-    @Test func `A comment with line breaks becomes several comment lines`() {
+    @Test(.tags(.`rule comment`, .`rule end-of-line`)) func `A comment with line breaks becomes several comment lines`() {
         #expect(text(Event(comments: ["a\nb"])) == ": a\n: b\n\n")
     }
 
-    @Test func `A value that starts with a space keeps it`() {
+    @Test(.tags(.`rule field`, .`rule space`)) func `A value that starts with a space keeps it`() {
         #expect(text(Event(data: " indented")) == "data:  indented\n\n")
     }
 
@@ -78,20 +78,20 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(text(Event(id: .empty)) == "id:\n\n")
     }
 
-    @Test func `An event with no fields is a blank line`() {
+    @Test(.tags(.`rule event`)) func `An event with no fields is a blank line`() {
         #expect(Event().bytes == [Byte(bitPattern: 0x0A)])
     }
 
-    @Test func `Data is written in UTF-8`() {
+    @Test(.tags(.`section parsing-an-event-stream`)) func `Data is written in UTF-8`() {
         #expect(Event(data: "é").bytes == [Byte](utf8: "data: é\n\n"))
     }
 
-    @Test func `A name with a line break is refused`() {
+    @Test(.tags(.`rule any-char`)) func `A name with a line break is refused`() {
         #expect(throws: Event.Error.lineBreak(at: 1)) { try Event.Name(validating: "a\nb") }
         #expect(throws: Event.Error.lineBreak(at: 0)) { try Event.Name(validating: "\rb") }
     }
 
-    @Test func `An ID with a line break or NULL is refused`() {
+    @Test(.tags(.`section the-last-event-id-header`)) func `An ID with a line break or NULL is refused`() {
         #expect(throws: Event.Error.lineBreak(at: 2)) { try Event.Identifier(validating: "ab\r\n") }
         #expect(throws: Event.Error.null(at: 1)) { try Event.Identifier(validating: "a\u{0}") }
     }

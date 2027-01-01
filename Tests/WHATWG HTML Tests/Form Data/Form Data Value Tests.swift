@@ -8,7 +8,7 @@ enum `FormDataValue Tests` {}
 extension `FormDataValue Tests` {
     @Suite struct `FormData Value Tests` {
 
-        @Test func `Value string case stores value`() {
+        @Test(.tags(.`section constructing-form-data-set`)) func `Value string case stores value`() {
             let value = WHATWG.HTML.Form.Data.Value.string("hello")
 
             #expect(value.stringValue == "hello")
@@ -17,7 +17,7 @@ extension `FormDataValue Tests` {
             #expect(value.isFile == false)
         }
 
-        @Test func `Value file case stores file`() {
+        @Test(.tags(.`section constructing-form-data-set`)) func `Value file case stores file`() {
             let file = WHATWG.HTML.Form.Data.File(
                 name: "test.txt",
                 type: "text/plain",

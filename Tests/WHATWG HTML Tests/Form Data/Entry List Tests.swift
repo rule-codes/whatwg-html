@@ -257,7 +257,7 @@ import WHATWG_HTML
         #expect(list.debugDescription == "WHATWG.HTML.Form.Data.Entry.List(count: 2) {\n  a: 1\n  b: 2\n}")
     }
 
-    @Test func `EntryList preserves insertion order`() {
+    @Test(.tags(.`section constructing-form-data-set`)) func `EntryList preserves insertion order`() {
         var list = WHATWG.HTML.Form.Data.Entry.List()
         list.append(name: "third", value: "3")
         list.append(name: "first", value: "1")
@@ -268,7 +268,7 @@ import WHATWG_HTML
         #expect(list[2].name == "second")
     }
 
-    @Test func `EntryList supports multiple values for same name`() {
+    @Test(.tags(.`section constructing-form-data-set`)) func `EntryList supports multiple values for same name`() {
         var list = WHATWG.HTML.Form.Data.Entry.List()
         list.append(name: "checkbox", value: "option1")
         list.append(name: "checkbox", value: "option2")

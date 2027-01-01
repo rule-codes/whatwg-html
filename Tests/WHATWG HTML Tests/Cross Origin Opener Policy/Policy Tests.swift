@@ -10,26 +10,26 @@ import WHATWG_HTML_Cross_Origin_Opener_Policy
         try Policy(parsing: text.utf8)
     }
 
-    @Test func `The header field names`() {
+    @Test(.tags(.`section the-coop-headers`)) func `The header field names`() {
         #expect(Policy.field == "Cross-Origin-Opener-Policy")
         #expect(Policy.reportOnlyField == "Cross-Origin-Opener-Policy-Report-Only")
     }
 
-    @Test(arguments: Policy.Value.allCases)
+    @Test(.tags(.`section the-coop-headers`), arguments: Policy.Value.allCases)
     func `Each value round trips`(value: Policy.Value) throws {
         let policy = Policy(value)
         #expect(policy.description == value.rawValue)
         #expect(try Policy(parsing: [UInt8](policy)) == policy)
     }
 
-    @Test(arguments: Policy.Value.allCases)
+    @Test(.tags(.`section the-coop-headers`), arguments: Policy.Value.allCases)
     func `Each value with report-to round trips`(value: Policy.Value) throws {
         let policy = Policy(value, reportTo: "coop")
         #expect(policy.description == "\(value.rawValue); report-to=\"coop\"")
         #expect(try Policy(parsing: [UInt8](policy)) == policy)
     }
 
-    @Test func `The four values are spelled as the standard spells them`() {
+    @Test(.tags(.`section cross-origin-opener-policies`)) func `The four values are spelled as the standard spells them`() {
         #expect(
             Policy.Value.allCases.map(\.rawValue) == [
                 "unsafe-none", "same-origin-allow-popups", "same-origin", "noopener-allow-popups",
@@ -43,13 +43,13 @@ import WHATWG_HTML_Cross_Origin_Opener_Policy
         #expect(try Policy(parsing: [UInt8](policy)) == policy)
     }
 
-    @Test func `An unknown value is refused`() {
+    @Test(.tags(.`section the-coop-headers`)) func `An unknown value is refused`() {
         #expect(throws: Policy.Error.unknown("same-site")) { try parse("same-site") }
         #expect(throws: Policy.Error.unknown("Same-Origin")) { try parse("Same-Origin") }
         #expect(throws: Policy.Error.unknown("same-origin-plus-COEP")) { try parse("same-origin-plus-COEP") }
     }
 
-    @Test func `A value that is not a token is refused`() {
+    @Test(.tags(.`section the-coop-headers`)) func `A value that is not a token is refused`() {
         #expect(throws: Policy.Error.malformed(at: 0)) { try parse("\"same-origin\"") }
         #expect(throws: Policy.Error.malformed(at: 0)) { try parse("") }
     }
@@ -62,11 +62,11 @@ import WHATWG_HTML_Cross_Origin_Opener_Policy
         #expect(try parse(" \tsame-origin \t") == Policy(.sameOrigin))
     }
 
-    @Test func `Other parameters are ignored and the last report-to counts`() throws {
+    @Test(.tags(.`section the-coop-headers`)) func `Other parameters are ignored and the last report-to counts`() throws {
         #expect(try parse("same-origin; foo=1; report-to=\"a\";bar;  report-to=\"b\"") == Policy(.sameOrigin, reportTo: "b"))
     }
 
-    @Test func `A report-to that is not a string is ignored`() throws {
+    @Test(.tags(.`section the-coop-headers`)) func `A report-to that is not a string is ignored`() throws {
         #expect(try parse("same-origin; report-to=coop") == Policy(.sameOrigin))
         #expect(try parse("same-origin; report-to=\"a\"; report-to=?1") == Policy(.sameOrigin))
     }

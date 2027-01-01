@@ -19,19 +19,22 @@ import WHATWG_HTML_Server_Sent_Events
         return source
     }
 
-    @Test func `A source connects first, and is open after a 200 of the right type`() throws {
+    @Test(.tags(.`section the-eventsource-interface`, .`section sse-processing-model`)) func `A source connects first, and is open after a 200 of the right type`() throws {
         #expect(Source().state == .connecting)
         #expect(try opened().state == .open)
     }
 
-    @Test(arguments: ["text/event-stream; charset=utf-8", "Text/Event-Stream", "text/event-stream;", "text/event-stream ; x"])
+    @Test(
+        .tags(.`section the-eventsource-interface`, .`section text/event-stream`),
+        arguments: ["text/event-stream; charset=utf-8", "Text/Event-Stream", "text/event-stream;", "text/event-stream ; x"]
+    )
     func `The type counts without its parameters and without its case`(type: String) throws {
         var source = Source()
         try source.open(.ok, headers(type))
         #expect(source.state == .open)
     }
 
-    @Test(arguments: [201, 204, 301, 404, 500, 503])
+    @Test(.tags(.`section the-eventsource-interface`, .`section sse-processing-model`), arguments: [201, 204, 301, 404, 500, 503])
     func `A status other than 200 closes the source for good`(code: Int) {
         var source = Source()
         #expect(throws: Source.Refusal.status(.init(code))) { try source.open(.init(code), headers("text/event-stream")) }
@@ -40,7 +43,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(source.state == .closed)
     }
 
-    @Test func `Another type, or none, closes the source`() {
+    @Test(.tags(.`section the-eventsource-interface`, .`section sse-processing-model`)) func `Another type, or none, closes the source`() {
         for type in ["text/html", "text/event-streams", "event-stream", ""] {
             var source = Source()
             #expect(throws: Source.Refusal.contentType(.init(unchecked: type))) { try source.open(.ok, headers(type)) }
@@ -51,14 +54,14 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(source.state == .closed)
     }
 
-    @Test func `A closed source does not open`() throws {
+    @Test(.tags(.`section the-eventsource-interface`, .`section sse-processing-model`)) func `A closed source does not open`() throws {
         var source = Source()
         source.close()
         try source.open(.ok, headers("text/event-stream"))
         #expect(source.state == .closed)
     }
 
-    @Test func `The first request asks for an event stream and names no last event`() {
+    @Test(.tags(.`section the-eventsource-interface`)) func `The first request asks for an event stream and names no last event`() {
         var headers: Headers = []
         Source().prepare(&headers)
         #expect(headers[.accept].map(\.text) == ["text/event-stream"])
@@ -76,7 +79,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(headers[.cacheControl].map(\.text) == ["no-store"])
     }
 
-    @Test func `A request names the last event once, in UTF-8, and none after the empty ID`() throws {
+    @Test(.tags(.`section sse-processing-model`, .`section the-last-event-id-header`)) func `A request names the last event once, in UTF-8, and none after the empty ID`() throws {
         var source = try opened()
         var headers: Headers = [Field(name: .lastEventID, value: .init(unchecked: "old"))]
         _ = source.receive(Array("id: é1\ndata: a\n\n".utf8))
@@ -88,7 +91,7 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(headers[.lastEventID].isEmpty)
     }
 
-    @Test func `A stream that is reestablished keeps the last ID and drops the block that was cut`() throws {
+    @Test(.tags(.`section sse-processing-model`, .`section event-stream-interpretation`)) func `A stream that is reestablished keeps the last ID and drops the block that was cut`() throws {
         var source = try opened(lastEventID: "1")
         #expect(source.receive(Array("id: 2\ndata: lost\n".utf8)).isEmpty)
         source.reestablish()
@@ -97,7 +100,8 @@ import WHATWG_HTML_Server_Sent_Events
         #expect(source.receive(Array("data: a\n\n".utf8)) == [.event(.init(type: .message, data: "a", id: "1"))])
     }
 
-    @Test func `The reconnection time is what the stream last set, also after it is reestablished`() throws {
+    @Test(.tags(.`section the-eventsource-interface`, .`section sse-processing-model`, .`section event-stream-interpretation`))
+    func `The reconnection time is what the stream last set, also after it is reestablished`() throws {
         var source = try opened()
         #expect(source.reconnectionTime == .seconds(3))
         _ = source.receive(Array("retry: 250\n".utf8))
