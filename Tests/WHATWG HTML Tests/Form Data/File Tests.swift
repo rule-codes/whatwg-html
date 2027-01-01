@@ -96,18 +96,6 @@ import WHATWG_HTML
         #expect(file1 != file2)
     }
 
-    @Test func `MIME type constants are correct`() {
-        #expect(WHATWG.HTML.Form.Data.File.MIMEType.plainText == "text/plain")
-        #expect(WHATWG.HTML.Form.Data.File.MIMEType.html == "text/html")
-        #expect(WHATWG.HTML.Form.Data.File.MIMEType.json == "application/json")
-        #expect(WHATWG.HTML.Form.Data.File.MIMEType.pdf == "application/pdf")
-        #expect(WHATWG.HTML.Form.Data.File.MIMEType.jpeg == "image/jpeg")
-        #expect(WHATWG.HTML.Form.Data.File.MIMEType.png == "image/png")
-        #expect(
-            WHATWG.HTML.Form.Data.File.MIMEType.octetStream == "application/octet-stream"
-        )
-    }
-
     @Test func `File conforms to Sendable`() {
 
         func acceptSendable<T: Sendable>(_: T) {}

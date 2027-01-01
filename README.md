@@ -716,7 +716,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `WHATWG.HTML.Form.Data.Entry.List.Element` (typealias)
 - `WHATWG.HTML.Form.Data.Entry.List.Index` (typealias)
 - `WHATWG.HTML.Form.Data.File` (struct)
-- `WHATWG.HTML.Form.Data.File.MIMEType` (enum)
 - `WHATWG.HTML.Form.Data.Value` (enum)
 
 ### WHATWG_HTML_Named_Character_References
@@ -735,11 +734,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `WHATWG.HTML.Event.Stream.Event.Identifier` (struct)
 - `WHATWG.HTML.Event.Stream.Event.Name` (struct)
 - `WHATWG.HTML.Event.Stream.Event.Serializer` (struct)
-- `WHATWG.HTML.Event.Stream.Events` (struct)
-- `WHATWG.HTML.Event.Stream.Events.AsyncIterator` (typealias)
-- `WHATWG.HTML.Event.Stream.Events.Element` (typealias)
-- `WHATWG.HTML.Event.Stream.Events.Iterator` (struct)
-- `WHATWG.HTML.Event.Stream.Events.Iterator.Element` (typealias)
 - `WHATWG.HTML.Event.Stream.Parser` (struct)
 - `WHATWG.HTML.Event.Stream.Parser.Failure` (typealias)
 - `WHATWG.HTML.Event.Stream.Parser.Form` (enum)
