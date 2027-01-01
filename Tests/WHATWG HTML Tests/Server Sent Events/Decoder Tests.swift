@@ -1,9 +1,10 @@
+import Standard_Library_Extensions_Test_Support
 import Stream_Test_Support
 import Testing
 import WHATWG_HTML
 import WHATWG_HTML_Server_Sent_Events
 
-@Suite(.timeLimit(.minutes(1))) struct `Decoder Tests` {
+@Suite(.hang) struct `Decoder Tests` {
 
     typealias Event = WHATWG.HTML.Event.Stream.Event
     typealias Parser = WHATWG.HTML.Event.Stream.Parser
