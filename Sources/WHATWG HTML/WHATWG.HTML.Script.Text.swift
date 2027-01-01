@@ -1,3 +1,6 @@
+import ASCII
+public import Byte
+
 extension WHATWG.HTML.Script {
 
     @frozen public struct Text: Hashable {
@@ -19,12 +22,12 @@ extension WHATWG.HTML.Script {
                 self.rawValue = text
                 return
             }
-            self.rawValue = Self.escaping(text.utf8, lessThanSigns: lessThanSigns)
+            self.rawValue = Self.escaping(text.utf8.lazy.map(Byte.init(bitPattern:)), lessThanSigns: lessThanSigns)
         }
 
-        public init(lessThanSignsOnlyInLiterals utf8: [UInt8]) {
+        public init(lessThanSignsOnlyInLiterals utf8: [Byte]) {
             var lessThanSigns = 0
-            for byte in utf8 where byte == 0x3C {
+            for byte in utf8 where byte == ASCII.Code.lessThanSign.byte {
                 lessThanSigns += 1
             }
             guard lessThanSigns > 0 else {
@@ -64,12 +67,12 @@ extension WHATWG.HTML.Script.Text: ExpressibleByStringInterpolation {}
 
 extension WHATWG.HTML.Script.Text {
 
-    private static func escaping(_ utf8: some Swift.Collection<UInt8>, lessThanSigns: Int) -> String {
-        let escape: [UInt8] = [0x5C, 0x75, 0x30, 0x30, 0x33, 0x43]
-        var bytes: [UInt8] = []
+    private static func escaping(_ utf8: some Swift.Collection<Byte>, lessThanSigns: Int) -> String {
+        let escape = [Byte](utf8: #"\u003C"#)
+        var bytes: [Byte] = []
         bytes.reserveCapacity(utf8.count &+ lessThanSigns &* (escape.count &- 1))
         for byte in utf8 {
-            if byte == 0x3C {
+            if byte == ASCII.Code.lessThanSign.byte {
                 bytes.append(contentsOf: escape)
             } else {
                 bytes.append(byte)

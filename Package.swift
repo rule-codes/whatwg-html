@@ -86,6 +86,7 @@ let package = Package(
                 .product(name: "WHATWG", package: "whatwg-publications"),
                 .product(name: "Geometry", package: "geometry"),
                 .product(name: "ASCII", package: "ascii"),
+                .product(name: "Byte", package: "byte"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),

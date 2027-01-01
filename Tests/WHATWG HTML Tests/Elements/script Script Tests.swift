@@ -1,3 +1,4 @@
+import Byte
 import Standard_Library_Extensions_Test_Support
 import Testing
 import WHATWG_HTML
@@ -26,13 +27,13 @@ extension `script Script Tests` {
             let expected = text.replacing("<", with: "\\u003C")
 
             #expect(Text(lessThanSignsOnlyInLiterals: text).rawValue == expected)
-            #expect(Text(lessThanSignsOnlyInLiterals: Array(text.utf8)).rawValue == expected)
+            #expect(Text(lessThanSignsOnlyInLiterals: [Byte](utf8: text)).rawValue == expected)
             #expect(try Text(validating: expected).rawValue == expected)
         }
 
         @Test func `text without a less-than sign is kept by both ways of escaping`() {
             #expect(Text(lessThanSignsOnlyInLiterals: "a = 'é'").rawValue == "a = 'é'")
-            #expect(Text(lessThanSignsOnlyInLiterals: Array("a = 'é'".utf8)).rawValue == "a = 'é'")
+            #expect(Text(lessThanSignsOnlyInLiterals: [Byte](utf8: "a = 'é'")).rawValue == "a = 'é'")
         }
 
         @Test func `an end tag in any letter case is refused`() {
