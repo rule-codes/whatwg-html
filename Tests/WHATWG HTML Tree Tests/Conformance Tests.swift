@@ -10,7 +10,7 @@
 
     @Suite struct `Conformance Tests` {
 
-        @Test func `web-platform-tests: tree construction`() throws {
+        @Test(.tags(.`section tree-construction`, .`section parsing-html-fragments`)) func `web-platform-tests: tree construction`() throws {
             let folder = try #require(Bundle.module.resourceURL).appendingPathComponent("Fixtures/web-platform-tests")
             let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
                 .filter { $0.pathExtension == "dat" }
@@ -46,7 +46,7 @@
             "webkit02.dat: <select><button><selectedcontent></button><option>x<i>i<b>ib</i>b",
         ]
 
-        @Test(arguments: ["tests1", "tests2", "test-yahoo-jp"])
+        @Test(.tags(.`section determining-the-character-encoding`, .`section changing-the-encoding-while-parsing`), arguments: ["tests1", "tests2", "test-yahoo-jp"])
         func `html5lib-tests: encoding`(file: String) throws {
             let url = try #require(Bundle.module.resourceURL)
                 .appendingPathComponent("Fixtures/html5lib-tests/encoding/\(file).dat")
@@ -62,7 +62,7 @@
             #expect(count > 0)
         }
 
-        @Test(arguments: ["core", "injectmeta", "optionaltags", "options", "whitespace"])
+        @Test(.tags(.`section serialising-html-fragments`), arguments: ["core", "injectmeta", "optionaltags", "options", "whitespace"])
         func `html5lib-tests: serializer`(file: String) throws {
             let url = try #require(Bundle.module.resourceURL)
                 .appendingPathComponent("Fixtures/html5lib-tests/serializer/\(file).test")

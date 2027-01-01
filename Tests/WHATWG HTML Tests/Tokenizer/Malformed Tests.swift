@@ -18,7 +18,7 @@ import WHATWG_HTML_Tokenizer
         }
     }
 
-    @Test func `A malformed page still yields its tags`() {
+    @Test(.tags(.`section tokenization`)) func `A malformed page still yields its tags`() {
         let html = """
             <!DOCTYPE html>
             <html><head>
@@ -50,42 +50,42 @@ import WHATWG_HTML_Tokenizer
         #expect(tokens(html).last == .comment(" unclosed comment -- >"))
     }
 
-    @Test func `A title that is never closed holds the rest of the page as text`() {
+    @Test(.tags(.`section rcdata-state`)) func `A title that is never closed holds the rest of the page as text`() {
         #expect(tokens("<title>a<meta>") == [.start(Tag(name: "title")), .text("a<meta>")])
     }
 
-    @Test func `An unclosed quoted value runs to the end of the input and drops the tag`() {
+    @Test(.tags(.`section attribute-value-(double-quoted)-state`)) func `An unclosed quoted value runs to the end of the input and drops the tag`() {
         #expect(tokens(#"x<meta content="a>b"#) == [.text("x")])
     }
 
-    @Test func `A less-than sign that does not start a tag is text`() {
+    @Test(.tags(.`section tag-open-state`)) func `A less-than sign that does not start a tag is text`() {
         #expect(tokens("a < b <3 <") == [.text("a < b <3 <")])
     }
 
-    @Test func `An end tag without a name is dropped`() {
+    @Test(.tags(.`section end-tag-open-state`)) func `An end tag without a name is dropped`() {
         #expect(tokens("a</>b") == [.text("ab")])
     }
 
-    @Test func `An end tag that starts with a non-letter is a bogus comment`() {
+    @Test(.tags(.`section end-tag-open-state`, .`section bogus-comment-state`)) func `An end tag that starts with a non-letter is a bogus comment`() {
         #expect(tokens("</ x>") == [.comment(" x")])
     }
 
-    @Test func `A tag cut off by the end of the input is dropped`() {
+    @Test(.tags(.`section attribute-name-state`)) func `A tag cut off by the end of the input is dropped`() {
         #expect(tokens("text<a href") == [.text("text")])
     }
 
-    @Test func `NULL in text is kept, and in a tag name becomes the replacement character`() {
+    @Test(.tags(.`section data-state`, .`section tag-name-state`)) func `NULL in text is kept, and in a tag name becomes the replacement character`() {
         #expect(tokens("a\u{0}b") == [.text("a\u{0}b")])
         #expect(tokens("<a\u{0}>") == [.start(Tag(name: "a\u{FFFD}"))])
     }
 
-    @Test func `Invalid UTF-8 bytes become the replacement character`() {
+    @Test(.tags(.`section the-input-byte-stream`)) func `Invalid UTF-8 bytes become the replacement character`() {
         let bytes: [UInt8] = [0x3C, 0x70, 0x3E, 0xFF, 0x3C, 0x2F, 0x70, 0x3E]
         let expected: [Token] = [.start(Tag(name: "p")), .text("\u{FFFD}"), .end(Tag(name: "p"))]
         #expect(Array(WHATWG.HTML.Tokenizer(bytes)) == expected)
     }
 
-    @Test func `An empty input gives no tokens`() {
+    @Test(.tags(.`section data-state`)) func `An empty input gives no tokens`() {
         #expect(tokens("").isEmpty)
     }
 }

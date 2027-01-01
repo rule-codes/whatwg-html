@@ -7,7 +7,7 @@
 
     @Suite struct `WHATWG.HTML.Tree Tests` {
 
-        @Test func `a template made by hand gets its content once`() throws {
+        @Test(.tags(.`section the-template-element`)) func `a template made by hand gets its content once`() throws {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
             let template = try tree.forest.create(element: "template", in: document)
@@ -19,7 +19,7 @@
             #expect(tree.html(of: template) == "<template>x</template>")
         }
 
-        @Test func `only a template has content`() throws {
+        @Test(.tags(.`section the-template-element`)) func `only a template has content`() throws {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
             let element = try tree.forest.create(element: "div", in: document)

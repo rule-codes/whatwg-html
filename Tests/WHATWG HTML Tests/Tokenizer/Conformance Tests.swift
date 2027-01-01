@@ -5,10 +5,13 @@ import WHATWG_HTML_Tokenizer
 
 @Suite struct `Conformance Tests` {
 
-    @Test(arguments: [
-        "contentModelFlags", "domjs", "entities", "escapeFlag", "namedEntities", "numericEntities",
-        "pendingSpecChanges", "test1", "test2", "test3", "test4", "unicodeChars", "unicodeCharsProblematic",
-    ])
+    @Test(
+        .tags(.`section tokenization`, .`section parse-errors`),
+        arguments: [
+            "contentModelFlags", "domjs", "entities", "escapeFlag", "namedEntities", "numericEntities",
+            "pendingSpecChanges", "test1", "test2", "test3", "test4", "unicodeChars", "unicodeCharsProblematic",
+        ]
+    )
     func `html5lib-tests: tokens and parse errors`(file: String) throws {
         var failures: Set<String> = []
         for test in try cases(file) {

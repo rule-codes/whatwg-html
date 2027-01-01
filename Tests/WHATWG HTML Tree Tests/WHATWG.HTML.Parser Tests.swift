@@ -27,11 +27,12 @@
             return tree.html(in: fragment.node, scripting: scripting)
         }
 
-        @Test func `an empty document has html, head and body`() {
+        @Test(.tags(.`section the-before-html-insertion-mode`, .`section the-before-head-insertion-mode`, .`section the-after-head-insertion-mode`)) func `an empty document has html, head and body`()
+        {
             #expect(html("") == "<html><head></head><body></body></html>")
         }
 
-        @Test func `an end tag out of order moves the blocks it crosses under a copy of its element`() {
+        @Test(.tags(.`section parsing-main-inbody`)) func `an end tag out of order moves the blocks it crosses under a copy of its element`() {
             #expect(
                 html("<p>1<b>2<i>3</b>4</i>5</p>")
                     == "<html><head></head><body><p>1<b>2<i>3</i></b><i>4</i>5</p></body></html>"
@@ -42,14 +43,16 @@
             )
         }
 
-        @Test func `content that a table may not hold goes in front of the table`() {
+        @Test(.tags(.`section parsing-main-intable`, .`section parsing-main-intabletext`, .`section creating-and-inserting-nodes`))
+        func `content that a table may not hold goes in front of the table`() {
             #expect(
                 html("<table>a<tr>b<td>c</td></tr><p>d</table>")
                     == "<html><head></head><body>ab<p>d</p><table><tbody><tr><td>c</td></tr></tbody></table></body></html>"
             )
         }
 
-        @Test func `the content of a template is a fragment of its own in a document of its own`() throws {
+        @Test(.tags(.`section parsing-main-inhead`, .`section parsing-main-intemplate`, .`section the-template-element`))
+        func `the content of a template is a fragment of its own in a document of its own`() throws {
             let document = WHATWG.HTML.Parser().document("<body><template><td>x</td></template>")
             let template = try #require(document.tree.forest.elements(tagged: "template", in: document.node).first)
             let contents = try #require(document.tree.contents(of: template))
@@ -58,7 +61,7 @@
             #expect(document.tree.forest.document(of: contents) != document.node)
         }
 
-        @Test func `a frameset takes the place of a body without text`() {
+        @Test(.tags(.`section parsing-main-inbody`, .`section parsing-main-inframeset`, .`section parsing-main-afterframeset`)) func `a frameset takes the place of a body without text`() {
             #expect(
                 html("<p><frameset><frame src=a></frameset><noframes>x</noframes>")
                     == #"<html><head></head><frameset><frame src="a"></frameset><noframes>x</noframes></html>"#
@@ -66,7 +69,7 @@
             #expect(html("x<frameset>") == "<html><head></head><body>x</body></html>")
         }
 
-        @Test func `names in foreign content get the spelling of their vocabulary`() {
+        @Test(.tags(.`section creating-and-inserting-nodes`, .`section parsing-main-inforeign`)) func `names in foreign content get the spelling of their vocabulary`() {
             typealias Foreign = WHATWG.HTML.Parser.Foreign
             #expect(Foreign.element("foreignobject", in: .svg) == "foreignObject")
             #expect(Foreign.element("foreignobject", in: .mathml) == "foreignobject")
@@ -84,26 +87,29 @@
             #expect(link.name.namespace == .xlink)
         }
 
-        @Test func `a doctype token gives the mode without a tree`() {
+        @Test(.tags(.`section the-initial-insertion-mode`)) func `a doctype token gives the mode without a tree`() {
             typealias Doctype = WHATWG.HTML.Token.Doctype
             #expect(Doctype(name: "html").mode == .standard)
             #expect(Doctype(name: "html", forceQuirks: true).mode == .quirks)
         }
 
-        @Test(arguments: [
-            ("", WHATWG.DOM.Document.Mode.quirks),
-            ("<!DOCTYPE html>", .standard),
-            (#"<!DOCTYPE html SYSTEM "about:legacy-compat">"#, .standard),
-            (#"<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">"#, .quirks),
-            (
-                #"<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.01 transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">"#,
-                .limited
-            ),
-            (#"<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "">"#, .limited),
-            (#"<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "x">"#, .limited),
-            (#"<!DOCTYPE html PUBLIC "html">"#, .quirks),
-            ("<!DOCTYPE svg>", .quirks),
-        ])
+        @Test(
+            .tags(.`section the-initial-insertion-mode`),
+            arguments: [
+                ("", WHATWG.DOM.Document.Mode.quirks),
+                ("<!DOCTYPE html>", .standard),
+                (#"<!DOCTYPE html SYSTEM "about:legacy-compat">"#, .standard),
+                (#"<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">"#, .quirks),
+                (
+                    #"<!DOCTYPE html PUBLIC "-//w3c//dtd html 4.01 transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">"#,
+                    .limited
+                ),
+                (#"<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "">"#, .limited),
+                (#"<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "x">"#, .limited),
+                (#"<!DOCTYPE html PUBLIC "html">"#, .quirks),
+                ("<!DOCTYPE svg>", .quirks),
+            ]
+        )
         func `the doctype decides the mode`(doctype: String, mode: WHATWG.DOM.Document.Mode) {
             let document = WHATWG.HTML.Parser().document(doctype + "<p><table>")
             guard case .document(let properties) = document.tree.forest[document.node] else {
@@ -115,7 +121,7 @@
             #expect(isInside == (mode == .quirks))
         }
 
-        @Test func `SVG and MathML get their names, attributes and CDATA sections`() throws {
+        @Test(.tags(.`section creating-and-inserting-nodes`, .`section parsing-main-inforeign`)) func `SVG and MathML get their names, attributes and CDATA sections`() throws {
             let text = """
                 <svg viewbox="0 0 1 1" xlink:href=#a><foreignobject><p>x</p></foreignobject><![CDATA[a<b]]></svg>\
                 <math definitionurl=u><mi>y</mi></math><![CDATA[z]]>
@@ -133,7 +139,7 @@
             #expect(forest.attribute("href", in: .xlink, of: svg) == "#a")
         }
 
-        @Test func `a fragment is parsed as the content of its context`() throws {
+        @Test(.tags(.`section parsing-html-fragments`)) func `a fragment is parsed as the content of its context`() throws {
             let html = WHATWG.DOM.Namespace.html
             #expect(try fragment("<td>x", in: .init(local: "tr", namespace: html)) == "<td>x</td>")
             #expect(try fragment("<td>x", in: .init(local: "div", namespace: html)) == "x")
@@ -141,7 +147,7 @@
             #expect(try fragment("<![CDATA[x]]><g/>", in: .init(local: "svg", namespace: .svg)) == "x<g></g>")
         }
 
-        @Test func `a control belongs to the form that is open where it stands`() throws {
+        @Test(.tags(.`section creating-and-inserting-nodes`, .`section the-element-pointers`)) func `a control belongs to the form that is open where it stands`() throws {
             let text = """
                 <input id=a><form id=f><input id=b><p id=c><button id=d></button><input id=e form=g><img id=h form=g>\
                 <template><input id=i></template></form><input id=j>
@@ -154,7 +160,7 @@
             #expect(owned.allSatisfy { control in control.flatMap { document.forms[$0] } == form })
         }
 
-        @Test func `a control in a fragment does not belong to the form around its context`() throws {
+        @Test(.tags(.`section creating-and-inserting-nodes`, .`section parsing-html-fragments`)) func `a control in a fragment does not belong to the form around its context`() throws {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
             let form = try tree.forest.create(element: "form", in: document)
@@ -165,13 +171,13 @@
             #expect(fragment.forms.isEmpty)
         }
 
-        @Test func `a fragment in noscript is text with scripting and elements without`() throws {
+        @Test(.tags(.`section parsing-html-fragments`, .`section other-parsing-state-flags`)) func `a fragment in noscript is text with scripting and elements without`() throws {
             let name = WHATWG.DOM.Name(local: "noscript", namespace: .html)
             #expect(try fragment("<b>x", in: name, scripting: .enabled) == "&lt;b&gt;x")
             #expect(try fragment("<b>x", in: name) == "<b>x</b>")
         }
 
-        @Test func `an HTML integration point is read from the encoding of its context`() throws {
+        @Test(.tags(.`section tree-construction`, .`section parsing-html-fragments`)) func `an HTML integration point is read from the encoding of its context`() throws {
             var document = WHATWG.HTML.Parser().document(
                 "<math><annotation-xml encoding=text/html></annotation-xml></math>"
             )
@@ -182,7 +188,7 @@
             #expect(document.tree.html(in: fragment.node) == "<x>y</x>")
         }
 
-        @Test func `a fragment needs an element as context`() {
+        @Test(.tags(.`section parsing-html-fragments`)) func `a fragment needs an element as context`() {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
             #expect(throws: WHATWG.DOM.Error.notSupported) {
@@ -190,7 +196,7 @@
             }
         }
 
-        @Test func `noscript holds text with scripting and elements without`() throws {
+        @Test(.tags(.`section parsing-main-inbody`, .`section other-parsing-state-flags`)) func `noscript holds text with scripting and elements without`() throws {
             let text = "<body><noscript><p>x</noscript>"
             let enabled = WHATWG.HTML.Parser(scripting: .enabled).document(text)
             let disabled = WHATWG.HTML.Parser().document(text)
@@ -202,7 +208,7 @@
             )
         }
 
-        @Test func `parse errors are recorded only when asked for`() {
+        @Test(.tags(.`section parse-errors`)) func `parse errors are recorded only when asked for`() {
             let text = "<!DOCTYPE html>\r\n<p a a>&amp<div/></b>"
             #expect(WHATWG.HTML.Parser().document(text).faults.isEmpty)
             #expect(
@@ -216,7 +222,7 @@
             )
         }
 
-        @Test func `a control belongs to the form that was open, also where the form does not hold it`() throws {
+        @Test(.tags(.`section creating-and-inserting-nodes`, .`section the-element-pointers`)) func `a control belongs to the form that was open, also where the form does not hold it`() throws {
             let text = "<table><form><tr><td><input><input form=x><p></table><template><input></template><button>"
             let document = WHATWG.HTML.Parser().document(text)
             let forest = document.tree.forest
@@ -227,7 +233,7 @@
             #expect(document.forms == [inputs[0]: form, button: form])
         }
 
-        @Test func `a control in a fragment does not belong to a form outside it`() throws {
+        @Test(.tags(.`section creating-and-inserting-nodes`, .`section parsing-html-fragments`)) func `a control in a fragment does not belong to a form outside it`() throws {
             var tree = WHATWG.HTML.Tree()
             let document = tree.forest.create(WHATWG.DOM.Document(.html))
             let form = try tree.forest.create(WHATWG.DOM.Name(local: "form", namespace: .html), in: document)
@@ -258,7 +264,7 @@
             return (document.encoding, title.flatMap { document.tree.forest.text(of: $0) })
         }
 
-        @Test func `the encoding is the byte order mark's, the transport's, the declared or the fallback`() {
+        @Test(.tags(.`section determining-the-character-encoding`)) func `the encoding is the byte order mark's, the transport's, the declared or the fallback`() {
             let meta = "<meta charset=iso-8859-2>"
             #expect(document("\u{EF}\u{BB}\u{BF}\(meta)<title>\u{C3}\u{A9}", .windows1251) == (.utf8, "é"))
             #expect(document("\(meta)<title>\u{E9}", .windows1251) == (.windows1251, "й"))
@@ -267,18 +273,18 @@
             #expect(document("<title>\u{C3}\u{A9}", fallback: .utf8) == (.utf8, "é"))
         }
 
-        @Test func `an XML declaration and a pragma declare an encoding`() {
+        @Test(.tags(.`section determining-the-character-encoding`)) func `an XML declaration and a pragma declare an encoding`() {
             #expect(document("<?xml version='1.0' encoding='utf-8'?><title>\u{C3}\u{A9}") == (.utf8, "é"))
             let pragma = "<meta http-equiv=Content-Type content='text/html; charset=utf-16'>"
             #expect(document("\(pragma)<title>\u{C3}\u{A9}") == (.utf8, "é"))
         }
 
-        @Test func `an encoding declared past the first 1024 bytes starts the parse again`() {
+        @Test(.tags(.`section changing-the-encoding-while-parsing`)) func `an encoding declared past the first 1024 bytes starts the parse again`() {
             let comment = "<!--\(String(repeating: "x", count: 2000))-->"
             #expect(document("<title>\u{C3}\u{A9}</title>\(comment)<meta charset=utf-8>") == (.utf8, "é"))
         }
 
-        @Test func `Japanese text is read`() {
+        @Test(.tags(.`section the-input-byte-stream`, .`section determining-the-character-encoding`)) func `Japanese text is read`() {
             #expect(document("<meta charset=shift_jis><title>\u{93}\u{FA}\u{96}\u{7B}") == (.shift_jis, "日本"))
         }
     }
