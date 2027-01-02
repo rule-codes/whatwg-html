@@ -40,6 +40,10 @@ let package = Package(
             name: "WHATWG HTML Tree",
             targets: ["WHATWG HTML Tree"]
         ),
+        .library(
+            name: "WHATWG HTML Test Support",
+            targets: ["WHATWG HTML Test Support"]
+        ),
     ],
     traits: [
         .trait(
@@ -165,6 +169,14 @@ let package = Package(
                 ),
             ]
         ),
+        .target(
+            name: "WHATWG HTML Test Support",
+            dependencies: [
+                .target(name: "WHATWG HTML"),
+                .target(name: "WHATWG HTML Tokenizer"),
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "WHATWG HTML Tree Tests",
             dependencies: [
@@ -204,6 +216,7 @@ let package = Package(
                 .target(name: "WHATWG HTML Server Sent Events"),
                 .target(name: "WHATWG HTML Cross Origin Opener Policy"),
                 .target(name: "WHATWG HTML Tokenizer"),
+                .target(name: "WHATWG HTML Test Support"),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "IETF RFC 2045", package: "ietf-rfc-2045"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
