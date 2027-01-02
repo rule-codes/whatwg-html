@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Ruby.Element.tag == "ruby")
         #expect(WHATWG.HTML.Ruby.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.Ruby.Element.content.model == .elements(["rt", "rp"], categories: [.phrasing]))
+        #expect(WHATWG.HTML.Ruby.Element() == .init())
     }
 }

@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.HeadingGroup.Element.tag == "hgroup")
         #expect(WHATWG.HTML.HeadingGroup.Element.categories == [.flow, .heading, .palpable])
         #expect(WHATWG.HTML.HeadingGroup.Element.content.model == .elements(["p", "h1", "h2", "h3", "h4", "h5", "h6"], categories: [.`script-supporting`]))
+        #expect(WHATWG.HTML.HeadingGroup.Element() == .init())
     }
 }

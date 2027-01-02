@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.H6.Element.tag == "h6")
         #expect(WHATWG.HTML.H6.Element.categories == [.flow, .heading, .palpable])
         #expect(WHATWG.HTML.H6.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.H6.Element() == .init())
     }
 }

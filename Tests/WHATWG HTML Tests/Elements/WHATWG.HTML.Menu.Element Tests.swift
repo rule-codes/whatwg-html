@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Menu.Element.tag == "menu")
         #expect(WHATWG.HTML.Menu.Element.categories == [.flow])
         #expect(WHATWG.HTML.Menu.Element.content.model == .elements(["li"], categories: [.`script-supporting`]))
+        #expect(WHATWG.HTML.Menu.Element() == .init())
     }
 }

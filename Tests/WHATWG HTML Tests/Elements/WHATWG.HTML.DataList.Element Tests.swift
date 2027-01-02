@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.DataList.Element.tag == "datalist")
         #expect(WHATWG.HTML.DataList.Element.categories == [.flow, .phrasing])
         #expect(WHATWG.HTML.DataList.Element.content.model == .elements(["option"], categories: [.phrasing, .`script-supporting`]))
+        #expect(WHATWG.HTML.DataList.Element() == .init())
     }
 }

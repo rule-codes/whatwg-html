@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.BR.Element.tag == "br")
         #expect(WHATWG.HTML.BR.Element.categories == [.flow, .phrasing])
         #expect(WHATWG.HTML.BR.Element.content.model == .nothing)
+        #expect(WHATWG.HTML.BR.Element() == .init())
     }
 }

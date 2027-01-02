@@ -12,5 +12,6 @@ import WHATWG_HTML
     @available(*, deprecated)
     @Test func `big says what it lets in`() {
         #expect(WHATWG.HTML.Big.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.Big.Element() == .init())
     }
 }

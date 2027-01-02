@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Legend.Element.tag == "legend")
         #expect(WHATWG.HTML.Legend.Element.categories.isEmpty)
         #expect(WHATWG.HTML.Legend.Element.content.model == .categories([.phrasing, .heading]))
+        #expect(WHATWG.HTML.Legend.Element() == .init())
     }
 }

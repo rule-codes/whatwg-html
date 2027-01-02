@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.ContentSpan.Element.tag == "span")
         #expect(WHATWG.HTML.ContentSpan.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.ContentSpan.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.ContentSpan.Element() == .init())
     }
 }

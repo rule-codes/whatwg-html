@@ -12,5 +12,6 @@ import WHATWG_HTML
     @available(*, deprecated)
     @Test func `plaintext says what it lets in`() {
         #expect(WHATWG.HTML.PlainText.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.PlainText.Element() == .init())
     }
 }

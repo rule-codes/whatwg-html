@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.RubyText.Element.tag == "rt")
         #expect(WHATWG.HTML.RubyText.Element.categories.isEmpty)
         #expect(WHATWG.HTML.RubyText.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.RubyText.Element() == .init())
     }
 }

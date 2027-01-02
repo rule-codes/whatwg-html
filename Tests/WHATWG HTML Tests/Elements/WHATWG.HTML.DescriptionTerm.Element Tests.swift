@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.DescriptionTerm.Element.tag == "dt")
         #expect(WHATWG.HTML.DescriptionTerm.Element.categories.isEmpty)
         #expect(WHATWG.HTML.DescriptionTerm.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.DescriptionTerm.Element() == .init())
     }
 }

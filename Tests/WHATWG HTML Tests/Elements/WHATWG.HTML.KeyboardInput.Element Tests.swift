@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.KeyboardInput.Element.tag == "kbd")
         #expect(WHATWG.HTML.KeyboardInput.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.KeyboardInput.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.KeyboardInput.Element() == .init())
     }
 }

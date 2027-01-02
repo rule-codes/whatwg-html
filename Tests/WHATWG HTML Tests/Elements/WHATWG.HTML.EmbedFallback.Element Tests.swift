@@ -12,5 +12,6 @@ import WHATWG_HTML
     @available(*, deprecated)
     @Test func `noembed says what it lets in`() {
         #expect(WHATWG.HTML.EmbedFallback.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.EmbedFallback.Element() == .init())
     }
 }

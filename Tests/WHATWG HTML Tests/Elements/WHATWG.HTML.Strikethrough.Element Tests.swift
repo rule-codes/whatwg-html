@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Strikethrough.Element.tag == "s")
         #expect(WHATWG.HTML.Strikethrough.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.Strikethrough.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.Strikethrough.Element() == .init())
     }
 }

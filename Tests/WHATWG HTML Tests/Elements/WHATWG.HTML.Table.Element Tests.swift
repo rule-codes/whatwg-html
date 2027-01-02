@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Table.Element.tag == "table")
         #expect(WHATWG.HTML.Table.Element.categories == [.flow, .palpable])
         #expect(WHATWG.HTML.Table.Element.content.model == .elements(["caption", "colgroup", "thead", "tbody", "tr", "tfoot"], categories: [.`script-supporting`]))
+        #expect(WHATWG.HTML.Table.Element() == .init())
     }
 }

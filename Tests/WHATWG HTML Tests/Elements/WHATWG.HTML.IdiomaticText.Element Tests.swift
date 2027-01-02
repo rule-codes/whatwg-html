@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.IdiomaticText.Element.tag == "i")
         #expect(WHATWG.HTML.IdiomaticText.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.IdiomaticText.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.IdiomaticText.Element() == .init())
     }
 }

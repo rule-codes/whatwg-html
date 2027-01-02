@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.LineBreakOpportunity.Element.tag == "wbr")
         #expect(WHATWG.HTML.LineBreakOpportunity.Element.categories == [.flow, .phrasing])
         #expect(WHATWG.HTML.LineBreakOpportunity.Element.content.model == .nothing)
+        #expect(WHATWG.HTML.LineBreakOpportunity.Element() == .init())
     }
 }

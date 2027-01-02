@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Superscript.Element.tag == "sup")
         #expect(WHATWG.HTML.Superscript.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.Superscript.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.Superscript.Element() == .init())
     }
 }

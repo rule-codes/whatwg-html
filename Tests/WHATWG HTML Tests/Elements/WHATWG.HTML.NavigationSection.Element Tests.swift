@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.NavigationSection.Element.tag == "nav")
         #expect(WHATWG.HTML.NavigationSection.Element.categories == [.flow, .sectioning, .palpable])
         #expect(WHATWG.HTML.NavigationSection.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.NavigationSection.Element() == .init())
     }
 }

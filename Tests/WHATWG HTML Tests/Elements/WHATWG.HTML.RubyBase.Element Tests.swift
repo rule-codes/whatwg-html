@@ -10,5 +10,6 @@ import WHATWG_HTML
 
     @Test func `rb says what it lets in`() {
         #expect(WHATWG.HTML.RubyBase.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.RubyBase.Element() == .init())
     }
 }

@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.StrongImportance.Element.tag == "strong")
         #expect(WHATWG.HTML.StrongImportance.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.StrongImportance.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.StrongImportance.Element() == .init())
     }
 }

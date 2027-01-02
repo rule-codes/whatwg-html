@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Title.Element.tag == "title")
         #expect(WHATWG.HTML.Title.Element.categories == [.metadata])
         #expect(WHATWG.HTML.Title.Element.content.model == .text)
+        #expect(WHATWG.HTML.Title.Element() == .init())
     }
 }

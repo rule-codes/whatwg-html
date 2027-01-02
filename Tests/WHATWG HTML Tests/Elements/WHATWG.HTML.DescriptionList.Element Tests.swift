@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.DescriptionList.Element.tag == "dl")
         #expect(WHATWG.HTML.DescriptionList.Element.categories == [.flow])
         #expect(WHATWG.HTML.DescriptionList.Element.content.model == .elements(["dt", "dd", "div"], categories: [.`script-supporting`]))
+        #expect(WHATWG.HTML.DescriptionList.Element() == .init())
     }
 }

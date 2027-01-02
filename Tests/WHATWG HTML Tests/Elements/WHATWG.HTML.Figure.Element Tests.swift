@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Figure.Element.tag == "figure")
         #expect(WHATWG.HTML.Figure.Element.categories == [.flow, .palpable])
         #expect(WHATWG.HTML.Figure.Element.content.model == .elements(["figcaption"], categories: [.flow]))
+        #expect(WHATWG.HTML.Figure.Element() == .init())
     }
 }

@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Samp.Element.tag == "samp")
         #expect(WHATWG.HTML.Samp.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.Samp.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.Samp.Element() == .init())
     }
 }

@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Noscript.Element.tag == "noscript")
         #expect(WHATWG.HTML.Noscript.Element.categories == [.metadata, .flow, .phrasing])
         #expect(WHATWG.HTML.Noscript.Element.content.model == .transparent)
+        #expect(WHATWG.HTML.Noscript.Element() == .init())
     }
 }

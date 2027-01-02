@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.RubyParenthesis.Element.tag == "rp")
         #expect(WHATWG.HTML.RubyParenthesis.Element.categories.isEmpty)
         #expect(WHATWG.HTML.RubyParenthesis.Element.content.model == .text)
+        #expect(WHATWG.HTML.RubyParenthesis.Element() == .init())
     }
 }

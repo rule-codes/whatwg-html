@@ -12,5 +12,6 @@ import WHATWG_HTML
     @available(*, deprecated)
     @Test func `noframes says what it lets in`() {
         #expect(WHATWG.HTML.FrameFallback.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.FrameFallback.Element() == .init())
     }
 }

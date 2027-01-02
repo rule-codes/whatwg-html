@@ -10,5 +10,6 @@ import WHATWG_HTML
 
     @Test func `rtc says what it lets in`() {
         #expect(WHATWG.HTML.RubyTextContainer.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.RubyTextContainer.Element() == .init())
     }
 }

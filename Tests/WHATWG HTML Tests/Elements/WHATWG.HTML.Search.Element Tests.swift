@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Search.Element.tag == "search")
         #expect(WHATWG.HTML.Search.Element.categories == [.flow, .palpable])
         #expect(WHATWG.HTML.Search.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.Search.Element() == .init())
     }
 }

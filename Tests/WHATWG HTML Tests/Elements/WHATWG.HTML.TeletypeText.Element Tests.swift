@@ -10,5 +10,6 @@ import WHATWG_HTML
 
     @Test func `tt says what it lets in`() {
         #expect(WHATWG.HTML.TeletypeText.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.TeletypeText.Element() == .init())
     }
 }

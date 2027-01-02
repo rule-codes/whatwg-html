@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Cite.Element.tag == "cite")
         #expect(WHATWG.HTML.Cite.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.Cite.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.Cite.Element() == .init())
     }
 }

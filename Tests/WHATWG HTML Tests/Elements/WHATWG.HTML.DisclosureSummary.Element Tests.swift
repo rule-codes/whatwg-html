@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.DisclosureSummary.Element.tag == "summary")
         #expect(WHATWG.HTML.DisclosureSummary.Element.categories.isEmpty)
         #expect(WHATWG.HTML.DisclosureSummary.Element.content.model == .categories([.phrasing, .heading]))
+        #expect(WHATWG.HTML.DisclosureSummary.Element() == .init())
     }
 }

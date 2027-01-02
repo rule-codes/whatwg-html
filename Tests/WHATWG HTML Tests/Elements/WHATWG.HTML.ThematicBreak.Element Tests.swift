@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.ThematicBreak.Element.tag == "hr")
         #expect(WHATWG.HTML.ThematicBreak.Element.categories == [.flow])
         #expect(WHATWG.HTML.ThematicBreak.Element.content.model == .nothing)
+        #expect(WHATWG.HTML.ThematicBreak.Element() == .init())
     }
 }

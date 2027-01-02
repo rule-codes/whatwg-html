@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.ContentDivision.Element.tag == "div")
         #expect(WHATWG.HTML.ContentDivision.Element.categories == [.flow, .palpable])
         #expect(WHATWG.HTML.ContentDivision.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.ContentDivision.Element() == .init())
     }
 }

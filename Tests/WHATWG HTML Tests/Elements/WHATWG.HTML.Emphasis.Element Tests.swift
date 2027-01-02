@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Emphasis.Element.tag == "em")
         #expect(WHATWG.HTML.Emphasis.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.Emphasis.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.Emphasis.Element() == .init())
     }
 }

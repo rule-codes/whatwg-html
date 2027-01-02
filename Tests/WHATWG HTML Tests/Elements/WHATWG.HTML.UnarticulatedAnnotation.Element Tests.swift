@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.UnarticulatedAnnotation.Element.tag == "u")
         #expect(WHATWG.HTML.UnarticulatedAnnotation.Element.categories == [.flow, .phrasing, .palpable])
         #expect(WHATWG.HTML.UnarticulatedAnnotation.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.UnarticulatedAnnotation.Element() == .init())
     }
 }

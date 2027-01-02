@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.TableFoot.Element.tag == "tfoot")
         #expect(WHATWG.HTML.TableFoot.Element.categories.isEmpty)
         #expect(WHATWG.HTML.TableFoot.Element.content.model == .elements(["tr"], categories: [.`script-supporting`]))
+        #expect(WHATWG.HTML.TableFoot.Element() == .init())
     }
 }

@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Picture.Element.tag == "picture")
         #expect(WHATWG.HTML.Picture.Element.categories == [.flow, .phrasing, .embedded, .palpable])
         #expect(WHATWG.HTML.Picture.Element.content.model == .elements(["source", "img"], categories: [.`script-supporting`]))
+        #expect(WHATWG.HTML.Picture.Element() == .init())
     }
 }

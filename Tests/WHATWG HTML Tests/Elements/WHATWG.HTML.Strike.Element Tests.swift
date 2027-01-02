@@ -12,5 +12,6 @@ import WHATWG_HTML
     @available(*, deprecated)
     @Test func `strike says what it lets in`() {
         #expect(WHATWG.HTML.Strike.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.Strike.Element() == .init())
     }
 }

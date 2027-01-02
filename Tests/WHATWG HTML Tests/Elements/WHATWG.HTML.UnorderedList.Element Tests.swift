@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.UnorderedList.Element.tag == "ul")
         #expect(WHATWG.HTML.UnorderedList.Element.categories == [.flow])
         #expect(WHATWG.HTML.UnorderedList.Element.content.model == .elements(["li"], categories: [.`script-supporting`]))
+        #expect(WHATWG.HTML.UnorderedList.Element() == .init())
     }
 }

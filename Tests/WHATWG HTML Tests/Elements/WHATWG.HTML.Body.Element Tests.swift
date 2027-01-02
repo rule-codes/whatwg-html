@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Body.Element.tag == "body")
         #expect(WHATWG.HTML.Body.Element.categories.isEmpty)
         #expect(WHATWG.HTML.Body.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.Body.Element() == .init())
     }
 }

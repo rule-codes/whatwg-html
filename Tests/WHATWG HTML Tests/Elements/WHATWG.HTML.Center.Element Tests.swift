@@ -10,5 +10,6 @@ import WHATWG_HTML
 
     @Test func `center says what it lets in`() {
         #expect(WHATWG.HTML.Center.Element.content.model == .categories([.flow]))
+        #expect(WHATWG.HTML.Center.Element() == .init())
     }
 }

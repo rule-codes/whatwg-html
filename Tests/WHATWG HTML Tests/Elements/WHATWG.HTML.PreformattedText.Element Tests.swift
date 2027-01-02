@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.PreformattedText.Element.tag == "pre")
         #expect(WHATWG.HTML.PreformattedText.Element.categories == [.flow, .palpable])
         #expect(WHATWG.HTML.PreformattedText.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.PreformattedText.Element() == .init())
     }
 }

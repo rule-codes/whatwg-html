@@ -7,5 +7,6 @@ import WHATWG_HTML
         #expect(WHATWG.HTML.Paragraph.Element.tag == "p")
         #expect(WHATWG.HTML.Paragraph.Element.categories == [.flow, .palpable])
         #expect(WHATWG.HTML.Paragraph.Element.content.model == .categories([.phrasing]))
+        #expect(WHATWG.HTML.Paragraph.Element() == .init())
     }
 }
