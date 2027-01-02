@@ -5,7 +5,7 @@ enum `Name Tests` {}
 
 extension `Name Tests` {
     @Suite struct `Name Test` {
-        @Test func `Name attribute should be name`() {
+        @Test(.tags(.`section naming-form-controls:-the-name-attribute`)) func `Name attribute should be name`() {
             #expect(WHATWG.HTML.Name.Attribute.attribute == "name")
         }
     }

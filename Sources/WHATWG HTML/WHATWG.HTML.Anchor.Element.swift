@@ -5,9 +5,6 @@ extension WHATWG.HTML.Anchor {
     // UNFROZEN: an element's attributes; the standard adds attributes
     @Memberwise
     public struct Element: WHATWG.HTML.Element {
-
-        public var attributionsrc: WHATWG.HTML.AttributionSrc.Attribute?
-
         public var download: WHATWG.HTML.Download.Attribute?
 
         public var href: WHATWG.HTML.Href.Attribute?

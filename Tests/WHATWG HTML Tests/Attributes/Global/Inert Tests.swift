@@ -10,7 +10,7 @@ enum `Inert Tests` {}
 
 extension `Inert Tests` {
     @Suite struct `Inert Test` {
-        @Test func `Inert attribute should be inert`() {
+        @Test(.tags(.`section the-inert-attribute`)) func `Inert attribute should be inert`() {
             #expect(WHATWG.HTML.Inert.Attribute.attribute == "inert")
         }
     }

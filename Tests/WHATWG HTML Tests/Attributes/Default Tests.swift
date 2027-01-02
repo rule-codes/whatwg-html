@@ -5,7 +5,7 @@ enum `Default Tests` {}
 
 extension `Default Tests` {
     @Suite struct `Default Test` {
-        @Test func `Default attribute should be default`() {
+        @Test(.tags(.`section the-track-element`)) func `Default attribute should be default`() {
             #expect(WHATWG.HTML.Default.Attribute.attribute == "default")
         }
     }

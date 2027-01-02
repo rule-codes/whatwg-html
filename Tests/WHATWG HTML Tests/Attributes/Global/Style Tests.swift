@@ -10,7 +10,7 @@ enum `Style Tests` {}
 
 extension `Style Tests` {
     @Suite struct `WHATWG.HTML.Style.Attribute Test` {
-        @Test func `WHATWG.HTML.Style.Attribute attribute should be style`() {
+        @Test(.tags(.`section the-style-attribute`)) func `WHATWG.HTML.Style.Attribute attribute should be style`() {
             #expect(WHATWG.HTML.Style.Attribute.attribute == "style")
         }
 
@@ -29,7 +29,7 @@ extension `Style Tests` {
             #expect(style.rawValue == "background-color: blue;")
         }
 
-        @Test func `WHATWG.HTML.Style.Attribute should support dictionary-based initialization`() {
+        @Test(.tags(.`section the-style-attribute`)) func `WHATWG.HTML.Style.Attribute should support dictionary-based initialization`() {
             let style = WHATWG.HTML.Style.Attribute(["color": "red", "font-size": "14px"])
 
             #expect(style.description.contains("color: red"))

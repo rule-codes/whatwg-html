@@ -10,7 +10,7 @@ enum `Slot Tests` {}
 
 extension `Slot Tests` {
     @Suite struct `Slot Test` {
-        @Test func `Slot attribute should be slot`() {
+        @Test(.tags(.`section global-attributes`)) func `Slot attribute should be slot`() {
             #expect(WHATWG.HTML.Slot.Attribute.attribute == "slot")
         }
 

@@ -7,11 +7,11 @@ enum `ScriptType Tests` {}
 
 extension `ScriptType Tests` {
     @Suite struct `ScriptType Test` {
-        @Test func `ScriptType attribute should be type`() {
+        @Test(.tags(.`section the-script-element`)) func `ScriptType attribute should be type`() {
             #expect(ScriptTypeAttribute.attribute == "type")
         }
 
-        @Test func `ScriptType should have predefined values`() {
+        @Test(.tags(.`section the-script-element`)) func `ScriptType should have predefined values`() {
             #expect(ScriptTypeAttribute.module.rawValue == "module")
             #expect(ScriptTypeAttribute.importmap.rawValue == "importmap")
             #expect(ScriptTypeAttribute.speculationrules.rawValue == "speculationrules")

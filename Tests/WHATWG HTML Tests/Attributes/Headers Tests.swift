@@ -5,7 +5,7 @@ enum `Headers Tests` {}
 
 extension `Headers Tests` {
     @Suite struct `Headers Test` {
-        @Test func `Headers attribute should be headers`() {
+        @Test(.tags(.`section attributes-common-to-td-and-th-elements`)) func `Headers attribute should be headers`() {
             #expect(WHATWG.HTML.Headers.Attribute.attribute == "headers")
         }
 

@@ -5,11 +5,11 @@ enum `Target Tests` {}
 
 extension `Target Tests` {
     @Suite struct `Target Test` {
-        @Test func `Target attribute should be target`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Target attribute should be target`() {
             #expect(WHATWG.HTML.Target.Attribute.attribute == "target")
         }
 
-        @Test func `Target convenience properties`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Target convenience properties`() {
             #expect(WHATWG.HTML.Target.Attribute.`self`.rawValue == "_self")
             #expect(WHATWG.HTML.Target.Attribute.blank.rawValue == "_blank")
             #expect(WHATWG.HTML.Target.Attribute.parent.rawValue == "_parent")

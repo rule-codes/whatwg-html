@@ -19,9 +19,6 @@ extension WHATWG.HTML.Max.Attribute {
     @inlinable public static var attribute: String { "max" }
 }
 
-extension WHATWG.HTML.Max.Attribute {
-}
-
 extension WHATWG.HTML.Max.Attribute: ExpressibleByIntegerLiteral {
     public init(integerLiteral value: IntegerLiteralType) { self.rawValue = String(value) }
 }

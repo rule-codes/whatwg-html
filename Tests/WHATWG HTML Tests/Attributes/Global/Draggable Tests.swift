@@ -17,11 +17,12 @@ extension `Draggable Tests` {
             #expect(off == .false)
         }
 
-        @Test func `Draggable attribute should be draggable`() {
+        @Test(.tags(.`section the-draggable-attribute`)) func `Draggable attribute should be draggable`() {
             #expect(WHATWG.HTML.Draggable.Attribute.attribute == "draggable")
         }
 
         @Test(
+            .tags(.`section the-draggable-attribute`),
             arguments: WHATWG.HTML.Draggable.Attribute.allCases
         )
         func `Draggable cases description should match the spec`(draggable: WHATWG.HTML.Draggable.Attribute) {
@@ -33,19 +34,20 @@ extension `Draggable Tests` {
             }
         }
 
-        @Test func `Draggable should conform to CaseIterable`() {
+        @Test(.tags(.`section the-draggable-attribute`)) func `Draggable should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Draggable.Attribute.allCases.count == 3)
             #expect(WHATWG.HTML.Draggable.Attribute.allCases.contains(.true))
             #expect(WHATWG.HTML.Draggable.Attribute.allCases.contains(.false))
             #expect(WHATWG.HTML.Draggable.Attribute.allCases.contains(.auto))
         }
 
-        @Test(arguments: WHATWG.HTML.Draggable.Attribute.allCases)
+        @Test(.tags(.`section the-draggable-attribute`), arguments: WHATWG.HTML.Draggable.Attribute.allCases)
         func `Draggable rawValue should match description`(draggable: WHATWG.HTML.Draggable.Attribute) {
             #expect(draggable.rawValue == draggable.description)
         }
 
         @Test(
+            .tags(.`section the-draggable-attribute`),
             arguments: [
                 ("true", WHATWG.HTML.Draggable.Attribute.true),
                 ("false", WHATWG.HTML.Draggable.Attribute.false),

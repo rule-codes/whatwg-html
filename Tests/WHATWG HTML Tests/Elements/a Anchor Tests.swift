@@ -58,12 +58,6 @@ import WHATWG_HTML
         #expect(anchor.referrerpolicy == policy)
     }
 
-    @Test func `Anchor with attribution source`() {
-        let attributionsrc = WHATWG.HTML.AttributionSrc.Attribute()
-        let anchor = WHATWG.HTML.Anchor.Element(attributionsrc: attributionsrc)
-        #expect(anchor.attributionsrc == attributionsrc)
-    }
-
     @Test func `Complete anchor configuration`() {
         let href = WHATWG.HTML.Href.Attribute("https://example.com")
         let target = WHATWG.HTML.Target.Attribute.blank
@@ -72,10 +66,8 @@ import WHATWG_HTML
         let hreflang = WHATWG.HTML.Hreflang.Attribute("en")
         let ping = WHATWG.HTML.Ping.Attribute("https://analytics.example.com/ping")
         let referrerpolicy = WHATWG.HTML.ReferrerPolicy.Attribute.noReferrer
-        let attributionsrc = WHATWG.HTML.AttributionSrc.Attribute()
 
         let anchor = WHATWG.HTML.Anchor.Element(
-            attributionsrc: attributionsrc,
             download: download,
             href: href,
             hreflang: hreflang,
@@ -85,7 +77,6 @@ import WHATWG_HTML
             target: target
         )
 
-        #expect(anchor.attributionsrc == attributionsrc)
         #expect(anchor.download == download)
         #expect(anchor.href == href)
         #expect(anchor.hreflang == hreflang)

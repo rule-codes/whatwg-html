@@ -5,7 +5,7 @@ enum `Face Tests` {}
 
 extension `Face Tests` {
     @Suite struct `Face Test` {
-        @Test func `Face attribute should be face`() {
+        @Test(.tags(.`section non-conforming-features`)) func `Face attribute should be face`() {
             #expect(WHATWG.HTML.Face.Attribute.attribute == "face")
         }
     }

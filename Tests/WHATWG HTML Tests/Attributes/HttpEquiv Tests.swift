@@ -5,11 +5,11 @@ enum `HttpEquiv Tests` {}
 
 extension `HttpEquiv Tests` {
     @Suite struct `HttpEquiv Test` {
-        @Test func `HttpEquiv attribute should be http-equiv`() {
+        @Test(.tags(.`section pragma-directives`)) func `HttpEquiv attribute should be http-equiv`() {
             #expect(WHATWG.HTML.HttpEquiv.Attribute.attribute == "http-equiv")
         }
 
-        @Test func `HttpEquiv convenience properties`() {
+        @Test(.tags(.`section pragma-directives`)) func `HttpEquiv convenience properties`() {
             #expect(
                 WHATWG.HTML.HttpEquiv.Attribute.contentSecurityPolicy.rawValue
                     == "content-security-policy"

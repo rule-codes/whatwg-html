@@ -5,7 +5,7 @@ enum `Cols Tests` {}
 
 extension `Cols Tests` {
     @Suite struct `Cols Test` {
-        @Test func `Cols attribute should be cols`() {
+        @Test(.tags(.`section the-textarea-element`)) func `Cols attribute should be cols`() {
             #expect(WHATWG.HTML.Cols.Attribute.attribute == "cols")
         }
     }

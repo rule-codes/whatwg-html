@@ -5,7 +5,7 @@ enum `Poster Tests` {}
 
 extension `Poster Tests` {
     @Suite struct `Poster Test` {
-        @Test func `Poster attribute should be poster`() {
+        @Test(.tags(.`section the-video-element`)) func `Poster attribute should be poster`() {
             #expect(WHATWG.HTML.Poster.Attribute.attribute == "poster")
         }
     }

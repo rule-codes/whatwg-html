@@ -5,7 +5,7 @@ enum `Loop Tests` {}
 
 extension `Loop Tests` {
     @Suite struct `Loop Test` {
-        @Test func `Loop attribute should be loop`() {
+        @Test(.tags(.`section offsets-into-the-media-resource`)) func `Loop attribute should be loop`() {
             #expect(WHATWG.HTML.Loop.Attribute.attribute == "loop")
         }
     }

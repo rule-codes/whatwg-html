@@ -5,7 +5,7 @@ enum `Reversed Tests` {}
 
 extension `Reversed Tests` {
     @Suite struct `Reversed Test` {
-        @Test func `Reversed attribute should be reversed`() {
+        @Test(.tags(.`section the-ol-element`)) func `Reversed attribute should be reversed`() {
             #expect(WHATWG.HTML.Reversed.Attribute.attribute == "reversed")
         }
     }

@@ -17,11 +17,12 @@ extension `Contenteditable Tests` {
             #expect(off == .false)
         }
 
-        @Test func `Contenteditable attribute should be contenteditable`() {
+        @Test(.tags(.`section contenteditable`)) func `Contenteditable attribute should be contenteditable`() {
             #expect(WHATWG.HTML.Contenteditable.Attribute.attribute == "contenteditable")
         }
 
         @Test(
+            .tags(.`section contenteditable`),
             arguments: WHATWG.HTML.Contenteditable.Attribute.allCases
         ) func `Contenteditable cases description should match the spec`(contenteditable: WHATWG.HTML.Contenteditable.Attribute) {
             switch contenteditable {
@@ -33,7 +34,7 @@ extension `Contenteditable Tests` {
             }
         }
 
-        @Test func `Contenteditable should conform to CaseIterable`() {
+        @Test(.tags(.`section contenteditable`)) func `Contenteditable should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Contenteditable.Attribute.allCases.count == 4)
             #expect(WHATWG.HTML.Contenteditable.Attribute.allCases.contains(.true))
             #expect(WHATWG.HTML.Contenteditable.Attribute.allCases.contains(.false))
@@ -41,7 +42,7 @@ extension `Contenteditable Tests` {
             #expect(WHATWG.HTML.Contenteditable.Attribute.allCases.contains(.empty))
         }
 
-        @Test(arguments: WHATWG.HTML.Contenteditable.Attribute.allCases)
+        @Test(.tags(.`section contenteditable`), arguments: WHATWG.HTML.Contenteditable.Attribute.allCases)
         func `Contenteditable rawValue should match description`(
             contenteditable: WHATWG.HTML.Contenteditable.Attribute
         ) {
@@ -49,6 +50,7 @@ extension `Contenteditable Tests` {
         }
 
         @Test(
+            .tags(.`section contenteditable`),
             arguments: [
                 ("true", WHATWG.HTML.Contenteditable.Attribute.true),
                 ("false", WHATWG.HTML.Contenteditable.Attribute.false),

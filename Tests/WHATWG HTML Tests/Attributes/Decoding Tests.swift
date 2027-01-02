@@ -5,12 +5,12 @@ enum `Decoding Tests` {}
 
 extension `Decoding Tests` {
     @Suite struct `Decoding Test` {
-        @Test func `the decoding attribute has its three keywords`() {
+        @Test(.tags(.`section decoding-images`)) func `the decoding attribute has its three keywords`() {
             #expect(WHATWG.HTML.Decoding.Attribute.attribute == "decoding")
             #expect(WHATWG.HTML.Decoding.Attribute.allCases.map(\.rawValue) == ["sync", "async", "auto"])
         }
 
-        @Test func `an img holds every attribute the standard gives it`() {
+        @Test(.tags(.`section decoding-images`)) func `an img holds every attribute the standard gives it`() {
             let image = WHATWG.HTML.Image.Element(
                 src: "a.png",
                 alt: "A",

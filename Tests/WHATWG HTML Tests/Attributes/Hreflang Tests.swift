@@ -5,7 +5,7 @@ enum `Hreflang Tests` {}
 
 extension `Hreflang Tests` {
     @Suite struct `Hreflang Test` {
-        @Test func `Hreflang attribute should be hreflang`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Hreflang attribute should be hreflang`() {
             #expect(WHATWG.HTML.Hreflang.Attribute.attribute == "hreflang")
         }
     }

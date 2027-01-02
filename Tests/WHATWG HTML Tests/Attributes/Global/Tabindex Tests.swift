@@ -10,7 +10,7 @@ enum `Tabindex Tests` {}
 
 extension `Tabindex Tests` {
     @Suite struct `Tabindex Test` {
-        @Test func `Tabindex attribute should be tabindex`() {
+        @Test(.tags(.`section the-tabindex-attribute`)) func `Tabindex attribute should be tabindex`() {
             #expect(WHATWG.HTML.Tabindex.Attribute.attribute == "tabindex")
         }
 
@@ -24,7 +24,7 @@ extension `Tabindex Tests` {
             #expect(tabindex.description == "-1")
         }
 
-        @Test func `Tabindex should have predefined constants`() {
+        @Test(.tags(.`section the-tabindex-attribute`)) func `Tabindex should have predefined constants`() {
             #expect(WHATWG.HTML.Tabindex.Attribute.notTabbable.value == -1)
             #expect(WHATWG.HTML.Tabindex.Attribute.inDocumentOrder.value == 0)
         }

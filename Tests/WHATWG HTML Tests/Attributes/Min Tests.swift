@@ -5,7 +5,7 @@ enum `Min Tests` {}
 
 extension `Min Tests` {
     @Suite struct `Min Test` {
-        @Test func `Min attribute should be min`() {
+        @Test(.tags(.`section the-min-and-max-attributes`)) func `Min attribute should be min`() {
             #expect(WHATWG.HTML.Min.Attribute.attribute == "min")
         }
 
@@ -19,7 +19,7 @@ extension `Min Tests` {
             #expect(min.rawValue == "1.5")
         }
 
-        @Test func `Min zero convenience property`() {
+        @Test(.tags(.`section the-min-and-max-attributes`)) func `Min zero convenience property`() {
             #expect(WHATWG.HTML.Min.Attribute.zero.rawValue == "0")
         }
     }

@@ -5,7 +5,7 @@ enum `MarginWidth Tests` {}
 
 extension `MarginWidth Tests` {
     @Suite struct `MarginWidth Test` {
-        @Test func `MarginWidth attribute should be marginwidth`() {
+        @Test(.tags(.`section non-conforming-features`)) func `MarginWidth attribute should be marginwidth`() {
             #expect(WHATWG.HTML.MarginWidth.Attribute.attribute == "marginwidth")
         }
 

@@ -10,7 +10,7 @@ enum `Id Tests` {}
 
 extension `Id Tests` {
     @Suite struct `Id Test` {
-        @Test func `Id attribute should be id`() { #expect(WHATWG.HTML.Id.Attribute.attribute == "id") }
+        @Test(.tags(.`section global-attributes`)) func `Id attribute should be id`() { #expect(WHATWG.HTML.Id.Attribute.attribute == "id") }
 
         @Test func `Id should store and return its value`() {
             let id = WHATWG.HTML.Id.Attribute("header-section")

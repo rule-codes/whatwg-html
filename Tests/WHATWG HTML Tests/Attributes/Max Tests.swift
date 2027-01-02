@@ -5,7 +5,7 @@ enum `Max Tests` {}
 
 extension `Max Tests` {
     @Suite struct `Max Test` {
-        @Test func `Max attribute should be max`() {
+        @Test(.tags(.`section the-min-and-max-attributes`)) func `Max attribute should be max`() {
             #expect(WHATWG.HTML.Max.Attribute.attribute == "max")
         }
 

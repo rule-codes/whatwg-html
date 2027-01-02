@@ -5,11 +5,11 @@ enum `Scrolling Tests` {}
 
 extension `Scrolling Tests` {
     @Suite struct `Scrolling Test` {
-        @Test func `Scrolling attribute should be scrolling`() {
+        @Test(.tags(.`section non-conforming-features`)) func `Scrolling attribute should be scrolling`() {
             #expect(WHATWG.HTML.Scrolling.Attribute.attribute == "scrolling")
         }
 
-        @Test func `Scrolling should have predefined values`() {
+        @Test(.tags(.`section non-conforming-features`)) func `Scrolling should have predefined values`() {
             #expect(WHATWG.HTML.Scrolling.Attribute.yes.rawValue == "yes")
             #expect(WHATWG.HTML.Scrolling.Attribute.no.rawValue == "no")
             #expect(WHATWG.HTML.Scrolling.Attribute.auto.rawValue == "auto")

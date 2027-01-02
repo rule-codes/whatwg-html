@@ -10,7 +10,7 @@ enum `Is Tests` {}
 
 extension `Is Tests` {
     @Suite struct `Is Test` {
-        @Test func `Is attribute should be is`() { #expect(WHATWG.HTML.Is.Attribute.attribute == "is") }
+        @Test(.tags(.`section custom-elements-core-concepts`)) func `Is attribute should be is`() { #expect(WHATWG.HTML.Is.Attribute.attribute == "is") }
 
         @Test func `Is should store and return its value`() {
             let `is` = WHATWG.HTML.Is.Attribute("custom-button")

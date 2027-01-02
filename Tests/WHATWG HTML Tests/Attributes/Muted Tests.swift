@@ -5,7 +5,7 @@ enum `Muted Tests` {}
 
 extension `Muted Tests` {
     @Suite struct `Muted Test` {
-        @Test func `Muted attribute should be muted`() {
+        @Test(.tags(.`section user-interface`)) func `Muted attribute should be muted`() {
             #expect(WHATWG.HTML.Muted.Attribute.attribute == "muted")
         }
     }

@@ -10,11 +10,12 @@ enum `Popover Tests` {}
 
 extension `Popover Tests` {
     @Suite struct `Popover Test` {
-        @Test func `Popover attribute should be popover`() {
+        @Test(.tags(.`section the-popover-attribute`)) func `Popover attribute should be popover`() {
             #expect(WHATWG.HTML.Popover.Attribute.attribute == "popover")
         }
 
         @Test(
+            .tags(.`section the-popover-attribute`),
             arguments: WHATWG.HTML.Popover.Attribute.allCases
         )
         func `Popover cases description should match the spec`(popover: WHATWG.HTML.Popover.Attribute) {
@@ -26,19 +27,20 @@ extension `Popover Tests` {
             }
         }
 
-        @Test func `Popover should conform to CaseIterable`() {
+        @Test(.tags(.`section the-popover-attribute`)) func `Popover should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Popover.Attribute.allCases.count == 3)
             #expect(WHATWG.HTML.Popover.Attribute.allCases.contains(.auto))
             #expect(WHATWG.HTML.Popover.Attribute.allCases.contains(.manual))
             #expect(WHATWG.HTML.Popover.Attribute.allCases.contains(.hint))
         }
 
-        @Test(arguments: WHATWG.HTML.Popover.Attribute.allCases)
+        @Test(.tags(.`section the-popover-attribute`), arguments: WHATWG.HTML.Popover.Attribute.allCases)
         func `Popover rawValue should match description`(popover: WHATWG.HTML.Popover.Attribute) {
             #expect(popover.rawValue == popover.description)
         }
 
         @Test(
+            .tags(.`section the-popover-attribute`),
             arguments: [
                 ("auto", WHATWG.HTML.Popover.Attribute.auto),
                 ("manual", WHATWG.HTML.Popover.Attribute.manual),

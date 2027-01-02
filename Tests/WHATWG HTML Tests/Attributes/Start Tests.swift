@@ -5,7 +5,7 @@ enum `Start Tests` {}
 
 extension `Start Tests` {
     @Suite struct `Start Test` {
-        @Test func `Start attribute should be start`() {
+        @Test(.tags(.`section the-ol-element`)) func `Start attribute should be start`() {
             #expect(WHATWG.HTML.Start.Attribute.attribute == "start")
         }
 

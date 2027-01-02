@@ -5,7 +5,7 @@ enum `Nonce Tests` {}
 
 extension `Nonce Tests` {
     @Suite struct `Nonce Test` {
-        @Test func `Nonce attribute should be nonce`() {
+        @Test(.tags(.`section nonce-attributes`)) func `Nonce attribute should be nonce`() {
             #expect(WHATWG.HTML.Nonce.Attribute.attribute == "nonce")
         }
 

@@ -5,7 +5,7 @@ enum `Media Tests` {}
 
 extension `Media Tests` {
     @Suite struct `Media Test` {
-        @Test func `Media attribute should be media`() {
+        @Test(.tags(.`section the-link-element`)) func `Media attribute should be media`() {
             #expect(WHATWG.HTML.Media.Attribute.attribute == "media")
         }
     }

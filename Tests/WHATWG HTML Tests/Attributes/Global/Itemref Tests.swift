@@ -10,7 +10,7 @@ enum `Itemref Tests` {}
 
 extension `Itemref Tests` {
     @Suite struct `Itemref Test` {
-        @Test func `Itemref attribute should be itemref`() {
+        @Test(.tags(.`section items`)) func `Itemref attribute should be itemref`() {
             #expect(WHATWG.HTML.Itemref.Attribute.attribute == "itemref")
         }
 

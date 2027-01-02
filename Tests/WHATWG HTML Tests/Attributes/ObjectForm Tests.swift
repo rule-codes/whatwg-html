@@ -5,7 +5,7 @@ enum `ObjectForm Tests` {}
 
 extension `ObjectForm Tests` {
     @Suite struct `ObjectForm Test` {
-        @Test func `ObjectForm attribute should be form`() {
+        @Test(.tags(.`section the-object-element`)) func `ObjectForm attribute should be form`() {
             #expect(WHATWG.HTML.ExternalObject.Form.Attribute.attribute == "form")
         }
     }

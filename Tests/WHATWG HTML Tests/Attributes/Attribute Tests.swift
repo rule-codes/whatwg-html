@@ -74,7 +74,6 @@ extension `Attribute Tests`.`Attribute Protocol Tests` {
         #expect(WHATWG.HTML.For.Attribute(text).rawValue == "t")
         #expect(WHATWG.HTML.Wrap.Attribute(text).rawValue == "t")
         #expect(WHATWG.HTML.Xmlns.Attribute(text).rawValue == "t")
-        #expect(WHATWG.HTML.Elementtiming.Attribute.Category(text).value == "t")
     }
 
     @Test func `a form's attributes are set one at a time`() {

@@ -25,13 +25,13 @@ extension `Serialized Tests` {
             #expect(type.init(rawValue: false).serialized == nil)
         }
 
-        @Test func `a boolean attribute's value is not its description`() {
+        @Test(.tags(.`section boolean-attributes`)) func `a boolean attribute's value is not its description`() {
             let attribute: WHATWG.HTML.Disabled.Attribute = true
             #expect(attribute.description == "true")
             #expect(attribute.serialized?.isEmpty == true)
         }
 
-        @Test func `spellcheck is enumerated, so false is a keyword and not absence`() {
+        @Test(.tags(.`section spelling-and-grammar-checking`)) func `spellcheck is enumerated, so false is a keyword and not absence`() {
             let on: WHATWG.HTML.Spellcheck.Attribute = true
             let off: WHATWG.HTML.Spellcheck.Attribute = false
             #expect(on.serialized == "true")
@@ -65,13 +65,10 @@ extension `Serialized Tests` {
             #expect(WHATWG.HTML.Optimum.Attribute(0.75).serialized == "0.75")
         }
 
-        @Test func `download and attributionsrc are boolean or carry a value`() {
+        @Test func `download is boolean or carries a value`() {
             #expect(WHATWG.HTML.Download.Attribute().serialized?.isEmpty == true)
             #expect(WHATWG.HTML.Download.Attribute(false).serialized == nil)
             #expect(WHATWG.HTML.Download.Attribute("report.pdf").serialized == "report.pdf")
-            #expect(WHATWG.HTML.AttributionSrc.Attribute().serialized?.isEmpty == true)
-            #expect(WHATWG.HTML.AttributionSrc.Attribute(false).serialized == nil)
-            #expect(WHATWG.HTML.AttributionSrc.Attribute("https://a.example").serialized == "https://a.example")
         }
 
         @Test func `lists, data, value, charset and input type`() {

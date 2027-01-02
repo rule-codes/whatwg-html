@@ -5,7 +5,7 @@ enum `Minlength Tests` {}
 
 extension `Minlength Tests` {
     @Suite struct `Minlength Test` {
-        @Test func `Minlength attribute should be minlength`() {
+        @Test(.tags(.`section the-maxlength-and-minlength-attributes`)) func `Minlength attribute should be minlength`() {
             #expect(WHATWG.HTML.Minlength.Attribute.attribute == "minlength")
         }
 
@@ -15,12 +15,12 @@ extension `Minlength Tests` {
             #expect(minlength.description == "5")
         }
 
-        @Test func `Minlength should enforce non-negative values`() {
+        @Test(.tags(.`section the-maxlength-and-minlength-attributes`)) func `Minlength should enforce non-negative values`() {
             let minlength = WHATWG.HTML.Minlength.Attribute(-5)
             #expect(minlength.value == 0)
         }
 
-        @Test func `Minlength convenience properties and methods`() {
+        @Test(.tags(.`section the-maxlength-and-minlength-attributes`)) func `Minlength convenience properties and methods`() {
             #expect(WHATWG.HTML.Minlength.Attribute.none.value == 0)
             #expect(WHATWG.HTML.Minlength.Attribute.characters(10).value == 10)
         }

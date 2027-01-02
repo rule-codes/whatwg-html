@@ -5,7 +5,7 @@ enum `Controls Tests` {}
 
 extension `Controls Tests` {
     @Suite struct `Controls Test` {
-        @Test func `Controls attribute should be controls`() {
+        @Test(.tags(.`section user-interface`)) func `Controls attribute should be controls`() {
             #expect(WHATWG.HTML.Controls.Attribute.attribute == "controls")
         }
     }

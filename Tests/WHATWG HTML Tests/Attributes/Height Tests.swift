@@ -5,7 +5,7 @@ enum `Height Tests` {}
 
 extension `Height Tests` {
     @Suite struct `Height Test` {
-        @Test func `Height attribute should be height`() {
+        @Test(.tags(.`section dimension-attributes`)) func `Height attribute should be height`() {
             #expect(WHATWG.HTML.Height.Attribute.attribute == "height")
         }
 

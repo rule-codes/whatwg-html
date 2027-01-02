@@ -5,7 +5,7 @@ enum `For Tests` {}
 
 extension `For Tests` {
     @Suite struct `For Test` {
-        @Test func `For attribute should be for`() {
+        @Test(.tags(.`section the-label-element`)) func `For attribute should be for`() {
             #expect(WHATWG.HTML.For.Attribute.attribute == "for")
         }
 

@@ -1,6 +1,6 @@
 extension WHATWG.HTML {
 
-    public enum Integer {}
+    package enum Integer {}
 }
 
 extension WHATWG.HTML.Integer {

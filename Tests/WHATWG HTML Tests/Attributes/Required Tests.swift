@@ -5,7 +5,7 @@ enum `Required Tests` {}
 
 extension `Required Tests` {
     @Suite struct `Required Test` {
-        @Test func `Required attribute should be required`() {
+        @Test(.tags(.`section the-required-attribute`)) func `Required attribute should be required`() {
             #expect(WHATWG.HTML.Required.Attribute.attribute == "required")
         }
     }

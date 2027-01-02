@@ -10,11 +10,12 @@ enum `Autocapitalize Tests` {}
 
 extension `Autocapitalize Tests` {
     @Suite struct `Autocapitalize Test` {
-        @Test func `Autocapitalize attribute should be autocapitalize`() {
+        @Test(.tags(.`section autocapitalization`)) func `Autocapitalize attribute should be autocapitalize`() {
             #expect(WHATWG.HTML.Autocapitalize.Attribute.attribute == "autocapitalize")
         }
 
         @Test(
+            .tags(.`section autocapitalization`),
             arguments: WHATWG.HTML.Autocapitalize.Attribute.allCases
         ) func `Autocapitalize cases description should match the spec`(autocapitalize: WHATWG.HTML.Autocapitalize.Attribute) {
             switch autocapitalize {
@@ -28,7 +29,7 @@ extension `Autocapitalize Tests` {
             }
         }
 
-        @Test func `Autocapitalize should conform to CaseIterable`() {
+        @Test(.tags(.`section autocapitalization`)) func `Autocapitalize should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Autocapitalize.Attribute.allCases.count == 6)
             #expect(WHATWG.HTML.Autocapitalize.Attribute.allCases.contains(.none))
             #expect(WHATWG.HTML.Autocapitalize.Attribute.allCases.contains(.off))
@@ -38,7 +39,7 @@ extension `Autocapitalize Tests` {
             #expect(WHATWG.HTML.Autocapitalize.Attribute.allCases.contains(.characters))
         }
 
-        @Test(arguments: WHATWG.HTML.Autocapitalize.Attribute.allCases)
+        @Test(.tags(.`section autocapitalization`), arguments: WHATWG.HTML.Autocapitalize.Attribute.allCases)
         func `Autocapitalize rawValue should match description`(
             autocapitalize: WHATWG.HTML.Autocapitalize.Attribute
         ) {
@@ -46,6 +47,7 @@ extension `Autocapitalize Tests` {
         }
 
         @Test(
+            .tags(.`section autocapitalization`),
             arguments: [
                 ("none", WHATWG.HTML.Autocapitalize.Attribute.none), ("off", .off),
                 ("sentences", .sentences), ("on", .on),

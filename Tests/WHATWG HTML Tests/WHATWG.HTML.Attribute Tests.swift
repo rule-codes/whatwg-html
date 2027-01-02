@@ -137,15 +137,6 @@ private let values: [(any WHATWG.HTML.Attribute, String)] = [
     (WHATWG.HTML.Draggable.Attribute(booleanLiteral: false), "draggable=false"),
     (WHATWG.HTML.Data.Attribute(name: 1, value: 2), "data=2"),
     (WHATWG.HTML.Dirname.Attribute(value: "d"), "dirname=d"),
-    (WHATWG.HTML.Elementtiming.Attribute(value: "e"), "elementtiming=e"),
-    (WHATWG.HTML.Elementtiming.Attribute(category: .nav, name: "a"), "elementtiming=nav-a"),
-    (WHATWG.HTML.Elementtiming.Attribute(category: .footer, name: "a"), "elementtiming=footer-a"),
-    (WHATWG.HTML.Elementtiming.Attribute(category: .text, name: "a"), "elementtiming=text-a"),
-    (
-        WHATWG.HTML.Elementtiming.Attribute(category: .interactive, name: "a"),
-        "elementtiming=interactive-a"
-    ),
-    (WHATWG.HTML.Elementtiming.Attribute(category: .layout, name: "a"), "elementtiming=layout-a"),
     (WHATWG.HTML.EncType.Attribute(value: "e"), "enctype=e"),
     (WHATWG.HTML.Exportparts.Attribute(["a", "b"]), "exportparts=a, b"),
     (WHATWG.HTML.ExternalObject.Data.Attribute(value: "d"), "data=d"),

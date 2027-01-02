@@ -31,7 +31,7 @@ private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? 
         #expect(model.allows(category: .phrasing) == phrasing)
     }
 
-    @Test func `The transparent elements are named`() {
+    @Test(.tags(.`section transparent-content-models`)) func `The transparent elements are named`() {
         #expect(WHATWG.HTML.Content.isTransparent("a"))
         #expect(!WHATWG.HTML.Content.isTransparent("div"))
     }
@@ -47,18 +47,18 @@ private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? 
         #expect(open[dynamicMember: \.self])
     }
 
-    @Test func `A mail link carries an encoded subject and body`() throws {
+    @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `A mail link carries an encoded subject and body`() throws {
         let address = try IETF.RFC.`6531`.Mailbox("a@example.com")
         let link = WHATWG.HTML.Href.Attribute.email(address, subject: "a b", body: "\n")
         #expect(link.rawValue == "mailto:a@example.com?subject=a%20b&body=%0A")
     }
 
-    @Test func `A contact autocomplete token names its recipient`() {
+    @Test(.tags(.`section autofilling-form-controls:-the-autocomplete-attribute`)) func `A contact autocomplete token names its recipient`() {
         let token = WHATWG.HTML.Autocomplete.Attribute.contact(.home, .email)
         #expect(token.rawValue == "home email")
     }
 
-    @Test func `A pager is named by the standard's token`() {
+    @Test(.tags(.`section autofilling-form-controls:-the-autocomplete-attribute`)) func `A pager is named by the standard's token`() {
         let token = WHATWG.HTML.Autocomplete.Attribute.contact(.pager, .tel)
         #expect(token.rawValue == "pager tel")
     }
@@ -68,7 +68,7 @@ private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? 
         #expect(type.headerValue == "multipart/form-data; boundary=x")
     }
 
-    @Test func `A bound can be a date and time`() throws {
+    @Test(.tags(.`section the-min-and-max-attributes`)) func `A bound can be a date and time`() throws {
         let moment = try ISO.`8601`.`1`.DateTime(year: 2026, month: 1, day: 2)
         let maximum = WHATWG.HTML.Max.Attribute(dateTime: moment)
         let minimum = WHATWG.HTML.Min.Attribute(dateTime: moment)
@@ -76,7 +76,7 @@ private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? 
         #expect(maximum.description.hasPrefix("2026-01-02"))
     }
 
-    @Test func `Empty script text is empty`() {
+    @Test(.tags(.`section restrictions-for-contents-of-script-elements`)) func `Empty script text is empty`() {
         #expect(WHATWG.HTML.Script.Text.empty.description.isEmpty)
     }
 
@@ -85,7 +85,7 @@ private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? 
         #expect(value?.value == "a")
     }
 
-    @Test func `A wrap keyword is written under its name`() {
+    @Test(.tags(.`section the-textarea-element`)) func `A wrap keyword is written under its name`() {
         #expect(type(of: WHATWG.HTML.Wrap.Attribute.hard).attribute == "wrap")
         #expect(WHATWG.HTML.Wrap.Attribute.hard.serialized == "hard")
     }

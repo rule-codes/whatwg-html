@@ -5,7 +5,7 @@ enum `Width Tests` {}
 
 extension `Width Tests` {
     @Suite struct `Width Test` {
-        @Test func `Width attribute should be width`() {
+        @Test(.tags(.`section dimension-attributes`)) func `Width attribute should be width`() {
             #expect(WHATWG.HTML.Width.Attribute.attribute == "width")
         }
 

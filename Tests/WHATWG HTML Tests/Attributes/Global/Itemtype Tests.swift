@@ -10,7 +10,7 @@ enum `Itemtype Tests` {}
 
 extension `Itemtype Tests` {
     @Suite struct `Itemtype Test` {
-        @Test func `Itemtype attribute should be itemtype`() {
+        @Test(.tags(.`section items`)) func `Itemtype attribute should be itemtype`() {
             #expect(WHATWG.HTML.Itemtype.Attribute.attribute == "itemtype")
         }
 
@@ -36,7 +36,7 @@ extension `Itemtype Tests` {
             #expect(itemtype.rawValue == "https://schema.org/Person https://schema.org/Teacher")
         }
 
-        @Test func `Itemtype should support SchemaOrg initialization`() {
+        @Test(.tags(.`section items`)) func `Itemtype should support SchemaOrg initialization`() {
             let itemtype = WHATWG.HTML.Itemtype.Attribute(schemaOrg: "Person")
             #expect(itemtype.rawValue == "https://schema.org/Person")
         }

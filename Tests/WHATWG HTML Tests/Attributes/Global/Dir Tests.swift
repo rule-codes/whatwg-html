@@ -10,11 +10,12 @@ enum `Dir Tests` {}
 
 extension `Dir Tests` {
     @Suite struct `Dir Test` {
-        @Test func `Dir attribute should be dir`() {
+        @Test(.tags(.`section the-dir-attribute`)) func `Dir attribute should be dir`() {
             #expect(WHATWG.HTML.Dir.Attribute.attribute == "dir")
         }
 
         @Test(
+            .tags(.`section the-dir-attribute`),
             arguments: WHATWG.HTML.Dir.Attribute.allCases
         ) func `Dir cases description should match the spec`(
             dir: WHATWG.HTML.Dir.Attribute
@@ -27,19 +28,20 @@ extension `Dir Tests` {
             }
         }
 
-        @Test func `Dir should conform to CaseIterable`() {
+        @Test(.tags(.`section the-dir-attribute`)) func `Dir should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Dir.Attribute.allCases.count == 3)
             #expect(WHATWG.HTML.Dir.Attribute.allCases.contains(.ltr))
             #expect(WHATWG.HTML.Dir.Attribute.allCases.contains(.rtl))
             #expect(WHATWG.HTML.Dir.Attribute.allCases.contains(.auto))
         }
 
-        @Test(arguments: WHATWG.HTML.Dir.Attribute.allCases)
+        @Test(.tags(.`section the-dir-attribute`), arguments: WHATWG.HTML.Dir.Attribute.allCases)
         func `Dir rawValue should match description`(dir: WHATWG.HTML.Dir.Attribute) {
             #expect(dir.rawValue == dir.description)
         }
 
         @Test(
+            .tags(.`section the-dir-attribute`),
             arguments: [
                 ("ltr", WHATWG.HTML.Dir.Attribute.ltr), ("rtl", WHATWG.HTML.Dir.Attribute.rtl),
                 ("auto", WHATWG.HTML.Dir.Attribute.auto),

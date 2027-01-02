@@ -5,7 +5,7 @@ enum `Form Tests` {}
 
 extension `Form Tests` {
     @Suite struct `Form Test` {
-        @Test func `Form should support initialization with form override properties`() {
+        @Test(.tags(.`section form-submission-attributes`)) func `Form should support initialization with form override properties`() {
             let form = WHATWG.HTML.Form.Attribute(
                 action: WHATWG.HTML.FormAction.Attribute(value: "/submit"),
                 method: WHATWG.HTML.FormMethod.Attribute.post,
@@ -19,7 +19,7 @@ extension `Form Tests` {
             #expect(form.target == nil)
         }
 
-        @Test func `Form should support mutating methods`() {
+        @Test(.tags(.`section form-submission-attributes`)) func `Form should support mutating methods`() {
             var form = WHATWG.HTML.Form.Attribute()
 
             form.action(WHATWG.HTML.FormAction.Attribute(value: "/update"))

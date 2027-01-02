@@ -5,11 +5,11 @@ enum `FormEncType Tests` {}
 
 extension `FormEncType Tests` {
     @Suite struct `FormEncType Test` {
-        @Test func `FormEncType attribute should be formenctype`() {
+        @Test(.tags(.`section form-submission-attributes`)) func `FormEncType attribute should be formenctype`() {
             #expect(WHATWG.HTML.FormEncType.Attribute.attribute == "formenctype")
         }
 
-        @Test func `FormEncType should have predefined values`() {
+        @Test(.tags(.`section form-submission-attributes`)) func `FormEncType should have predefined values`() {
             #expect(
                 WHATWG.HTML.FormEncType.Attribute.urlEncoded.rawValue
                     == "application/x-www-form-urlencoded"

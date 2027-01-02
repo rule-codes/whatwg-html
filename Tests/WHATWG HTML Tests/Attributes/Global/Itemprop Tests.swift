@@ -10,7 +10,7 @@ enum `Itemprop Tests` {}
 
 extension `Itemprop Tests` {
     @Suite struct `Itemprop Test` {
-        @Test func `Itemprop attribute should be itemprop`() {
+        @Test(.tags(.`section names:-the-itemprop-attribute`)) func `Itemprop attribute should be itemprop`() {
             #expect(WHATWG.HTML.Itemprop.Attribute.attribute == "itemprop")
         }
 

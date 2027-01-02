@@ -7,11 +7,11 @@ enum `ListType Tests` {}
 
 extension `ListType Tests` {
     @Suite struct `ListType Test` {
-        @Test func `ListType attribute should be type`() {
+        @Test(.tags(.`section the-ol-element`)) func `ListType attribute should be type`() {
             #expect(OrderedListTypeAttribute.attribute == "type")
         }
 
-        @Test func `ListType should have predefined values`() {
+        @Test(.tags(.`section the-ol-element`)) func `ListType should have predefined values`() {
             #expect(OrderedListTypeAttribute.lowerAlpha.rawValue == "a")
             #expect(OrderedListTypeAttribute.upperAlpha.rawValue == "A")
             #expect(OrderedListTypeAttribute.lowerRoman.rawValue == "i")

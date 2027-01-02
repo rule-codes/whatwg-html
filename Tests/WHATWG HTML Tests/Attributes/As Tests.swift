@@ -5,9 +5,9 @@ enum `As Tests` {}
 
 extension `As Tests` {
     @Suite struct `As Test` {
-        @Test func `As attribute should be as`() { #expect(WHATWG.HTML.As.Attribute.attribute == "as") }
+        @Test(.tags(.`section the-link-element`)) func `As attribute should be as`() { #expect(WHATWG.HTML.As.Attribute.attribute == "as") }
 
-        @Test func `As convenience properties`() {
+        @Test(.tags(.`section the-link-element`)) func `As convenience properties`() {
             #expect(WHATWG.HTML.As.Attribute.audio.rawValue == "audio")
             #expect(WHATWG.HTML.As.Attribute.document.rawValue == "document")
             #expect(WHATWG.HTML.As.Attribute.embed.rawValue == "embed")

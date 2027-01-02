@@ -5,11 +5,11 @@ enum `Usemap Tests` {}
 
 extension `Usemap Tests` {
     @Suite struct `Usemap Test` {
-        @Test func `Usemap attribute should be usemap`() {
+        @Test(.tags(.`section image-maps`)) func `Usemap attribute should be usemap`() {
             #expect(WHATWG.HTML.Usemap.Attribute.attribute == "usemap")
         }
 
-        @Test func `Usemap should automatically add # prefix`() {
+        @Test(.tags(.`section image-maps`)) func `Usemap should automatically add # prefix`() {
             let withoutHash = WHATWG.HTML.Usemap.Attribute("planetmap")
             #expect(withoutHash.rawValue == "#planetmap")
 

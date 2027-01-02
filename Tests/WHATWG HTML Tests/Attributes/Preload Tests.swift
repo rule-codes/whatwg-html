@@ -5,11 +5,11 @@ enum `Preload Tests` {}
 
 extension `Preload Tests` {
     @Suite struct `Preload Test` {
-        @Test func `Preload attribute should be preload`() {
+        @Test(.tags(.`section loading-the-media-resource`)) func `Preload attribute should be preload`() {
             #expect(WHATWG.HTML.Preload.Attribute.attribute == "preload")
         }
 
-        @Test func `Preload convenience properties`() {
+        @Test(.tags(.`section loading-the-media-resource`)) func `Preload convenience properties`() {
             #expect(WHATWG.HTML.Preload.Attribute.none.rawValue == "none")
             #expect(WHATWG.HTML.Preload.Attribute.metadata.rawValue == "metadata")
             #expect(WHATWG.HTML.Preload.Attribute.auto.rawValue == "auto")

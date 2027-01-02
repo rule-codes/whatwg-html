@@ -5,7 +5,7 @@ enum `Value Tests` {}
 
 extension `Value Tests` {
     @Suite struct `Value Test` {
-        @Test func `Value attribute should be value`() {
+        @Test(.tags(.`section the-input-element`)) func `Value attribute should be value`() {
             #expect(WHATWG.HTML.Value.Attribute<String>.attribute == "value")
         }
 
@@ -14,7 +14,7 @@ extension `Value Tests` {
             #expect(stringValue.value == "test")
         }
 
-        @Test func `Value should support integer literals`() {
+        @Test(.tags(.`section the-input-element`)) func `Value should support integer literals`() {
             let intValue: WHATWG.HTML.Value.Attribute<Int> = 42
             #expect(intValue.value == 42)
         }

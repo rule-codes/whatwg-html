@@ -5,7 +5,7 @@ enum `Ping Tests` {}
 
 extension `Ping Tests` {
     @Suite struct `Ping Test` {
-        @Test func `Ping attribute should be ping`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Ping attribute should be ping`() {
             #expect(WHATWG.HTML.Ping.Attribute.attribute == "ping")
         }
 

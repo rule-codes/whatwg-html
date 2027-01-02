@@ -7,11 +7,11 @@ enum `LinkType Tests` {}
 
 extension `LinkType Tests` {
     @Suite struct `LinkType Test` {
-        @Test func `LinkType attribute should be type`() {
+        @Test(.tags(.`section the-link-element`)) func `LinkType attribute should be type`() {
             #expect(LinkTypeAttribute.attribute == "type")
         }
 
-        @Test func `LinkType convenience properties`() {
+        @Test(.tags(.`section the-link-element`)) func `LinkType convenience properties`() {
             #expect(LinkTypeAttribute.css.rawValue == "text/css")
             #expect(LinkTypeAttribute.javascript.rawValue == "text/javascript")
             #expect(LinkTypeAttribute.icon.rawValue == "image/x-icon")

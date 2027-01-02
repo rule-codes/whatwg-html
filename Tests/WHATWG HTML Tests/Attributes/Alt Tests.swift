@@ -5,7 +5,7 @@ enum `Alt Tests` {}
 
 extension `Alt Tests` {
     @Suite struct `Alt Test` {
-        @Test func `Alt attribute should be alt`() {
+        @Test(.tags(.`section the-img-element`)) func `Alt attribute should be alt`() {
             #expect(WHATWG.HTML.Alt.Attribute.attribute == "alt")
         }
     }

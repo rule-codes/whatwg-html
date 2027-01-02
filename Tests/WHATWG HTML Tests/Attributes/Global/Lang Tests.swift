@@ -10,7 +10,7 @@ enum `Lang Tests` {}
 
 extension `Lang Tests` {
     @Suite struct `Lang Test` {
-        @Test func `Lang attribute should be lang`() {
+        @Test(.tags(.`section the-lang-and-xml:lang-attributes`)) func `Lang attribute should be lang`() {
             #expect(WHATWG.HTML.Lang.Attribute.attribute == "lang")
         }
 

@@ -5,7 +5,7 @@ enum `Allowfullscreen Tests` {}
 
 extension `Allowfullscreen Tests` {
     @Suite struct `Allowfullscreen Test` {
-        @Test func `Allowfullscreen attribute should be allowfullscreen`() {
+        @Test(.tags(.`section the-iframe-element`)) func `Allowfullscreen attribute should be allowfullscreen`() {
             #expect(WHATWG.HTML.Allowfullscreen.Attribute.attribute == "allowfullscreen")
         }
     }

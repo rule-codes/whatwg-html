@@ -5,7 +5,7 @@ enum `Src Tests` {}
 
 extension `Src Tests` {
     @Suite struct `Src Test` {
-        @Test func `Src attribute should be src`() {
+        @Test(.tags(.`section the-img-element`)) func `Src attribute should be src`() {
             #expect(WHATWG.HTML.Src.Attribute.attribute == "src")
         }
     }

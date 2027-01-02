@@ -5,7 +5,7 @@ enum `Disabled Tests` {}
 
 extension `Disabled Tests` {
     @Suite struct `Disabled Test` {
-        @Test func `Disabled attribute should be disabled`() {
+        @Test(.tags(.`section enabling-and-disabling-form-controls:-the-disabled-attribute`)) func `Disabled attribute should be disabled`() {
             #expect(WHATWG.HTML.Disabled.Attribute.attribute == "disabled")
         }
     }

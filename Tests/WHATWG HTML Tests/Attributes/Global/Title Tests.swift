@@ -10,7 +10,7 @@ enum `Title Tests` {}
 
 extension `Title Tests` {
     @Suite struct `WHATWG.HTML.Title.Attribute Test` {
-        @Test func `WHATWG.HTML.Title.Attribute attribute should be title`() {
+        @Test(.tags(.`section the-title-attribute`)) func `WHATWG.HTML.Title.Attribute attribute should be title`() {
             #expect(WHATWG.HTML.Title.Attribute.attribute == "title")
         }
 

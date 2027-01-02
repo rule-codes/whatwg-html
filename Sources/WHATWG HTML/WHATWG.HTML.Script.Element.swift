@@ -27,8 +27,6 @@ extension WHATWG.HTML.Script {
         public var crossorigin: WHATWG.HTML.Crossorigin.Attribute?
 
         public var nonce: WHATWG.HTML.Nonce.Attribute?
-
-        public var attributionsrc: WHATWG.HTML.AttributionSrc.Attribute?
     }
 }
 

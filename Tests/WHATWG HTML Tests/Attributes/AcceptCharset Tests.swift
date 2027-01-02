@@ -5,11 +5,11 @@ enum `AcceptCharset Tests` {}
 
 extension `AcceptCharset Tests` {
     @Suite struct `AcceptCharset Test` {
-        @Test func `AcceptCharset attribute should be accept-charset`() {
+        @Test(.tags(.`section the-form-element`)) func `AcceptCharset attribute should be accept-charset`() {
             #expect(WHATWG.HTML.AcceptCharset.Attribute.attribute == "accept-charset")
         }
 
-        @Test func `AcceptCharset convenience properties`() {
+        @Test(.tags(.`section the-form-element`)) func `AcceptCharset convenience properties`() {
             #expect(WHATWG.HTML.AcceptCharset.Attribute.utf8.rawValue == "UTF-8")
             #expect(WHATWG.HTML.AcceptCharset.Attribute.latin1.rawValue == "ISO-8859-1")
             #expect(WHATWG.HTML.AcceptCharset.Attribute.ascii.rawValue == "US-ASCII")

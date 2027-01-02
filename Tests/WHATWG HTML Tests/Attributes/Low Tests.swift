@@ -5,7 +5,7 @@ enum `Low Tests` {}
 
 extension `Low Tests` {
     @Suite struct `Low Test` {
-        @Test func `Low attribute should be low`() {
+        @Test(.tags(.`section the-meter-element`)) func `Low attribute should be low`() {
             #expect(WHATWG.HTML.Low.Attribute.attribute == "low")
         }
 

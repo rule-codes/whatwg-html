@@ -5,11 +5,11 @@ enum `ReferrerPolicy Tests` {}
 
 extension `ReferrerPolicy Tests` {
     @Suite struct `ReferrerPolicy Test` {
-        @Test func `ReferrerPolicy attribute should be referrerpolicy`() {
+        @Test(.tags(.`section referrer-policy-attributes`)) func `ReferrerPolicy attribute should be referrerpolicy`() {
             #expect(WHATWG.HTML.ReferrerPolicy.Attribute.attribute == "referrerpolicy")
         }
 
-        @Test func `ReferrerPolicy convenience properties`() {
+        @Test(.tags(.`section referrer-policy-attributes`)) func `ReferrerPolicy convenience properties`() {
             #expect(WHATWG.HTML.ReferrerPolicy.Attribute.noReferrer.rawValue == "no-referrer")
             #expect(
                 WHATWG.HTML.ReferrerPolicy.Attribute.noReferrerWhenDowngrade.rawValue

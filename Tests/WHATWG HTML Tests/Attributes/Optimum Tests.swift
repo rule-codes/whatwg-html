@@ -5,7 +5,7 @@ enum `Optimum Tests` {}
 
 extension `Optimum Tests` {
     @Suite struct `Optimum Test` {
-        @Test func `Optimum attribute should be optimum`() {
+        @Test(.tags(.`section the-meter-element`)) func `Optimum attribute should be optimum`() {
             #expect(WHATWG.HTML.Optimum.Attribute.attribute == "optimum")
         }
 

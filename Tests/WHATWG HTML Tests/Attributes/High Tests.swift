@@ -5,7 +5,7 @@ enum `High Tests` {}
 
 extension `High Tests` {
     @Suite struct `High Test` {
-        @Test func `High attribute should be high`() {
+        @Test(.tags(.`section the-meter-element`)) func `High attribute should be high`() {
             #expect(WHATWG.HTML.High.Attribute.attribute == "high")
         }
 

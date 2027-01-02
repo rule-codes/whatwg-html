@@ -10,7 +10,7 @@ enum `Autofocus Tests` {}
 
 extension `Autofocus Tests` {
     @Suite struct `Autofocus Test` {
-        @Test func `Autofocus attribute should be autofocus`() {
+        @Test(.tags(.`section the-autofocus-attribute`)) func `Autofocus attribute should be autofocus`() {
             #expect(WHATWG.HTML.Autofocus.Attribute.attribute == "autofocus")
         }
     }

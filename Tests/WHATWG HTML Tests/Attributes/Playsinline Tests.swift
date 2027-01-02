@@ -5,7 +5,7 @@ enum `Playsinline Tests` {}
 
 extension `Playsinline Tests` {
     @Suite struct `Playsinline Test` {
-        @Test func `Playsinline attribute should be playsinline`() {
+        @Test(.tags(.`section the-video-element`)) func `Playsinline attribute should be playsinline`() {
             #expect(WHATWG.HTML.Playsinline.Attribute.attribute == "playsinline")
         }
     }

@@ -6,7 +6,7 @@ enum `ByteSerialization Tests` {}
 extension `ByteSerialization Tests` {
     @Suite struct `Byte Serialization Tests` {
 
-        @Test func `Autofocus byte serialization - true`() {
+        @Test(.tags(.`section the-autofocus-attribute`)) func `Autofocus byte serialization - true`() {
             let attr: WHATWG.HTML.Autofocus.Attribute = true
             let bytes = [UInt8](attr)
 
@@ -14,7 +14,7 @@ extension `ByteSerialization Tests` {
             #expect(String(attr) == "autofocus")
         }
 
-        @Test func `Autofocus byte serialization - false`() {
+        @Test(.tags(.`section the-autofocus-attribute`)) func `Autofocus byte serialization - false`() {
             let attr: WHATWG.HTML.Autofocus.Attribute = false
             let bytes = [UInt8](attr)
 
@@ -22,7 +22,7 @@ extension `ByteSerialization Tests` {
             #expect(String(attr).isEmpty)
         }
 
-        @Test func `Id byte serialization - ASCII`() {
+        @Test(.tags(.`section global-attributes`)) func `Id byte serialization - ASCII`() {
             let attr = WHATWG.HTML.Id.Attribute(value: "main")
             let bytes = [UInt8](attr)
             let expected = Array("id=\"main\"".utf8)
@@ -31,7 +31,7 @@ extension `ByteSerialization Tests` {
             #expect(String(attr) == "id=\"main\"")
         }
 
-        @Test func `Id byte serialization - UTF-8`() {
+        @Test(.tags(.`section global-attributes`)) func `Id byte serialization - UTF-8`() {
             let attr = WHATWG.HTML.Id.Attribute(value: "日本")
             let bytes = [UInt8](attr)
 
@@ -42,7 +42,7 @@ extension `ByteSerialization Tests` {
             #expect(decoded == "id=\"日本\"")
         }
 
-        @Test func `Id byte serialization - complex value`() {
+        @Test(.tags(.`section global-attributes`)) func `Id byte serialization - complex value`() {
             let attr = WHATWG.HTML.Id.Attribute(value: "my-complex-id_123")
             let bytes = [UInt8](attr)
             let expected = Array("id=\"my-complex-id_123\"".utf8)
@@ -61,7 +61,7 @@ extension `ByteSerialization Tests` {
             #expect(stringFromBytes == stringDirect)
         }
 
-        @Test func `a value with quotes, ampersands and angle brackets is escaped`() {
+        @Test(.tags(.`section serialising-html-fragments`)) func `a value with quotes, ampersands and angle brackets is escaped`() {
             let attr = WHATWG.HTML.Id.Attribute(value: #"a"b&c<d>e"#)
             #expect(String(attr) == #"id="a&quot;b&amp;c&lt;d&gt;e""#)
         }

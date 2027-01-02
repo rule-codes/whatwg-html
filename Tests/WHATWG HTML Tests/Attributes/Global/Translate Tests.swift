@@ -10,11 +10,11 @@ enum `Translate Tests` {}
 
 extension `Translate Tests` {
     @Suite struct `Translate Test` {
-        @Test func `Translate attribute should be translate`() {
+        @Test(.tags(.`section the-translate-attribute`)) func `Translate attribute should be translate`() {
             #expect(WHATWG.HTML.Translate.Attribute.attribute == "translate")
         }
 
-        @Test func `Translate description should match the spec`() {
+        @Test(.tags(.`section the-translate-attribute`)) func `Translate description should match the spec`() {
             #expect(WHATWG.HTML.Translate.Attribute.yes.description == "yes")
             #expect(WHATWG.HTML.Translate.Attribute.no.description == "no")
         }

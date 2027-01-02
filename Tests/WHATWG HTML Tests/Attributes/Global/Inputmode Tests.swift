@@ -10,11 +10,12 @@ enum `Inputmode Tests` {}
 
 extension `Inputmode Tests` {
     @Suite struct `Inputmode Test` {
-        @Test func `Inputmode attribute should be inputmode`() {
+        @Test(.tags(.`section input-modalities:-the-inputmode-attribute`)) func `Inputmode attribute should be inputmode`() {
             #expect(WHATWG.HTML.Inputmode.Attribute.attribute == "inputmode")
         }
 
         @Test(
+            .tags(.`section input-modalities:-the-inputmode-attribute`),
             arguments: WHATWG.HTML.Inputmode.Attribute.allCases
         )
         func `Inputmode cases description should match the spec`(inputmode: WHATWG.HTML.Inputmode.Attribute) {
@@ -31,7 +32,7 @@ extension `Inputmode Tests` {
             }
         }
 
-        @Test func `Inputmode should conform to CaseIterable`() {
+        @Test(.tags(.`section input-modalities:-the-inputmode-attribute`)) func `Inputmode should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Inputmode.Attribute.allCases.count == 8)
             #expect(WHATWG.HTML.Inputmode.Attribute.allCases.contains(.none))
             #expect(WHATWG.HTML.Inputmode.Attribute.allCases.contains(.text))
@@ -43,12 +44,13 @@ extension `Inputmode Tests` {
             #expect(WHATWG.HTML.Inputmode.Attribute.allCases.contains(.url))
         }
 
-        @Test(arguments: WHATWG.HTML.Inputmode.Attribute.allCases)
+        @Test(.tags(.`section input-modalities:-the-inputmode-attribute`), arguments: WHATWG.HTML.Inputmode.Attribute.allCases)
         func `Inputmode rawValue should match description`(inputmode: WHATWG.HTML.Inputmode.Attribute) {
             #expect(inputmode.rawValue == inputmode.description)
         }
 
         @Test(
+            .tags(.`section input-modalities:-the-inputmode-attribute`),
             arguments: [
                 ("none", WHATWG.HTML.Inputmode.Attribute.none),
                 ("text", WHATWG.HTML.Inputmode.Attribute.text),

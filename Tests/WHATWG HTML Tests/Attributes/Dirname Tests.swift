@@ -5,11 +5,11 @@ enum `Dirname Tests` {}
 
 extension `Dirname Tests` {
     @Suite struct `Dirname Test` {
-        @Test func `Dirname attribute should be dirname`() {
+        @Test(.tags(.`section submitting-element-directionality:-the-dirname-attribute`)) func `Dirname attribute should be dirname`() {
             #expect(WHATWG.HTML.Dirname.Attribute.attribute == "dirname")
         }
 
-        @Test func `Dirname should support initialization based on element name`() {
+        @Test(.tags(.`section submitting-element-directionality:-the-dirname-attribute`)) func `Dirname should support initialization based on element name`() {
             let dirname = WHATWG.HTML.Dirname.Attribute(basedOn: "comment")
             #expect(dirname.rawValue == "comment-direction")
 

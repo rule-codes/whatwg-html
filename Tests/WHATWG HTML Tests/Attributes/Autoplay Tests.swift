@@ -5,7 +5,7 @@ enum `Autoplay Tests` {}
 
 extension `Autoplay Tests` {
     @Suite struct `Autoplay Test` {
-        @Test func `Autoplay attribute should be autoplay`() {
+        @Test(.tags(.`section ready-states`)) func `Autoplay attribute should be autoplay`() {
             #expect(WHATWG.HTML.Autoplay.Attribute.attribute == "autoplay")
         }
     }

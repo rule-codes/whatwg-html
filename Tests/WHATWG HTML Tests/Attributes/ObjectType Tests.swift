@@ -7,11 +7,11 @@ enum `ObjectType Tests` {}
 
 extension `ObjectType Tests` {
     @Suite struct `ObjectType Test` {
-        @Test func `ObjectType attribute should be type`() {
+        @Test(.tags(.`section the-object-element`)) func `ObjectType attribute should be type`() {
             #expect(ExternalObjectTypeAttribute.attribute == "type")
         }
 
-        @Test func `ObjectType should have predefined MIME types`() {
+        @Test(.tags(.`section the-object-element`)) func `ObjectType should have predefined MIME types`() {
             #expect(ExternalObjectTypeAttribute.pdf.rawValue == "application/pdf")
             #expect(ExternalObjectTypeAttribute.mp4.rawValue == "video/mp4")
             #expect(ExternalObjectTypeAttribute.mp3.rawValue == "audio/mpeg")

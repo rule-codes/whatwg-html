@@ -5,11 +5,11 @@ enum `Step Tests` {}
 
 extension `Step Tests` {
     @Suite struct `Step Test` {
-        @Test func `Step attribute should be step`() {
+        @Test(.tags(.`section the-step-attribute`)) func `Step attribute should be step`() {
             #expect(WHATWG.HTML.Step.Attribute.attribute == "step")
         }
 
-        @Test func `Step should support enum cases`() {
+        @Test(.tags(.`section the-step-attribute`)) func `Step should support enum cases`() {
             #expect(WHATWG.HTML.Step.Attribute.any.rawValue == "any")
             #expect(WHATWG.HTML.Step.Attribute.value(1.5).rawValue == "1.5")
         }
@@ -24,7 +24,7 @@ extension `Step Tests` {
             #expect(step.rawValue == "0.1")
         }
 
-        @Test func `Step should have predefined convenience values`() {
+        @Test(.tags(.`section the-step-attribute`)) func `Step should have predefined convenience values`() {
             #expect(WHATWG.HTML.Step.Attribute.integer.rawValue == "1.0")
             #expect(WHATWG.HTML.Step.Attribute.tenth.rawValue == "0.1")
             #expect(WHATWG.HTML.Step.Attribute.hundredth.rawValue == "0.01")
@@ -33,17 +33,17 @@ extension `Step Tests` {
             #expect(WHATWG.HTML.Step.Attribute.weekly.rawValue == "7.0")
         }
 
-        @Test(arguments: ["any", "ANY", "Any"])
+        @Test(.tags(.`section the-step-attribute`), arguments: ["any", "ANY", "Any"])
         func `Step any is matched ASCII case-insensitively`(_ value: String) {
             #expect(WHATWG.HTML.Step.Attribute(value: value).rawValue == "any")
         }
 
-        @Test(arguments: ["0.5", "2", "1e2"])
+        @Test(.tags(.`section the-step-attribute`), arguments: ["0.5", "2", "1e2"])
         func `Step positive finite value is kept`(_ value: String) {
             #expect(WHATWG.HTML.Step.Attribute(value: value).rawValue == Double(value)!.description)
         }
 
-        @Test(arguments: ["0", "-1", "inf", "nan", "infinity", "1e400", "0x10", ""])
+        @Test(.tags(.`section the-step-attribute`), arguments: ["0", "-1", "inf", "nan", "infinity", "1e400", "0x10", ""])
         func `Step value that is not a positive finite decimal falls back to any`(_ value: String) {
             #expect(WHATWG.HTML.Step.Attribute(value: value).rawValue == "any")
         }

@@ -10,11 +10,11 @@ enum `Writingsuggestions Tests` {}
 
 extension `Writingsuggestions Tests` {
     @Suite struct `Writingsuggestions Test` {
-        @Test func `Writingsuggestions attribute should be writingsuggestions`() {
+        @Test(.tags(.`section writing-suggestions`)) func `Writingsuggestions attribute should be writingsuggestions`() {
             #expect(WHATWG.HTML.Writingsuggestions.Attribute.attribute == "writingsuggestions")
         }
 
-        @Test func `Writingsuggestions description should match the spec`() {
+        @Test(.tags(.`section writing-suggestions`)) func `Writingsuggestions description should match the spec`() {
             #expect(WHATWG.HTML.Writingsuggestions.Attribute.true.description == "true")
             #expect(WHATWG.HTML.Writingsuggestions.Attribute.false.description == "false")
         }

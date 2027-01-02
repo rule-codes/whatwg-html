@@ -10,11 +10,11 @@ enum `Class Tests` {}
 
 extension `Class Tests` {
     @Suite struct `Class Test` {
-        @Test func `Class attribute should be class`() {
+        @Test(.tags(.`section global-attributes`)) func `Class attribute should be class`() {
             #expect(WHATWG.HTML.Class.Attribute.attribute == "class")
         }
 
-        @Test func `Class description should reflect the initialized values`() {
+        @Test(.tags(.`section global-attributes`)) func `Class description should reflect the initialized values`() {
             let singleClass: WHATWG.HTML.Class.Attribute = WHATWG.HTML.Class.Attribute("header")
             #expect(singleClass.description == "header")
 
@@ -25,7 +25,7 @@ extension `Class Tests` {
             #expect(emptyClass.description.isEmpty)
         }
 
-        @Test func `Class can be initialized with single string or array of strings`() {
+        @Test(.tags(.`section global-attributes`)) func `Class can be initialized with single string or array of strings`() {
             let singleClass: WHATWG.HTML.Class.Attribute = ("header")
             let arrayClass: WHATWG.HTML.Class.Attribute = ["header"]
             #expect(singleClass.description == arrayClass.description)

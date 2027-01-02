@@ -5,7 +5,7 @@ enum `Download Tests` {}
 
 extension `Download Tests` {
     @Suite struct `Download Test` {
-        @Test func `Download attribute should be download`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Download attribute should be download`() {
             #expect(WHATWG.HTML.Download.Attribute.attribute == "download")
         }
 
@@ -22,13 +22,14 @@ extension `Download Tests` {
             #expect(download.shouldInclude == true)
         }
 
-        @Test func `Download with filename`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Download with filename`() {
             let download = WHATWG.HTML.Download.Attribute("report.pdf")
+            #expect(download.value == .withFilename("report.pdf"))
             #expect(download.description == "report.pdf")
             #expect(download.shouldInclude == true)
         }
 
-        @Test func `Download boolean form`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Download boolean form`() {
             let downloadTrue = WHATWG.HTML.Download.Attribute(true)
             let downloadFalse = WHATWG.HTML.Download.Attribute(false)
             #expect(downloadTrue.shouldInclude == true)

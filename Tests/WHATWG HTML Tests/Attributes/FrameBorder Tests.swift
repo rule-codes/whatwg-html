@@ -5,7 +5,7 @@ enum `FrameBorder Tests` {}
 
 extension `FrameBorder Tests` {
     @Suite struct `FrameBorder Test` {
-        @Test func `FrameBorder attribute should be frameborder`() {
+        @Test(.tags(.`section non-conforming-features`)) func `FrameBorder attribute should be frameborder`() {
             #expect(WHATWG.HTML.FrameBorder.Attribute.attribute == "frameborder")
         }
 

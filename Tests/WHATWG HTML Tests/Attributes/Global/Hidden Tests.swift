@@ -10,11 +10,12 @@ enum `Hidden Tests` {}
 
 extension `Hidden Tests` {
     @Suite struct `Hidden Test` {
-        @Test func `Hidden attribute should be hidden`() {
+        @Test(.tags(.`section the-hidden-attribute`)) func `Hidden attribute should be hidden`() {
             #expect(WHATWG.HTML.Hidden.Attribute.attribute == "hidden")
         }
 
         @Test(
+            .tags(.`section the-hidden-attribute`),
             arguments: WHATWG.HTML.Hidden.Attribute.allCases
         ) func `Hidden cases description should match the spec`(
             hidden: WHATWG.HTML.Hidden.Attribute
@@ -27,18 +28,19 @@ extension `Hidden Tests` {
             }
         }
 
-        @Test func `Hidden should conform to CaseIterable`() {
+        @Test(.tags(.`section the-hidden-attribute`)) func `Hidden should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Hidden.Attribute.allCases.count == 3)
             #expect(WHATWG.HTML.Hidden.Attribute.allCases.contains(.hidden))
             #expect(WHATWG.HTML.Hidden.Attribute.allCases.contains(.untilFound))
         }
 
-        @Test(arguments: WHATWG.HTML.Hidden.Attribute.allCases)
+        @Test(.tags(.`section the-hidden-attribute`), arguments: WHATWG.HTML.Hidden.Attribute.allCases)
         func `Hidden rawValue should match description`(hidden: WHATWG.HTML.Hidden.Attribute) {
             #expect(hidden.rawValue == hidden.description)
         }
 
         @Test(
+            .tags(.`section the-hidden-attribute`),
             arguments: [
                 ("hidden", WHATWG.HTML.Hidden.Attribute.hidden),
                 ("until-found", WHATWG.HTML.Hidden.Attribute.untilFound),
@@ -51,7 +53,7 @@ extension `Hidden Tests` {
             #expect(WHATWG.HTML.Hidden.Attribute(rawValue: input) == expected)
         }
 
-        @Test func `Empty Hidden should use default mode`() {
+        @Test(.tags(.`section the-hidden-attribute`)) func `Empty Hidden should use default mode`() {
             let hiddenDefault = WHATWG.HTML.Hidden.Attribute()
             #expect(hiddenDefault == .hidden)
         }

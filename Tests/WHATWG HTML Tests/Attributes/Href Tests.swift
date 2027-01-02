@@ -7,11 +7,11 @@ enum `Href Tests` {}
 
 extension `Href Tests` {
     @Suite struct `Href Test` {
-        @Test func `Href attribute should be href`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Href attribute should be href`() {
             #expect(WHATWG.HTML.Href.Attribute.attribute == "href")
         }
 
-        @Test func `Href convenience methods`() throws {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `Href convenience methods`() throws {
             #expect(WHATWG.HTML.Href.Attribute.tel("123-456-7890").rawValue == "tel:123-456-7890")
             #expect(
                 WHATWG.HTML.Href.Attribute.mailto(try IETF.RFC.`6531`.Mailbox("test@example.com")).rawValue
@@ -33,14 +33,14 @@ extension `Href Tests` {
             )
         }
 
-        @Test func `a mail link carries only the parts it is given`() throws {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `a mail link carries only the parts it is given`() throws {
             let address = try IETF.RFC.`6531`.Mailbox("a@example.com")
             #expect(WHATWG.HTML.Href.Attribute.email(address).rawValue == "mailto:a@example.com")
             #expect(WHATWG.HTML.Href.Attribute.email(address, subject: "b").rawValue == "mailto:a@example.com?subject=b")
             #expect(WHATWG.HTML.Href.Attribute.email(address, body: "c").rawValue == "mailto:a@example.com?body=c")
         }
 
-        @Test func `a fragment on an empty or fragment-only base keeps its marker`() {
+        @Test(.tags(.`section links-created-by-a-and-area-elements`)) func `a fragment on an empty or fragment-only base keeps its marker`() {
             #expect(WHATWG.HTML.Href.Attribute.fragment("", fragment: "top").rawValue == "#top")
             #expect(WHATWG.HTML.Href.Attribute.fragment("#old", fragment: "#top").rawValue == "#top")
             #expect(WHATWG.HTML.Href.Attribute.fragment("/a#old", fragment: "top").rawValue == "/a#top")

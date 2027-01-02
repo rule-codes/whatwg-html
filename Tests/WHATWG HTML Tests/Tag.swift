@@ -212,6 +212,65 @@ extension Tag {
     @Tag static var `section time-state-(type=time)`: Self
     @Tag static var `section url-state-(type=url)`: Self
     @Tag static var `section week-state-(type=week)`: Self
+    @Tag static var `section attributes-common-to-td-and-th-elements`: Self
+    @Tag static var `section autocapitalization`: Self
+    @Tag static var `section autocorrection`: Self
+    @Tag static var `section autofilling-form-controls:-the-autocomplete-attribute`: Self
+    @Tag static var `section blocking-attributes`: Self
+    @Tag static var `section boolean-attributes`: Self
+    @Tag static var `section contenteditable`: Self
+    @Tag static var `section cors-settings-attributes`: Self
+    @Tag static var `section custom-elements-core-concepts`: Self
+    @Tag static var `section dates`: Self
+    @Tag static var `section decoding-images`: Self
+    @Tag static var `section dimension-attributes`: Self
+    @Tag static var `section embedding-custom-non-visible-data-with-the-data-*-attributes`: Self
+    @Tag static var `section enabling-and-disabling-form-controls:-the-disabled-attribute`: Self
+    @Tag static var `section fetch-priority-attributes`: Self
+    @Tag static var `section form-submission-attributes`: Self
+    @Tag static var `section global-attributes`: Self
+    @Tag static var `section image-maps`: Self
+    @Tag static var `section input-modalities:-the-enterkeyhint-attribute`: Self
+    @Tag static var `section input-modalities:-the-inputmode-attribute`: Self
+    @Tag static var `section items`: Self
+    @Tag static var `section lazy-loading-attributes`: Self
+    @Tag static var `section links-created-by-a-and-area-elements`: Self
+    @Tag static var `section loading-the-media-resource`: Self
+    @Tag static var `section names:-the-itemprop-attribute`: Self
+    @Tag static var `section naming-form-controls:-the-name-attribute`: Self
+    @Tag static var `section nonce-attributes`: Self
+    @Tag static var `section offsets-into-the-media-resource`: Self
+    @Tag static var `section pragma-directives`: Self
+    @Tag static var `section ready-states`: Self
+    @Tag static var `section referrer-policy-attributes`: Self
+    @Tag static var `section serialising-html-fragments`: Self
+    @Tag static var `section spelling-and-grammar-checking`: Self
+    @Tag static var `section submitting-element-directionality:-the-dirname-attribute`: Self
+    @Tag static var `section the-autofocus-attribute`: Self
+    @Tag static var `section the-dir-attribute`: Self
+    @Tag static var `section the-draggable-attribute`: Self
+    @Tag static var `section the-hidden-attribute`: Self
+    @Tag static var `section the-inert-attribute`: Self
+    @Tag static var `section the-lang-and-xml:lang-attributes`: Self
+    @Tag static var `section the-list-attribute`: Self
+    @Tag static var `section the-maxlength-and-minlength-attributes`: Self
+    @Tag static var `section the-min-and-max-attributes`: Self
+    @Tag static var `section the-multiple-attribute`: Self
+    @Tag static var `section the-pattern-attribute`: Self
+    @Tag static var `section the-placeholder-attribute`: Self
+    @Tag static var `section the-popover-attribute`: Self
+    @Tag static var `section the-popover-target-attributes`: Self
+    @Tag static var `section the-readonly-attribute`: Self
+    @Tag static var `section the-required-attribute`: Self
+    @Tag static var `section the-size-attribute`: Self
+    @Tag static var `section the-step-attribute`: Self
+    @Tag static var `section the-style-attribute`: Self
+    @Tag static var `section the-tabindex-attribute`: Self
+    @Tag static var `section the-title-attribute`: Self
+    @Tag static var `section the-translate-attribute`: Self
+    @Tag static var `section transparent-content-models`: Self
+    @Tag static var `section user-interface`: Self
+    @Tag static var `section writing-suggestions`: Self
     @Tag static var `rule end-of-line`: Self
     @Tag static var `rule stream`: Self
     @Tag static var `rule event`: Self

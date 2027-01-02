@@ -10,11 +10,12 @@ enum `Spellcheck Tests` {}
 
 extension `Spellcheck Tests` {
     @Suite struct `Spellcheck Test` {
-        @Test func `Spellcheck attribute should be spellcheck`() {
+        @Test(.tags(.`section spelling-and-grammar-checking`)) func `Spellcheck attribute should be spellcheck`() {
             #expect(WHATWG.HTML.Spellcheck.Attribute.attribute == "spellcheck")
         }
 
         @Test(
+            .tags(.`section spelling-and-grammar-checking`),
             arguments: WHATWG.HTML.Spellcheck.Attribute.allCases
         )
         func `Spellcheck cases description should match the spec`(spellcheck: WHATWG.HTML.Spellcheck.Attribute) {
@@ -24,7 +25,7 @@ extension `Spellcheck Tests` {
             }
         }
 
-        @Test func `Spellcheck should conform to CaseIterable`() {
+        @Test(.tags(.`section spelling-and-grammar-checking`)) func `Spellcheck should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Spellcheck.Attribute.allCases.count == 2)
             #expect(WHATWG.HTML.Spellcheck.Attribute.allCases.contains(true))
             #expect(WHATWG.HTML.Spellcheck.Attribute.allCases.contains(false))

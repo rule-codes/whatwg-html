@@ -10,11 +10,12 @@ enum `Enterkeyhint Tests` {}
 
 extension `Enterkeyhint Tests` {
     @Suite struct `Enterkeyhint Test` {
-        @Test func `Enterkeyhint attribute should be enterkeyhint`() {
+        @Test(.tags(.`section input-modalities:-the-enterkeyhint-attribute`)) func `Enterkeyhint attribute should be enterkeyhint`() {
             #expect(WHATWG.HTML.Enterkeyhint.Attribute.attribute == "enterkeyhint")
         }
 
         @Test(
+            .tags(.`section input-modalities:-the-enterkeyhint-attribute`),
             arguments: WHATWG.HTML.Enterkeyhint.Attribute.allCases
         )
         func `Enterkeyhint cases description should match the spec`(enterkeyhint: WHATWG.HTML.Enterkeyhint.Attribute) {
@@ -30,7 +31,7 @@ extension `Enterkeyhint Tests` {
             }
         }
 
-        @Test func `Enterkeyhint should conform to CaseIterable`() {
+        @Test(.tags(.`section input-modalities:-the-enterkeyhint-attribute`)) func `Enterkeyhint should conform to CaseIterable`() {
             #expect(WHATWG.HTML.Enterkeyhint.Attribute.allCases.count == 7)
             #expect(WHATWG.HTML.Enterkeyhint.Attribute.allCases.contains(.enter))
             #expect(WHATWG.HTML.Enterkeyhint.Attribute.allCases.contains(.done))
@@ -41,7 +42,7 @@ extension `Enterkeyhint Tests` {
             #expect(WHATWG.HTML.Enterkeyhint.Attribute.allCases.contains(.send))
         }
 
-        @Test(arguments: WHATWG.HTML.Enterkeyhint.Attribute.allCases)
+        @Test(.tags(.`section input-modalities:-the-enterkeyhint-attribute`), arguments: WHATWG.HTML.Enterkeyhint.Attribute.allCases)
         func `Enterkeyhint rawValue should match description`(
             enterkeyhint: WHATWG.HTML.Enterkeyhint.Attribute
         ) {
@@ -49,6 +50,7 @@ extension `Enterkeyhint Tests` {
         }
 
         @Test(
+            .tags(.`section input-modalities:-the-enterkeyhint-attribute`),
             arguments: [
                 ("enter", WHATWG.HTML.Enterkeyhint.Attribute.enter),
                 ("done", WHATWG.HTML.Enterkeyhint.Attribute.done),
