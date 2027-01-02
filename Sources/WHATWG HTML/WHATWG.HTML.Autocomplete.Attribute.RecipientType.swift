@@ -10,7 +10,7 @@ extension WHATWG.HTML.Autocomplete.Attribute {
 
         case fax
 
-        case page
+        case pager
     }
 }
 

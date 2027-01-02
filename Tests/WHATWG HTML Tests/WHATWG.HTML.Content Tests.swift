@@ -58,6 +58,11 @@ private func parsed<Value: LosslessStringConvertible>(_ text: String) -> Value? 
         #expect(token.rawValue == "home email")
     }
 
+    @Test func `A pager is named by the standard's token`() {
+        let token = WHATWG.HTML.Autocomplete.Attribute.contact(.pager, .tel)
+        #expect(token.rawValue == "pager tel")
+    }
+
     @Test func `A form-data content type names its boundary`() {
         let type = IETF.RFC.`2045`.ContentType.multipartFormData(boundary: "x")
         #expect(type.headerValue == "multipart/form-data; boundary=x")
